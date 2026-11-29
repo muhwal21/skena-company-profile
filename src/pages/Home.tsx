@@ -1,4 +1,5 @@
 import Hero from "../sections/home/Hero";
+import Portfolio from "../sections/home/Portfolio";
 import Services from "../sections/home/Services";
 import StatsBar from "../sections/home/StatsBar";
 import TrustedBrands from "../sections/home/TrustedBrands";
@@ -12,6 +13,7 @@ export default function Home() {
       <TrustedBrands />
       <WhyUs />
       <Services />
+      <Portfolio />
     </>
   );
 }
