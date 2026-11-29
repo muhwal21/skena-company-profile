@@ -1,4 +1,5 @@
 import Hero from "../sections/home/Hero";
+import Methodology from "../sections/home/Methodology";
 import Portfolio from "../sections/home/Portfolio";
 import Services from "../sections/home/Services";
 import StatsBar from "../sections/home/StatsBar";
@@ -14,6 +15,7 @@ export default function Home() {
       <WhyUs />
       <Services />
       <Portfolio />
+      <Methodology />
     </>
   );
 }
