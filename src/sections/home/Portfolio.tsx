@@ -60,7 +60,7 @@ export default function Portfolio() {
     >
       <BrandAccent
         variant="zigzag"
-        className="absolute bottom-8 left-0 hidden w-44 md:block lg:w-52"
+        className="absolute right-0 bottom-8 hidden w-44 -scale-x-100 md:block lg:w-52"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}

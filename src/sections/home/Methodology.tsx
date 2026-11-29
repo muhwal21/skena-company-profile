@@ -36,7 +36,7 @@ export default function Methodology() {
     >
       <BrandAccent
         variant="swoosh"
-        className="absolute top-10 right-0 hidden w-44 -scale-x-100 md:block lg:w-56"
+        className="absolute top-10 left-0 hidden w-44 md:block lg:w-56"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-16 max-w-2xl text-center">

@@ -7,6 +7,7 @@ import StatsBar from "../sections/home/StatsBar";
 import TrustedBrands from "../sections/home/TrustedBrands";
 import WhyUs from "../sections/home/WhyUs";
 
+// Alur: siapa Skena → kenapa Skena → layanan → cara kerja → bukti (karya & studi kasus)
 export default function Home() {
   return (
     <>
@@ -15,8 +16,8 @@ export default function Home() {
       <TrustedBrands />
       <WhyUs />
       <Services />
-      <Portfolio />
       <Methodology />
+      <Portfolio />
       <CaseStudies />
     </>
   );
