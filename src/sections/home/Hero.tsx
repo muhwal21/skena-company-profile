@@ -1,12 +1,13 @@
 const serviceTags = [
-  "Branding Design & Strategy",
-  "Website Development",
+  "Branding & Design",
   "Social Media Management",
-  "Video Production",
-  "KOL/Influencer Management",
-  "Event Management",
-  "Digital Feature",
+  "KOL/Influencer Marketing",
+  "Website Development",
+  "Video Marketing",
   "Documentation",
+  "Digital Feature",
+  "Event Management",
+  "Collaboration/Partnership",
 ];
 
 export default function Hero() {
@@ -64,7 +65,7 @@ export default function Hero() {
                   <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
                 </a>
                 <a
-                  href="https://wa.me/6281142220204"
+                  href="https://wa.me/628114220204"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-sm transition-all hover:bg-slate-100 sm:text-base"

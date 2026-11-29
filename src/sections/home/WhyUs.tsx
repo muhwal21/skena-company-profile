@@ -5,23 +5,23 @@ const reasons = [
     icon: "handshake",
     iconStyle: "bg-primary/10 text-primary",
     title: "Kemitraan Terbukti di Industri",
-    desc: "Mitra strategis ratusan brand, enterprise, dan BUMN di berbagai sektor bisnis seluruh Indonesia.",
+    desc: "Dipercaya brand nasional, BUMN, hingga instansi pemerintahan di berbagai sektor bisnis.",
     image: "/images/team-office.jpg",
     label: "Strategic Partners Reel",
   },
   {
     icon: "military_tech",
     iconStyle: "bg-primary/10 text-primary",
-    title: "Kreativitas Skala Bisnis",
-    desc: "300+ proyek sukses dirilis berlandaskan human-centered design dan teknologi modern adaptif.",
+    title: "Tim Profesional Berpengalaman",
+    desc: "Marketer, desainer, dan spesialis berpengalaman yang membantu mencapai target brand Anda.",
     image: "/images/company-profile.jpg",
     label: "Company Profile Video",
   },
   {
     icon: "business_center",
     iconStyle: "bg-secondary/20 text-secondary-dark",
-    title: "Dukungan Eksekusi Berkelanjutan",
-    desc: "Riset brand mendalam, stack teknologi tangguh, serta strategi pemasaran berkesinambungan.",
+    title: "Solusi Kreatif All-in-One",
+    desc: "Solusi menyeluruh dari branding hingga implementasi strategi pemasaran yang lengkap.",
     image: "/images/brainstorm.jpg",
     label: "Bersama Skena Network",
   },
@@ -35,7 +35,7 @@ export default function WhyUs() {
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <SectionBadge>Keunggulan Ekosistem</SectionBadge>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-primary sm:text-4xl">
-            Mengapa ratusan brand memilih bertumbuh bersama Skena?
+            Mengapa brand memilih bertumbuh bersama Skena?
           </h2>
           <p className="mt-2 text-base text-slate-600">
             Kombinasi kekuatan pemikiran strategis, talenta kreatif berdedikasi, serta standar

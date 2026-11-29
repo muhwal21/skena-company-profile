@@ -1,4 +1,4 @@
-export type PortfolioCategory = "branding" | "web" | "mobile";
+export type PortfolioCategory = "branding" | "web" | "social";
 
 export type Project = {
   title: string;
@@ -10,68 +10,68 @@ export type Project = {
 
 export const portfolioFilters: { label: string; value: PortfolioCategory | "all" }[] = [
   { label: "Semua Proyek", value: "all" },
-  { label: "Branding & Packaging", value: "branding" },
-  { label: "Web & Platform", value: "web" },
-  { label: "Mobile App & UI/UX", value: "mobile" },
+  { label: "Branding & Design", value: "branding" },
+  { label: "Website Development", value: "web" },
+  { label: "Social Media", value: "social" },
 ];
 
 export const projects: Project[] = [
   // Baris 1 (bergerak ke kiri)
   {
-    title: "Bank Sulselbar Mobile",
-    label: "Mobile App & Fintech",
-    image: "/images/mobile-apps.jpg",
-    category: "mobile",
-    row: 1,
-  },
-  {
-    title: "Kalla Brand Ecosystem",
-    label: "Branding & Packaging",
-    image: "/images/company-profile.jpg",
+    title: "Bank Sulselbar Prosperity Kit",
+    label: "Branding & Design",
+    image: "/images/portfolio/bank-sulselbar-prosperity-kit.jpg",
     category: "branding",
     row: 1,
   },
   {
-    title: "Gojek Timur Hyperlocal",
-    label: "Digital Campaign",
-    image: "/images/brainstorm.jpg",
+    title: "Jakarta Sports Week",
+    label: "Event Branding",
+    image: "/images/portfolio/jakarta-sports-week.jpg",
     category: "branding",
     row: 1,
   },
   {
-    title: "Telkomsel SME Portal",
-    label: "Web & Headless CMS",
-    image: "/images/team-office.jpg",
+    title: "Bank BTN",
+    label: "Website Development",
+    image: "/images/portfolio/bank-btn-website.jpg",
     category: "web",
+    row: 1,
+  },
+  {
+    title: "Bosch Home Appliance",
+    label: "Social Media Management",
+    image: "/images/portfolio/bosch-social-media.jpg",
+    category: "social",
     row: 1,
   },
   // Baris 2 (bergerak ke kanan)
   {
-    title: "SaaS Analytics Engine",
-    label: "UI/UX Design",
-    image: "/images/team-office.jpg",
-    category: "mobile",
-    row: 2,
-  },
-  {
-    title: "Artisan Coffee Roasters",
-    label: "Packaging & Identity",
-    image: "/images/brainstorm.jpg",
+    title: "Browcyl",
+    label: "Brand Identity",
+    image: "/images/portfolio/browcyl-branding.jpg",
     category: "branding",
     row: 2,
   },
   {
-    title: "Smart City Dashboard",
-    label: "Public Tech Platform",
-    image: "/images/mobile-apps.jpg",
+    title: "PSM Makassar",
+    label: "Website Development",
+    image: "/images/portfolio/psm-makassar-website.jpg",
     category: "web",
     row: 2,
   },
   {
-    title: "National TVC Campaign",
-    label: "Video Production",
-    image: "/images/company-profile.jpg",
-    category: "branding",
+    title: "Telkomsel RoaMAX",
+    label: "Social Media Management",
+    image: "/images/portfolio/telkomsel-roamax.jpg",
+    category: "social",
+    row: 2,
+  },
+  {
+    title: "Kalla Fair",
+    label: "Website Development",
+    image: "/images/portfolio/kalla-fair-website.jpg",
+    category: "web",
     row: 2,
   },
 ];

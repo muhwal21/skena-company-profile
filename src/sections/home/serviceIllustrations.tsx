@@ -142,4 +142,16 @@ export const serviceIllustrations: Record<string, ReactNode> = {
       </div>
     </div>
   ),
+  collaboration: (
+    <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-emerald-100 via-teal-200 to-cyan-200 p-4">
+      <div className="h-16 w-16 rounded-full bg-emerald-500/80" />
+      <div className="-ml-5 flex h-16 w-16 items-center justify-center rounded-full bg-primary/80 text-2xl font-bold text-white">
+        +
+      </div>
+      <div className="-ml-5 h-16 w-16 rounded-full bg-secondary/90" />
+      <div className="absolute right-3 bottom-3 rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold text-slate-800">
+        PARTNER
+      </div>
+    </div>
+  ),
 };

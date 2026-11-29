@@ -126,8 +126,7 @@ export default function Portfolio() {
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
             <span>
-              Menampilkan 50+ variasi deliverables: Mobile UI, SaaS Platform, Brand Packaging, Photo
-              &amp; Video Production
+              Proyek pilihan: Branding &amp; Design, Website Development, Social Media, dan Event
             </span>
           </div>
           <div className="flex items-center gap-4 text-xs font-semibold text-slate-700">

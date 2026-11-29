@@ -1,3 +1,4 @@
+import CaseStudies from "../sections/home/CaseStudies";
 import Hero from "../sections/home/Hero";
 import Methodology from "../sections/home/Methodology";
 import Portfolio from "../sections/home/Portfolio";
@@ -16,6 +17,7 @@ export default function Home() {
       <Services />
       <Portfolio />
       <Methodology />
+      <CaseStudies />
     </>
   );
 }

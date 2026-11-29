@@ -1,14 +1,18 @@
 const brands = [
   "Telkomsel",
-  "Gojek Indonesia",
+  "Gojek",
   "Traveloka",
+  "Bank Indonesia",
   "Bank Sulselbar",
   "Bank BTN",
   "Bank BSI",
   "Kemenkes RI",
+  "XL Axiata",
+  "Bosch",
   "Pupuk Indonesia",
-  "PGN Energy",
-  "MilenialFest",
+  "Astra Motor",
+  "PSM Makassar",
+  "Narasi",
 ];
 
 export default function TrustedBrands() {
@@ -16,8 +20,7 @@ export default function TrustedBrands() {
     <section className="border-b border-surface-border bg-white py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="mb-4 text-center text-xs font-bold tracking-widest text-slate-400 uppercase">
-          Dipercaya lebih dari 150+ brand, korporasi nasional, BUMN, dan instansi pemerintahan
-          terkemuka
+          Dipercaya 50+ brand, korporasi nasional, BUMN, dan instansi pemerintahan
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
           {brands.map((brand) => (
