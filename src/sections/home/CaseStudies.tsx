@@ -31,9 +31,9 @@ export default function CaseStudies() {
   return (
     <section id="case-studies" className="relative overflow-hidden bg-slate-900 py-20 text-white">
       <BrandAccent
-        variant="wave"
+        variant="loop"
         onDark
-        className="absolute bottom-0 left-0 w-64 -scale-x-100 opacity-60 lg:w-96"
+        className="absolute bottom-0 left-0 w-64 opacity-60 lg:w-80"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}

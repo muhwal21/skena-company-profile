@@ -4,6 +4,7 @@ import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER, services } from "../../data/services";
 import { serviceIllustrations } from "./serviceIllustrations";
+import BrandAccent from "../../components/ui/BrandAccent";
 
 const COMPANY_PROFILE_PDF =
   "https://downloads.ctfassets.net/vgp5nv4v00bc/6aqstgtqmL2KWSiQD30FmN/881c001aa7693293552e22839000ab52/COMPANY_PROFILE_SKENA_2025__1_.pdf";
@@ -37,8 +38,12 @@ export default function Services() {
   };
 
   return (
-    <section id="program-katalog" className="bg-surface py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="program-katalog" className="relative overflow-hidden bg-surface py-20">
+      <BrandAccent
+        variant="rings"
+        className="absolute top-10 right-0 hidden w-36 -scale-x-100 md:block lg:w-44"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
         <div className="mb-10 max-w-3xl">
           <SectionBadge icon="layers" className="mb-3 bg-secondary/20 text-primary">

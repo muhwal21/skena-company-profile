@@ -1,5 +1,6 @@
 import SectionBadge from "../../components/ui/SectionBadge";
 import Highlight from "../../components/ui/Highlight";
+import BrandAccent from "../../components/ui/BrandAccent";
 
 const reasons = [
   {
@@ -30,8 +31,15 @@ const reasons = [
 
 export default function WhyUs() {
   return (
-    <section id="keunggulan" className="border-y border-surface-border bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="keunggulan"
+      className="relative overflow-hidden border-y border-surface-border bg-white py-20"
+    >
+      <BrandAccent
+        variant="ribbon"
+        className="absolute top-14 left-0 hidden w-52 md:block lg:w-64"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul section */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <SectionBadge>Keunggulan Ekosistem</SectionBadge>

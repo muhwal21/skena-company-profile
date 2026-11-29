@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SectionBadge from "../../components/ui/SectionBadge";
+import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import {
   portfolioFilters,
@@ -54,8 +55,15 @@ export default function Portfolio() {
   const marqueeTwo = buildMarquee(rowTwo.length > 0 ? rowTwo : rowOne);
 
   return (
-    <section id="portfolio-showcase" className="border-b border-surface-border bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="portfolio-showcase"
+      className="relative overflow-hidden border-b border-surface-border bg-white py-20"
+    >
+      <BrandAccent
+        variant="zigzag"
+        className="absolute bottom-8 left-0 hidden w-44 md:block lg:w-52"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

@@ -1,3 +1,5 @@
+import BrandAccent from "../../components/ui/BrandAccent";
+
 const stats = [
   { value: "Sejak 2020", label: "Berkarya di Industri Kreatif", highlight: true },
   { value: "50+", label: "Klien Brand & Instansi", highlight: false },
@@ -7,8 +9,12 @@ const stats = [
 
 export default function StatsBar() {
   return (
-    <section className="w-full bg-surface pb-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative w-full overflow-hidden bg-surface pb-12">
+      <BrandAccent
+        variant="dash"
+        className="absolute top-1/2 left-0 hidden w-14 -translate-y-1/2 lg:block"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mt-12 flex w-full items-center justify-center border-y border-slate-200 px-4 py-10 sm:px-8 lg:px-10">
           <div className="mx-auto grid w-full max-w-6xl grid-cols-2 items-center gap-6 divide-slate-200/80 text-center md:grid-cols-4 md:divide-x lg:gap-8">
             {stats.map((stat) => (

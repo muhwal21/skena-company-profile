@@ -1,3 +1,5 @@
+import BrandAccent from "../../components/ui/BrandAccent";
+
 const clients = [
   { name: "Kementerian Kesehatan RI", logo: "kemenkes" },
   { name: "Telkomsel", logo: "telkomsel" },
@@ -21,8 +23,12 @@ const clients = [
 
 export default function TrustedBrands() {
   return (
-    <section className="border-b border-surface-border bg-white py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden border-b border-surface-border bg-white py-12">
+      <BrandAccent
+        variant="arcs"
+        className="absolute right-0 bottom-0 hidden w-28 -scale-100 md:block"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="mb-6 text-center text-xs font-bold tracking-widest text-slate-400 uppercase">
           Dipercaya 50+ brand, korporasi nasional, BUMN, dan instansi pemerintahan
         </p>
