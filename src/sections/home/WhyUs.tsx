@@ -15,7 +15,7 @@ const reasons: {
   caption: string;
 }[] = [
   {
-    logo: null, // logo asli belum tersedia (versi company profile terlalu buram)
+    logo: "/images/clients/bebek-tepi-sawah.png",
     brand: "Bebek Tepi Sawah",
     topBorder: "border-t-skena-navy",
     glow: "bg-skena-navy/15",
@@ -86,9 +86,9 @@ export default function WhyUs() {
 
               <div className="relative p-5">
                 {/* Logo klien */}
-                <div className="mb-3 flex h-9 items-center">
+                <div className="mb-3 flex h-11 items-center">
                   {item.logo ? (
-                    <img src={item.logo} alt={item.brand} className="h-9 w-auto" />
+                    <img src={item.logo} alt={item.brand} className="h-11 w-auto" />
                   ) : (
                     <span className="font-display text-base font-bold text-slate-700">
                       {item.brand}
