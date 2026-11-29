@@ -1,4 +1,6 @@
 import BrandAccent from "../../components/ui/BrandAccent";
+import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
+import { WHATSAPP_NUMBER } from "../../data/services";
 
 const serviceTags = [
   "Branding & Design",
@@ -55,12 +57,12 @@ export default function Hero() {
                 <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
               </a>
               <a
-                href="https://wa.me/628114220204"
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Skena, saya ingin konsultasi.")}`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark sm:text-base"
               >
-                <span className="material-symbols-outlined text-[20px] text-white">chat</span>
+                <WhatsAppIcon className="h-5 w-5" />
                 <span>Hubungi Kami</span>
               </a>
             </div>
