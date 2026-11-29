@@ -11,15 +11,6 @@ export type Service = {
 
 export const WHATSAPP_NUMBER = "628114220204";
 
-export const serviceFilters: { label: string; value: ServiceCategory | "all" }[] = [
-  { label: "Semua Layanan", value: "all" },
-  { label: "Branding & Design", value: "branding" },
-  { label: "Website Development", value: "web" },
-  { label: "Social Media & KOL", value: "social" },
-  { label: "Video & Documentation", value: "video" },
-  { label: "Event & Activation", value: "event" },
-];
-
 export const services: Service[] = [
   {
     id: "branding",

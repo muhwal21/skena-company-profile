@@ -16,6 +16,11 @@
   --color-text-main: #0f172a;
   --color-text-muted: #64748b;
 
+  /* Warna asli brand Skena (dari company profile) */
+  --color-skena-navy: #2b2e71;
+  --color-skena-yellow: #efcc4a;
+  --color-skena-pink: #e23e61;
+
   /* Font */
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;

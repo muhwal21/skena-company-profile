@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import SkenaLogo from "../ui/SkenaLogo";
 
 const serviceLinks = [
   {
@@ -37,11 +38,14 @@ export default function Navbar() {
 
       <header className="border-b border-surface-border bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Logo (sementara teks, ganti <img> kalau logo asli sudah ada) */}
-          <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeMobile}>
-            <span className="font-display text-2xl font-bold tracking-tight text-primary">
-              SKENA<span className="text-accent">.</span>
-            </span>
+          {/* Logo */}
+          <Link
+            to="/"
+            className="flex shrink-0 items-center"
+            onClick={closeMobile}
+            aria-label="SKENA Digital Creative Agency"
+          >
+            <SkenaLogo className="h-9 text-[26px]" />
           </Link>
 
           {/* Menu desktop */}
