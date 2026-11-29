@@ -34,7 +34,7 @@ export default function Navbar() {
   return (
     <div className="fixed inset-x-0 top-0 z-50 shadow-sm">
       {/* Announcement bar (kosong di desain) */}
-      <div className="border-b border-white/10 bg-primary px-4 py-2 text-xs font-medium text-white md:text-sm" />
+      <div className="border-b border-white/10 bg-skena-navy px-4 py-2 text-xs font-medium text-white md:text-sm" />
 
       <header className="border-b border-surface-border bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -89,13 +89,13 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="#"
-              className="hidden items-center justify-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 transition-all hover:border-primary hover:text-primary md:inline-flex"
+              className="hidden items-center justify-center rounded-lg border border-slate-900 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white md:inline-flex"
             >
               Masuk Portal
             </a>
             <a
               href="#konsultasi"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#C2335F]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f]"
             >
               <span className="material-symbols-outlined text-[18px]">chat</span>
               <span>Mulai Konsultasi</span>
@@ -145,7 +145,7 @@ export default function Navbar() {
             <a
               href="#"
               onClick={closeMobile}
-              className="mt-4 flex items-center justify-center rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-700 md:hidden"
+              className="mt-4 flex items-center justify-center rounded-lg border border-slate-900 px-4 py-2.5 text-sm font-bold text-slate-900 md:hidden"
             >
               Masuk Portal
             </a>

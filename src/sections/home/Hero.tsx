@@ -55,7 +55,7 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#program-katalog"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-900 bg-transparent px-6 py-3 text-sm font-bold text-slate-900 transition-all hover:bg-slate-900 hover:text-white sm:text-base"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-all hover:bg-slate-900 hover:text-white sm:text-base"
               >
                 <span>Lihat Layanan</span>
                 <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
@@ -64,7 +64,7 @@ export default function Hero() {
                 href="https://wa.me/628114220204"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#008f4c] px-6 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#007a41] sm:text-base"
+                className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark sm:text-base"
               >
                 <span className="material-symbols-outlined text-[20px] text-white">chat</span>
                 <span>Hubungi Kami</span>

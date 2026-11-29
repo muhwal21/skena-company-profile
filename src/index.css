@@ -18,8 +18,10 @@
 
   /* Warna asli brand Skena (dari company profile) */
   --color-skena-navy: #2b2e71;
+  --color-skena-navy-dark: #1f2157;
   --color-skena-yellow: #efcc4a;
   --color-skena-pink: #e23e61;
+  --color-skena-blue: #bfdbfe; /* biru muda: highlight judul & badge */
 
   /* Font */
   --font-display: "Space Grotesk", sans-serif;
@@ -90,12 +92,10 @@
   );
 }
 
-/* Highlight ala stabilo di bawah teks judul */
+/* Highlight ala stabilo (biru muda) di bawah teks judul */
 .marker {
-  background-image: linear-gradient(
-    transparent 55%,
-    color-mix(in srgb, var(--color-skena-yellow) 50%, transparent) 55%
-  );
+  /* Pita biru muda di ±40% bagian bawah teks */
+  background-image: linear-gradient(transparent 58%, var(--color-skena-blue) 58%);
   padding: 0 0.12em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;

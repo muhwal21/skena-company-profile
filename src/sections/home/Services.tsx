@@ -46,7 +46,7 @@ export default function Services() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
         <div className="mb-10 max-w-3xl">
-          <SectionBadge icon="layers" className="mb-3 bg-secondary/20 text-primary">
+          <SectionBadge icon="layers" className="mb-3">
             Layanan &amp; Solusi Skena
           </SectionBadge>
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -91,7 +91,7 @@ export default function Services() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-[#008f4c] px-4 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#007a41]"
+                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
               >
                 <WhatsAppIcon />
                 <span>Hubungi Kami</span>
@@ -114,7 +114,7 @@ export default function Services() {
               aria-label="Sebelumnya"
               onClick={() => scrollByCard(-1)}
               disabled={progress <= 0}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-opacity hover:bg-primary disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
               <span className="material-symbols-outlined text-[20px]">chevron_left</span>
             </button>
@@ -123,7 +123,7 @@ export default function Services() {
               aria-label="Berikutnya"
               onClick={() => scrollByCard(1)}
               disabled={progress >= 0.99}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-opacity hover:bg-primary disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
               <span className="material-symbols-outlined text-[20px]">chevron_right</span>
             </button>
@@ -150,7 +150,7 @@ export default function Services() {
             href={COMPANY_PROFILE_PDF}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow transition-all hover:bg-primary"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
           >
             <span className="material-symbols-outlined text-[18px]">download</span>
             <span>Unduh Company Profile</span>

@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-3 text-text-muted">Halaman yang kamu cari tidak ditemukan.</p>
       <Link
         to="/"
-        className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
+        className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-skena-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-skena-navy-dark"
       >
         <span className="material-symbols-outlined text-lg">arrow_back</span>
         Kembali ke Beranda

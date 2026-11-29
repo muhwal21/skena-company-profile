@@ -39,7 +39,7 @@ export default function CaseStudies() {
         {/* Judul */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionBadge icon="stars" className="mb-2 bg-secondary/20 text-secondary">
+            <SectionBadge icon="stars" className="mb-2">
               Spotlight Kisah Sukses
             </SectionBadge>
             <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">

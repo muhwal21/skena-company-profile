@@ -67,7 +67,7 @@ export default function Portfolio() {
         {/* Judul */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionBadge icon="palette" className="mb-3 bg-primary/10 text-primary">
+            <SectionBadge icon="palette" className="mb-3">
               Portfolio &amp; Karya Terpilih
             </SectionBadge>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
