@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
-import { WHATSAPP_NUMBER, services } from "../../data/services";
+import {
+  WHATSAPP_NUMBER,
+  serviceCategories,
+  services,
+  type ServiceCategory,
+} from "../../data/services";
 import { serviceIllustrations } from "./serviceIllustrations";
 import BrandAccent from "../../components/ui/BrandAccent";
 
@@ -12,6 +17,7 @@ export default function Services() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [thumbWidth, setThumbWidth] = useState(25);
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("branding");
 
   // Hitung posisi garis progres sesuai posisi scroll
   const updateProgress = () => {
@@ -20,6 +26,26 @@ export default function Services() {
     const maxScroll = el.scrollWidth - el.clientWidth;
     setThumbWidth((el.clientWidth / el.scrollWidth) * 100);
     setProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
+
+    // Kategori aktif = kategori kartu paling kiri yang sedang terlihat
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    if (card) {
+      const step = card.offsetWidth + 24;
+      const index =
+        el.scrollLeft >= maxScroll - 2 ? services.length - 1 : Math.round(el.scrollLeft / step);
+      const current = services[Math.min(index, services.length - 1)];
+      if (current) setActiveCategory(current.category);
+    }
+  };
+
+  // Lompat ke kartu pertama dari kategori yang dipilih
+  const goToCategory = (category: ServiceCategory) => {
+    const el = trackRef.current;
+    const index = services.findIndex((s) => s.category === category);
+    const card = el?.querySelectorAll<HTMLElement>("[data-card]")[index];
+    if (!el || !card) return;
+    el.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
+    setActiveCategory(category);
   };
 
   useEffect(() => {
@@ -53,11 +79,32 @@ export default function Services() {
           </p>
         </div>
 
+        {/* Chip kategori: klik untuk lompat, ikut menyala saat digeser */}
+        <div className="custom-scrollbar mb-6 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1">
+          {serviceCategories.map((cat) => {
+            const isActive = activeCategory === cat.value;
+            return (
+              <button
+                key={cat.value}
+                type="button"
+                onClick={() => goToCategory(cat.value)}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${
+                  isActive
+                    ? "bg-skena-navy font-semibold text-white"
+                    : "border border-slate-300 bg-white font-medium text-slate-700 hover:border-skena-navy hover:text-skena-navy"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Baris kartu (bisa digeser) */}
         <div
           ref={trackRef}
           onScroll={updateProgress}
-          className="custom-scrollbar -mx-1 flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto px-1 pb-2"
+          className="custom-scrollbar relative -mx-1 flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto px-1 pb-2"
         >
           {services.map((service) => (
             <div

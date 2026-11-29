@@ -5,15 +5,9 @@ export const serviceIllustrations: Record<string, ReactNode> = {
   branding: (
     <div className="relative flex h-36 w-full flex-col justify-between overflow-hidden rounded-xl bg-linear-to-br from-skena-navy/10 via-skena-navy/20 to-skena-navy/30 p-3">
       <div className="flex items-center gap-2">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-sm font-bold text-slate-800 shadow-sm">
-          ♥
-        </div>
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-sm font-bold text-slate-800 shadow-sm">
-          💬
-        </div>
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-sm font-bold text-slate-800 shadow-sm">
-          👍
-        </div>
+        <div className="h-7 w-7 rounded-full bg-skena-navy shadow-sm" />
+        <div className="h-7 w-7 rounded-full bg-skena-pink shadow-sm" />
+        <div className="h-7 w-7 rounded-full bg-skena-yellow shadow-sm" />
       </div>
       <div className="flex h-16 items-end justify-between gap-1.5 pt-2">
         <div className="h-12 w-1/4 rounded-t-xl bg-skena-navy opacity-90" />
@@ -71,9 +65,7 @@ export const serviceIllustrations: Record<string, ReactNode> = {
         <span className="rounded-full bg-white/80 px-2.5 py-1 text-xs font-bold text-skena-navy">
           @creator
         </span>
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-xs font-bold text-skena-navy shadow-sm">
-          ★
-        </div>
+        <div className="h-6 w-6 rounded-full bg-skena-pink shadow-sm" />
       </div>
       <div className="flex items-center justify-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-skena-navy text-xs font-bold text-white">
@@ -96,11 +88,13 @@ export const serviceIllustrations: Record<string, ReactNode> = {
         <div className="h-6 w-6 -rotate-12 transform rounded bg-skena-yellow/80" />
       </div>
       <div className="flex h-8 items-center justify-around rounded-lg bg-white/70 px-2">
-        <span className="text-[10px] font-bold tracking-wider text-slate-800 uppercase">Stage</span>
-        <span className="text-[10px] font-bold tracking-wider text-slate-800 uppercase">
+        <span className="text-[10px] font-bold tracking-wider text-skena-navy uppercase">
+          Stage
+        </span>
+        <span className="text-[10px] font-bold tracking-wider text-skena-navy uppercase">
           Lighting
         </span>
-        <span className="text-[10px] font-bold tracking-wider text-slate-800 uppercase">
+        <span className="text-[10px] font-bold tracking-wider text-skena-navy uppercase">
           Activation
         </span>
       </div>
@@ -149,7 +143,7 @@ export const serviceIllustrations: Record<string, ReactNode> = {
         +
       </div>
       <div className="-ml-5 h-16 w-16 rounded-full bg-skena-yellow" />
-      <div className="absolute right-3 bottom-3 rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold text-slate-800">
+      <div className="absolute right-3 bottom-3 rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-bold text-skena-navy">
         PARTNER
       </div>
     </div>

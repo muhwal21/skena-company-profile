@@ -1,41 +1,57 @@
 import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
+import { useVideoModal } from "../../store/videoModal";
 
 // Tiap kartu punya satu warna Skena: navy, pink (merah), kuning
-const reasons = [
+const reasons: {
+  logo: string | null;
+  brand: string;
+  topBorder: string;
+  glow: string;
+  title: string;
+  desc: string;
+  poster: string;
+  video: string;
+  caption: string;
+}[] = [
   {
-    icon: "handshake",
-    iconStyle: "bg-skena-navy text-white",
+    logo: null, // logo asli belum tersedia (versi company profile terlalu buram)
+    brand: "Bebek Tepi Sawah",
+    topBorder: "border-t-skena-navy",
     glow: "bg-skena-navy/15",
-    title: "Kemitraan Terbukti di Industri",
-    desc: "Dipercaya brand nasional, BUMN, hingga instansi pemerintahan di berbagai sektor bisnis.",
-    image: "/images/company-profile.jpg",
-    caption: "Klien & Mitra",
-    captionStyle: "bg-skena-navy text-white",
+    title: "Kemitraan Jangka Panjang",
+    desc: "4 tahun berjalan bersama Bebek Tepi Sawah, dibangun lewat strategi, ide, dan kepercayaan di setiap komunikasi.",
+    poster: "/images/videos/bebek-tepi-sawah.jpg",
+    video: "/videos/bebek-tepi-sawah.mp4",
+    caption: "Bebek Tepi Sawah",
   },
   {
-    icon: "military_tech",
-    iconStyle: "bg-skena-pink text-white",
+    logo: "/images/clients/telkom-indonesia.svg",
+    brand: "Telkom Indonesia",
+    topBorder: "border-t-skena-pink",
     glow: "bg-skena-pink/15",
-    title: "Tim Profesional Berpengalaman",
-    desc: "Marketer, desainer, dan spesialis berpengalaman yang membantu mencapai target brand Anda.",
-    image: "/images/team-office.jpg",
-    caption: "Tim Kreatif",
-    captionStyle: "bg-skena-pink text-white",
+    title: "Tim yang Turun ke Lapangan",
+    desc: "Menyusuri Desa Bojo, Barru, untuk mendokumentasikan penanaman mangrove dalam program CSR Telkom Regional V.",
+    poster: "/images/videos/telkom-regional-v.jpg",
+    video: "/videos/telkom-regional-v.mp4",
+    caption: "Telkom Regional V",
   },
   {
-    icon: "business_center",
-    iconStyle: "bg-skena-yellow text-skena-navy",
+    logo: "/images/clients/gojek.svg",
+    brand: "Gojek",
+    topBorder: "border-t-skena-yellow",
     glow: "bg-skena-yellow/25",
-    title: "Solusi Kreatif All-in-One",
-    desc: "Solusi menyeluruh dari branding hingga implementasi strategi pemasaran yang lengkap.",
-    image: "/images/brainstorm.jpg",
-    caption: "Satu Tim, Semua Layanan",
-    captionStyle: "bg-skena-yellow text-skena-navy",
+    title: "Event dari Konsep sampai Panggung",
+    desc: "Dipercaya Gojek merancang alur Press Conference Festival Ada Jalan 2025 agar narasi inovasinya tersampaikan tepat sasaran.",
+    poster: "/images/videos/gojek-festival-ada-jalan.jpg",
+    video: "/videos/gojek-festival-ada-jalan.mp4",
+    caption: "Gojek Festival Ada Jalan",
   },
 ];
 
 export default function WhyUs() {
+  const openVideo = useVideoModal((state) => state.open);
+
   return (
     <section
       id="keunggulan"
@@ -61,46 +77,53 @@ export default function WhyUs() {
           {reasons.map((item) => (
             <div
               key={item.title}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-t-4 border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:shadow-xl ${item.topBorder}`}
             >
               {/* Semburat warna lembut di pojok kanan atas */}
               <div
                 className={`pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full blur-3xl ${item.glow}`}
               />
 
-              <div className="relative p-6">
-                <div className="mb-3 flex items-center gap-3.5">
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.iconStyle}`}
-                  >
-                    <span className="material-symbols-outlined text-[24px]">{item.icon}</span>
-                  </div>
-                  <h3 className="font-display text-lg leading-snug font-bold text-slate-900 sm:text-xl">
-                    {item.title}
-                  </h3>
+              <div className="relative p-5">
+                {/* Logo klien */}
+                <div className="mb-3 flex h-9 items-center">
+                  {item.logo ? (
+                    <img src={item.logo} alt={item.brand} className="h-9 w-auto" />
+                  ) : (
+                    <span className="font-display text-base font-bold text-slate-700">
+                      {item.brand}
+                    </span>
+                  )}
                 </div>
-                <p className="text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                <h3 className="font-display text-lg leading-snug font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
               </div>
 
-              {/* Foto menempel ke tepi bawah kartu + pita teks */}
-              <div className="relative aspect-16/10 overflow-hidden">
+              {/* Cover video (dari frame judul Reels Skena) menempel ke tepi bawah kartu */}
+              <button
+                type="button"
+                onClick={() => openVideo(item.video, `Skena × ${item.caption}`)}
+                aria-label={`Putar video Skena × ${item.caption}`}
+                className="relative block aspect-4/3 w-full cursor-pointer overflow-hidden text-left"
+              >
                 <img
-                  src={item.image}
-                  alt={item.title}
+                  src={item.poster}
+                  alt={`Video Skena × ${item.caption}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
-                <div className="absolute bottom-4 left-0">
-                  <span className="mb-1 block pl-5 text-sm font-semibold text-white/90">Skena</span>
-                  {/* Pita menempel dari tepi kiri, ujung kanan bulat penuh */}
-                  <span
-                    className={`inline-block rounded-r-full py-1.5 pr-5 pl-5 font-display text-xl leading-none font-bold sm:text-2xl ${item.captionStyle}`}
-                  >
-                    {item.caption}
+                <span className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
+                {/* Tombol play */}
+                <span className="absolute right-4 bottom-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/90 bg-black/40 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-skena-navy">
+                    <span className="material-symbols-outlined pl-0.5 text-[26px]">play_arrow</span>
                   </span>
-                </div>
-              </div>
+                </span>
+              </button>
             </div>
           ))}
         </div>

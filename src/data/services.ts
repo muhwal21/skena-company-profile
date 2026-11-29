@@ -11,6 +11,15 @@ export type Service = {
 
 export const WHATSAPP_NUMBER = "628114220204";
 
+export const serviceCategories: { label: string; value: ServiceCategory }[] = [
+  { label: "Branding", value: "branding" },
+  { label: "Website", value: "web" },
+  { label: "Social Media & KOL", value: "social" },
+  { label: "Video & Dokumentasi", value: "video" },
+  { label: "Event & Lainnya", value: "event" },
+];
+
+// Urutan dikelompokkan per kategori (dipakai chip navigasi di carousel)
 export const services: Service[] = [
   {
     id: "branding",
@@ -37,6 +46,14 @@ export const services: Service[] = [
     waText: "Halo Skena, saya tertarik konsultasi Social Media Management",
   },
   {
+    id: "kol",
+    title: "KOL/Influencer Marketing",
+    category: "social",
+    tags: ["KOL Scouting", "Campaign Strategy", "Analytic & Reporting"],
+    desc: "Pencarian KOL, penyusunan brief, hingga laporan performa untuk memperkuat kampanye brand Anda.",
+    waText: "Halo Skena, saya tertarik konsultasi KOL/Influencer Marketing",
+  },
+  {
     id: "video",
     title: "Video Marketing",
     category: "video",
@@ -45,12 +62,12 @@ export const services: Service[] = [
     waText: "Halo Skena, saya tertarik konsultasi Video Marketing",
   },
   {
-    id: "kol",
-    title: "KOL/Influencer Marketing",
-    category: "social",
-    tags: ["KOL Scouting", "Campaign Strategy", "Analytic & Reporting"],
-    desc: "Pencarian KOL, penyusunan brief, hingga laporan performa untuk memperkuat kampanye brand Anda.",
-    waText: "Halo Skena, saya tertarik konsultasi KOL/Influencer Marketing",
+    id: "documentation",
+    title: "Documentation",
+    category: "video",
+    tags: ["Event Documentation", "Company Profile", "Annual Report"],
+    desc: "Dokumentasi foto dan video berkualitas untuk event, company profile, hingga laporan tahunan.",
+    waText: "Halo Skena, saya tertarik konsultasi Documentation",
   },
   {
     id: "event",
@@ -67,14 +84,6 @@ export const services: Service[] = [
     tags: ["Sticker GIF", "Filter Instagram", "Filter Zoom"],
     desc: "Fitur digital interaktif seperti sticker GIF dan filter media sosial untuk meningkatkan engagement.",
     waText: "Halo Skena, saya tertarik konsultasi Digital Feature",
-  },
-  {
-    id: "documentation",
-    title: "Documentation",
-    category: "video",
-    tags: ["Event Documentation", "Company Profile", "Annual Report"],
-    desc: "Dokumentasi foto dan video berkualitas untuk event, company profile, hingga laporan tahunan.",
-    waText: "Halo Skena, saya tertarik konsultasi Documentation",
   },
   {
     id: "collaboration",
