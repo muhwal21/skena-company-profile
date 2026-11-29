@@ -3,7 +3,7 @@ import { Link } from "react-router";
 export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <p className="font-display text-7xl font-bold text-primary">404</p>
+      <p className="font-display text-7xl font-bold text-slate-900">404</p>
       <p className="mt-3 text-text-muted">Halaman yang kamu cari tidak ditemukan.</p>
       <Link
         to="/"

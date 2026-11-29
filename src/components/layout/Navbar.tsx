@@ -64,7 +64,7 @@ export default function Navbar() {
                     href="#program-katalog"
                     className="block rounded-lg p-2.5 transition-colors hover:bg-slate-50"
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-primary">
+                    <div className="flex items-center gap-1.5 font-bold text-slate-900">
                       <span className={`h-2 w-2 rounded-full ${item.dot}`} />
                       {item.title}
                     </div>
@@ -125,7 +125,7 @@ export default function Navbar() {
                 key={item.title}
                 href="#program-katalog"
                 onClick={closeMobile}
-                className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-semibold text-primary hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
               >
                 <span className={`h-2 w-2 rounded-full ${item.dot}`} />
                 {item.title}

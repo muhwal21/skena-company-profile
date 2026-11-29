@@ -1,4 +1,5 @@
 import SectionBadge from "../../components/ui/SectionBadge";
+import Highlight from "../../components/ui/Highlight";
 
 const caseStudies = [
   {
@@ -36,7 +37,7 @@ export default function CaseStudies() {
               Spotlight Kisah Sukses
             </SectionBadge>
             <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-              Hasil Nyata dari Kemitraan Strategis
+              <Highlight>Hasil Nyata</Highlight> dari Kemitraan Strategis
             </h2>
           </div>
           <a

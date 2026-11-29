@@ -1,4 +1,5 @@
 import SectionBadge from "../../components/ui/SectionBadge";
+import Highlight from "../../components/ui/Highlight";
 
 const reasons = [
   {
@@ -34,8 +35,8 @@ export default function WhyUs() {
         {/* Judul section */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <SectionBadge>Keunggulan Ekosistem</SectionBadge>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-primary sm:text-4xl">
-            Mengapa brand memilih bertumbuh bersama Skena?
+          <h2 className="mt-3 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <Highlight>Mengapa</Highlight> brand memilih bertumbuh bersama Skena?
           </h2>
           <p className="mt-2 text-base text-slate-600">
             Kombinasi kekuatan pemikiran strategis, talenta kreatif berdedikasi, serta standar

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SectionBadge from "../../components/ui/SectionBadge";
+import Highlight from "../../components/ui/Highlight";
 import {
   portfolioFilters,
   projects,
@@ -61,8 +62,8 @@ export default function Portfolio() {
             <SectionBadge icon="palette" className="mb-3 bg-primary/10 text-primary">
               Portfolio &amp; Karya Terpilih
             </SectionBadge>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
-              Karya Kreatif &amp; Transformasi Digital Nyata
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Karya Kreatif &amp; <Highlight>Transformasi Digital</Highlight> Nyata
             </h2>
             <p className="mt-2 max-w-2xl text-base text-slate-600">
               Eksplorasi portofolio karya terpilih Skena dalam membantu brand nasional, BUMN, dan
@@ -71,7 +72,7 @@ export default function Portfolio() {
           </div>
           <a
             href="#case-studies"
-            className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-secondary"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-slate-900 transition-colors hover:text-secondary"
           >
             <span>Jelajahi Semua Portofolio</span>
             <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">

@@ -1,4 +1,5 @@
 import SectionBadge from "../../components/ui/SectionBadge";
+import Highlight from "../../components/ui/Highlight";
 
 const steps = [
   {
@@ -9,7 +10,7 @@ const steps = [
   },
   {
     number: "02",
-    numberColor: "text-primary",
+    numberColor: "text-slate-900",
     title: "2. Execute",
     desc: "Eksplorasi visual, pembuatan konsep kreatif, penulisan script, serta implementasi sistem kode modern.",
   },
@@ -33,8 +34,8 @@ export default function Methodology() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <SectionBadge>Metodologi Kerja</SectionBadge>
-          <h3 className="mt-2 font-display text-2xl font-extrabold text-primary sm:text-3xl">
-            4 Tahap Eksekusi Proyek Skena
+          <h3 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <Highlight>4 Tahap</Highlight> Eksekusi Proyek Skena
           </h3>
           <p className="mt-1 text-sm text-slate-600">
             Standar sprint terstruktur dari tahap inisiasi awal hingga peluncuran aset berstandar
@@ -51,7 +52,7 @@ export default function Methodology() {
               <div className={`mb-2 font-display text-3xl font-extrabold ${step.numberColor}`}>
                 {step.number}
               </div>
-              <div className="mb-1 font-display text-base font-bold tracking-wider text-primary uppercase">
+              <div className="mb-1 font-display text-base font-bold tracking-wider text-slate-900 uppercase">
                 {step.title}
               </div>
               <p className="text-xs leading-relaxed text-slate-600">{step.desc}</p>
