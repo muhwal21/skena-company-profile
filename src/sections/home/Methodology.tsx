@@ -1,4 +1,5 @@
 import SectionBadge from "../../components/ui/SectionBadge";
+import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 
 const steps = [
@@ -30,8 +31,15 @@ const steps = [
 
 export default function Methodology() {
   return (
-    <section id="metodologi" className="border-y border-surface-border bg-white py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="metodologi"
+      className="relative overflow-hidden border-y border-surface-border bg-white py-20"
+    >
+      <BrandAccent
+        variant="swoosh"
+        className="absolute top-8 -right-6 hidden w-40 md:block lg:w-52"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-16 max-w-2xl text-center">
           <SectionBadge>Metodologi Kerja</SectionBadge>
           <h3 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">

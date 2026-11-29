@@ -1,4 +1,5 @@
 import SectionBadge from "../../components/ui/SectionBadge";
+import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 
 const caseStudies = [
@@ -29,6 +30,11 @@ const caseStudies = [
 export default function CaseStudies() {
   return (
     <section id="case-studies" className="relative overflow-hidden bg-slate-900 py-20 text-white">
+      <BrandAccent
+        variant="wave"
+        onDark
+        className="absolute bottom-0 left-0 w-64 -scale-x-100 opacity-60 lg:w-96"
+      />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">

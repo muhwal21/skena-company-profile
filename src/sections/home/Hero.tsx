@@ -1,3 +1,5 @@
+import BrandAccent from "../../components/ui/BrandAccent";
+
 const serviceTags = [
   "Branding & Design",
   "Social Media Management",
@@ -24,6 +26,12 @@ export default function Hero() {
             />
             <div className="absolute inset-0 bg-linear-to-r from-black via-black/90 to-transparent" />
           </div>
+
+          {/* Aksen Skena pojok kanan bawah */}
+          <BrandAccent
+            variant="wave"
+            className="absolute right-0 bottom-0 z-10 hidden w-72 sm:block lg:w-[420px]"
+          />
 
           {/* Konten */}
           <div className="relative z-10 max-w-2xl space-y-6 px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
