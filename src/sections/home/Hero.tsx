@@ -46,12 +46,6 @@ export default function Hero() {
           </div>
 
           <div className="space-y-4 pt-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-extrabold tracking-wider text-accent uppercase">
-              <span className="font-bold text-slate-700">With</span>
-              <span>Creative Excellence</span>
-              <span className="text-base text-accent">✦</span>
-            </div>
-
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#program-katalog"

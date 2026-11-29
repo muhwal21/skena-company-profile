@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import SectionBadge from "../../components/ui/SectionBadge";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER, services } from "../../data/services";
@@ -46,15 +45,11 @@ export default function Services() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
         <div className="mb-10 max-w-3xl">
-          <SectionBadge icon="layers" className="mb-3">
-            Layanan &amp; Solusi Skena
-          </SectionBadge>
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Layanan &amp; Solusi <Highlight>Pertumbuhan Bisnis</Highlight>
+            Pilihan <Highlight>layanan</Highlight> Skena
           </h2>
           <p className="mt-2 text-base text-slate-600">
-            Solusi holistik agensi mulai dari visual branding, platform digital modern, hingga
-            akselerasi konten kreatif berdampak nyata bagi pertumbuhan brand.
+            Dari branding sampai event, semuanya bisa dikerjakan bersama satu tim.
           </p>
         </div>
 

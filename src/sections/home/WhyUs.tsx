@@ -1,4 +1,3 @@
-import SectionBadge from "../../components/ui/SectionBadge";
 import Highlight from "../../components/ui/Highlight";
 import BrandAccent from "../../components/ui/BrandAccent";
 
@@ -42,13 +41,11 @@ export default function WhyUs() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul section */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <SectionBadge>Keunggulan Ekosistem</SectionBadge>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
-            <Highlight>Mengapa</Highlight> brand memilih bertumbuh bersama Skena?
+          <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <Highlight>Mengapa</Highlight> memilih Skena?
           </h2>
           <p className="mt-2 text-base text-slate-600">
-            Kombinasi kekuatan pemikiran strategis, talenta kreatif berdedikasi, serta standar
-            implementasi teknologi tingkat lanjut untuk hasil bisnis maksimal.
+            Tim kreatif yang paham bisnis, dari ide sampai eksekusi.
           </p>
         </div>
 

@@ -1,4 +1,3 @@
-import SectionBadge from "../../components/ui/SectionBadge";
 import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 
@@ -41,13 +40,11 @@ export default function Methodology() {
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-16 max-w-2xl text-center">
-          <SectionBadge>Metodologi Kerja</SectionBadge>
-          <h3 className="mt-2 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            <Highlight>4 Tahap</Highlight> Eksekusi Proyek Skena
-          </h3>
-          <p className="mt-1 text-sm text-slate-600">
-            Standar sprint terstruktur dari tahap inisiasi awal hingga peluncuran aset berstandar
-            tinggi.
+          <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <Highlight>Cara kerja</Highlight> Skena
+          </h2>
+          <p className="mt-2 text-base text-slate-600">
+            Empat tahap yang kami jalani di setiap proyek.
           </p>
         </div>
 

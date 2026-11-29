@@ -1,5 +1,4 @@
 import { useState } from "react";
-import SectionBadge from "../../components/ui/SectionBadge";
 import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import {
@@ -67,22 +66,18 @@ export default function Portfolio() {
         {/* Judul */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionBadge icon="palette" className="mb-3">
-              Portfolio &amp; Karya Terpilih
-            </SectionBadge>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Karya Kreatif &amp; <Highlight>Transformasi Digital</Highlight> Nyata
+              <Highlight>Karya</Highlight> Skena untuk brand-brand ini
             </h2>
             <p className="mt-2 max-w-2xl text-base text-slate-600">
-              Eksplorasi portofolio karya terpilih Skena dalam membantu brand nasional, BUMN, dan
-              tech unicorn bertumbuh melalui desain, teknologi, dan strategi konten.
+              Beberapa proyek pilihan untuk brand nasional, BUMN, dan instansi pemerintahan.
             </p>
           </div>
           <a
             href="#case-studies"
             className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-slate-900 transition-colors hover:text-secondary"
           >
-            <span>Jelajahi Semua Portofolio</span>
+            <span>Lihat kisah sukses</span>
             <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
               arrow_forward
             </span>
@@ -127,28 +122,6 @@ export default function Portfolio() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Info bawah */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-xs text-slate-600 sm:text-sm md:flex-row">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
-            <span>
-              Proyek pilihan: Branding &amp; Design, Website Development, Social Media, dan Event
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-semibold text-slate-700">
-            <span className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px] text-secondary">verified</span>
-              100% Original Work
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[16px] text-secondary">
-                rocket_launch
-              </span>
-              High-Impact Conversions
-            </span>
           </div>
         </div>
       </div>

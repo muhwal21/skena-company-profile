@@ -1,4 +1,3 @@
-import SectionBadge from "../../components/ui/SectionBadge";
 import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 
@@ -39,11 +38,8 @@ export default function CaseStudies() {
         {/* Judul */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionBadge icon="stars" className="mb-2">
-              Spotlight Kisah Sukses
-            </SectionBadge>
             <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-              <Highlight>Hasil Nyata</Highlight> dari Kemitraan Strategis
+              <Highlight>Kisah sukses</Highlight> klien Skena
             </h2>
           </div>
           <a
