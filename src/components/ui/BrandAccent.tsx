@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // cerminkan dengan class -scale-x-100.
 
 export type AccentVariant =
-  "wave" | "dash" | "swoosh" | "arcs" | "ribbon" | "rings" | "zigzag" | "loop";
+  "wave" | "dash" | "swoosh" | "arcs" | "ribbon" | "rings" | "zigzag" | "loop" | "slash";
 
 type BrandAccentProps = {
   variant?: AccentVariant;
@@ -23,6 +23,7 @@ const viewBoxes: Record<AccentVariant, string> = {
   rings: "0 0 220 220",
   zigzag: "0 0 300 170",
   loop: "0 0 300 230",
+  slash: "0 0 240 220",
 };
 
 export default function BrandAccent({
@@ -76,6 +77,14 @@ export default function BrandAccent({
         <path d="M0 170 A 170 170 0 0 1 170 0" strokeWidth="20" className={navy} />
         <path d="M0 118 A 118 118 0 0 1 118 0" strokeWidth="20" className="stroke-skena-yellow" />
         <path d="M0 66 A 66 66 0 0 1 66 0" strokeWidth="20" className="stroke-skena-pink" />
+      </>
+    ),
+    slash: (
+      <>
+        <path d="M-30 150 L 110 12" strokeWidth="24" className={navy} />
+        <path d="M-30 205 L 140 36" strokeWidth="24" className="stroke-skena-yellow" />
+        <path d="M60 192 L 112 140" strokeWidth="24" className="stroke-skena-pink" />
+        <circle cx="172" cy="62" r="13" className={navyFill} />
       </>
     ),
     ribbon: (

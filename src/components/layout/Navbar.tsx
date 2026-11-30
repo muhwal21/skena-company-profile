@@ -1,35 +1,39 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { serviceCategories, services } from "../../data/services";
+import { useServiceFocus } from "../../store/serviceFocus";
 import SkenaLogo from "../ui/SkenaLogo";
 
-const serviceLinks = [
-  {
-    title: "Brand Identity & Strategy",
-    desc: "Comprehensive brand guidelines & visual",
-    dot: "bg-secondary",
-  },
-  {
-    title: "Web & Tech Platform",
-    desc: "High-speed Next.js, Headless CMS, UI/UX",
-    dot: "bg-accent",
-  },
-  {
-    title: "Social Media Engine & Ads",
-    desc: "End-to-end TikTok, Reels, viral production",
-    dot: "bg-primary",
-  },
+const categoryDots = [
+  "bg-skena-navy",
+  "bg-skena-yellow",
+  "bg-skena-pink",
+  "bg-skena-blue",
+  "bg-secondary",
 ];
 
+// Isi dropdown diambil dari data layanan asli, dikelompokkan per kategori
+const serviceLinks = serviceCategories.map((cat, i) => {
+  const items = services.filter((s) => s.category === cat.value);
+  return {
+    label: cat.label,
+    desc: items.map((s) => s.title).join(" · "),
+    firstId: items[0]?.id ?? "",
+    dot: categoryDots[i % categoryDots.length],
+  };
+});
+
 const navLinks = [
-  { label: "Portofolio", href: "#portfolio-showcase" },
-  { label: "Tentang Kami", href: "#keunggulan" },
-  { label: "Karier & Tim Kreatif", href: "#testimoni" },
-  { label: "Blog & Wawasan", href: "#faq" },
+  { label: "Portofolio", href: "/#portfolio-showcase" },
+  { label: "Tentang Kami", href: "/#keunggulan" },
+  { label: "Testimoni", href: "/#testimoni" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
+  const focusService = useServiceFocus((st) => st.focus);
 
   return (
     <div className="fixed inset-x-0 top-0 z-50 shadow-sm">
@@ -60,13 +64,14 @@ export default function Navbar() {
               <div className="absolute top-full left-0 z-50 hidden w-72 rounded-xl border border-surface-border bg-white p-3 pt-2 text-sm shadow-xl group-hover:block">
                 {serviceLinks.map((item) => (
                   <a
-                    key={item.title}
-                    href="#program-katalog"
+                    key={item.label}
+                    href="/#program-katalog"
+                    onClick={() => focusService(item.firstId)}
                     className="block rounded-lg p-2.5 transition-colors hover:bg-slate-50"
                   >
                     <div className="flex items-center gap-1.5 font-bold text-slate-900">
                       <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                      {item.title}
+                      {item.label}
                     </div>
                     <div className="mt-0.5 text-xs text-text-muted">{item.desc}</div>
                   </a>
@@ -88,13 +93,7 @@ export default function Navbar() {
           {/* Tombol kanan */}
           <div className="flex items-center gap-3">
             <a
-              href="#"
-              className="hidden items-center justify-center rounded-lg border border-slate-900 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white md:inline-flex"
-            >
-              Masuk Portal
-            </a>
-            <a
-              href="#konsultasi"
+              href="/#konsultasi"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f]"
             >
               <span className="material-symbols-outlined text-[18px]">chat</span>
@@ -122,13 +121,16 @@ export default function Navbar() {
             </p>
             {serviceLinks.map((item) => (
               <a
-                key={item.title}
-                href="#program-katalog"
-                onClick={closeMobile}
+                key={item.label}
+                href="/#program-katalog"
+                onClick={() => {
+                  focusService(item.firstId);
+                  closeMobile();
+                }}
                 className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
               >
                 <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                {item.title}
+                {item.label}
               </a>
             ))}
             <div className="my-3 border-t border-surface-border" />
@@ -142,13 +144,6 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#"
-              onClick={closeMobile}
-              className="mt-4 flex items-center justify-center rounded-lg border border-slate-900 px-4 py-2.5 text-sm font-bold text-slate-900 md:hidden"
-            >
-              Masuk Portal
-            </a>
           </nav>
         )}
       </header>

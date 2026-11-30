@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { projects } from "../../data/portfolio";
+import { COMPANY_PROFILE_PDF } from "../../data/company";
 import { WHATSAPP_NUMBER } from "../../data/services";
-
-const COMPANY_PROFILE_PDF =
-  "https://downloads.ctfassets.net/vgp5nv4v00bc/6aqstgtqmL2KWSiQD30FmN/881c001aa7693293552e22839000ab52/COMPANY_PROFILE_SKENA_2025__1_.pdf";
 
 // Gaya ala Purwadhika: satu karya disorot besar, kartu kecil di bawah untuk ganti sorotan
 export default function Portfolio() {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
+import { COMPANY_PROFILE_PDF } from "../../data/company";
 import {
   WHATSAPP_NUMBER,
   serviceCategories,
@@ -9,9 +10,7 @@ import {
 } from "../../data/services";
 import { serviceIllustrations } from "./serviceIllustrations";
 import BrandAccent from "../../components/ui/BrandAccent";
-
-const COMPANY_PROFILE_PDF =
-  "https://downloads.ctfassets.net/vgp5nv4v00bc/6aqstgtqmL2KWSiQD30FmN/881c001aa7693293552e22839000ab52/COMPANY_PROFILE_SKENA_2025__1_.pdf";
+import { useServiceFocus } from "../../store/serviceFocus";
 
 export default function Services() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -47,6 +46,21 @@ export default function Services() {
     el.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
     setActiveCategory(category);
   };
+
+  // Geser ke kartu tertentu saat dipilih dari Hero, navbar, atau footer
+  const focusTarget = useServiceFocus((s) => s.target);
+  const clearFocus = useServiceFocus((s) => s.clear);
+  useEffect(() => {
+    if (!focusTarget) return;
+    const el = trackRef.current;
+    const index = services.findIndex((s) => s.id === focusTarget);
+    const card = el?.querySelectorAll<HTMLElement>("[data-card]")[index];
+    if (el && card) {
+      el.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
+      setActiveCategory(services[index].category);
+    }
+    clearFocus();
+  }, [focusTarget, clearFocus]);
 
   useEffect(() => {
     updateProgress();

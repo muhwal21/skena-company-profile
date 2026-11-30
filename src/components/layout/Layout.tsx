@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import Footer from "./Footer";
 import Navbar from "./Navbar";
 import VideoModal from "../ui/VideoModal";
 import WhatsAppFloat from "../ui/WhatsAppFloat";
@@ -11,6 +12,7 @@ export default function Layout() {
       <main className="w-full pt-32">
         <Outlet />
       </main>
+      <Footer />
       <WhatsAppFloat />
       <VideoModal />
     </div>

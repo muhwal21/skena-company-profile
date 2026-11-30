@@ -1,20 +1,11 @@
 import BrandAccent from "../../components/ui/BrandAccent";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
-import { WHATSAPP_NUMBER } from "../../data/services";
-
-const serviceTags = [
-  "Branding & Design",
-  "Social Media Management",
-  "KOL/Influencer Marketing",
-  "Website Development",
-  "Video Marketing",
-  "Documentation",
-  "Digital Feature",
-  "Event Management",
-  "Collaboration/Partnership",
-];
+import { WHATSAPP_NUMBER, services } from "../../data/services";
+import { useServiceFocus } from "../../store/serviceFocus";
 
 export default function Hero() {
+  const focusService = useServiceFocus((s) => s.focus);
+
   return (
     <section className="relative flex min-h-[560px] items-center overflow-hidden bg-surface text-slate-900 lg:min-h-[640px]">
       {/* Aksen Skena muncul dari pojok kanan bawah layar */}
@@ -37,13 +28,15 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-2 pt-1">
-            {serviceTags.map((tag) => (
-              <span
-                key={tag}
-                className="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-900"
+            {services.map((service) => (
+              <a
+                key={service.id}
+                href="#program-katalog"
+                onClick={() => focusService(service.id)}
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-900"
               >
-                {tag}
-              </span>
+                {service.title}
+              </a>
             ))}
           </div>
 
