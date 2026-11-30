@@ -8,7 +8,7 @@ const exploreLinks = [
   { label: "Tentang Kami", href: "/about" },
   { label: "Layanan", href: "/services" },
   { label: "Tim Kami", href: "/teams" },
-  { label: "Portofolio", href: "/#portfolio-showcase" },
+  { label: "Portofolio", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
 ];

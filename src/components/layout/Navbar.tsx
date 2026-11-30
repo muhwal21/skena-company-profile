@@ -25,7 +25,7 @@ const serviceLinks = serviceCategories.map((cat, i) => {
 const navLinks = [
   { label: "Tentang Kami", to: "/about" },
   { label: "Tim Kami", to: "/teams" },
-  { label: "Portofolio", to: "/#portfolio-showcase" },
+  { label: "Portofolio", to: "/portfolio" },
   { label: "Blog", to: "/blog" },
 ];
 

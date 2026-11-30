@@ -8,6 +8,7 @@ import CreateBlog from "./pages/CreateBlog";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Portfolio from "./pages/Portfolio";
 import Services from "./pages/Services";
 import Teams from "./pages/Teams";
 
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="services" element={<Services />} />
         <Route path="teams" element={<Teams />} />
+        <Route path="portfolio" element={<Portfolio />} />
         <Route path="blog" element={<BlogList />} />
         <Route
           path="blog/create"

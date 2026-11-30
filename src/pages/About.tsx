@@ -156,10 +156,10 @@ export default function About() {
                 <img
                   src={lead.photo}
                   alt={lead.name}
-                  width={507}
-                  height={493}
+                  width={523}
+                  height={636}
                   loading="lazy"
-                  className="w-full bg-[#efefef] object-cover"
+                  className="aspect-523/636 w-full bg-[#f5f6f8] object-cover"
                 />
                 <figcaption className="p-5 text-center">
                   <div className="font-display text-lg font-bold text-slate-900">{lead.name}</div>

@@ -43,7 +43,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           src={item.photo}
           alt={item.name}
           loading="lazy"
-          className="h-16 w-16 shrink-0 rounded-2xl bg-[#efefef] object-cover"
+          className="h-16 w-16 shrink-0 rounded-2xl bg-white object-cover ring-1 ring-slate-200"
         />
         <div>
           <div className="font-display text-lg font-bold text-slate-900">{item.name}</div>

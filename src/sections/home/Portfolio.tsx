@@ -3,7 +3,7 @@ import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { projects } from "../../data/portfolio";
-import { COMPANY_PROFILE_PDF } from "../../data/company";
+import { Link } from "react-router";
 import { WHATSAPP_NUMBER } from "../../data/services";
 
 // Gaya ala Purwadhika: satu karya disorot besar, kartu kecil di bawah untuk ganti sorotan
@@ -76,14 +76,12 @@ export default function Portfolio() {
                   <WhatsAppIcon className="h-4 w-4" />
                   Diskusikan Proyek Serupa
                 </a>
-                <a
-                  href={COMPANY_PROFILE_PDF}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/portfolio"
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
                 >
                   Lihat Semua Karya
-                </a>
+                </Link>
               </div>
             </div>
           </div>
