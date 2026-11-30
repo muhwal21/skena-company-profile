@@ -1,53 +1,71 @@
-import BrandAccent from "../../components/ui/BrandAccent";
+import Highlight from "../../components/ui/Highlight";
 
-const clients = [
-  { name: "Kementerian Kesehatan RI", logo: "kemenkes" },
-  { name: "Telkomsel", logo: "telkomsel" },
-  { name: "Gojek", logo: "gojek" },
-  { name: "GoPay", logo: "gopay" },
-  { name: "Traveloka", logo: "traveloka" },
-  { name: "XL Axiata", logo: "xl-axiata" },
-  { name: "Bank BTN", logo: "bank-btn" },
-  { name: "Bank Syariah Indonesia", logo: "bank-bsi" },
-  { name: "Bank Sulselbar", logo: "bank-sulselbar" },
-  { name: "BPJS Ketenagakerjaan", logo: "bpjs-ketenagakerjaan" },
-  { name: "Pupuk Indonesia", logo: "pupuk-indonesia" },
-  { name: "PGN", logo: "pgn" },
-  { name: "Bosch", logo: "bosch" },
-  { name: "Honda", logo: "honda" },
-  { name: "Narasi", logo: "narasi" },
-  { name: "PSM Makassar", logo: "psm-makassar" },
-  { name: "Jakarta Sports Week", logo: "jakarta-sports-week" },
-  { name: "Browcyl", logo: "browcyl" },
+type Client = { name: string; logo: string };
+
+// Logo resmi (SVG/PNG) — 2 baris yang bergerak berlawanan arah, ala Purwadhika
+const rowOne: Client[] = [
+  { name: "Telkomsel", logo: "telkomsel.svg" },
+  { name: "Gojek", logo: "gojek.svg" },
+  { name: "GoPay", logo: "gopay.svg" },
+  { name: "Traveloka", logo: "traveloka.png" },
+  { name: "Telkom Indonesia", logo: "telkom-indonesia.svg" },
+  { name: "XL Axiata", logo: "xl-axiata.svg" },
+  { name: "Kementerian Kesehatan RI", logo: "kemenkes.svg" },
+  { name: "Narasi", logo: "narasi.svg" },
+  { name: "Bebek Tepi Sawah", logo: "bebek-tepi-sawah.png" },
 ];
+
+const rowTwo: Client[] = [
+  { name: "Bank BTN", logo: "bank-btn.svg" },
+  { name: "Bank Syariah Indonesia", logo: "bank-bsi.svg" },
+  { name: "Bank Sulselbar", logo: "bank-sulselbar.png" },
+  { name: "BPJS Ketenagakerjaan", logo: "bpjs-ketenagakerjaan.svg" },
+  { name: "Pupuk Indonesia", logo: "pupuk-indonesia.png" },
+  { name: "Pertamina Gas Negara", logo: "pgn.svg" },
+  { name: "Bosch", logo: "bosch.svg" },
+  { name: "Honda", logo: "honda.svg" },
+];
+
+function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" | "right" }) {
+  // Daftar digandakan supaya animasinya menyambung tanpa jeda
+  const items = [...clients, ...clients];
+  return (
+    <div className="flex overflow-hidden">
+      <div
+        className={`flex w-max items-center gap-14 pr-14 md:gap-20 md:pr-20 ${
+          direction === "left" ? "logo-track-left" : "logo-track-right"
+        }`}
+      >
+        {items.map((client, i) => (
+          <img
+            key={`${client.logo}-${i}`}
+            src={`/images/clients/${client.logo}`}
+            alt={i < clients.length ? client.name : ""}
+            aria-hidden={i >= clients.length}
+            loading="lazy"
+            className="h-9 w-auto max-w-[150px] shrink-0 object-contain md:h-11 md:max-w-[180px]"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function TrustedBrands() {
   return (
-    <section className="relative overflow-hidden border-b border-surface-border bg-white py-12">
-      <BrandAccent
-        variant="arcs"
-        className="absolute right-0 bottom-0 hidden w-28 -scale-100 md:block"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 text-center text-xs font-bold tracking-widest text-slate-400 uppercase">
-          Dipercaya 50+ brand, korporasi nasional, BUMN, dan instansi pemerintahan
+    <section className="overflow-hidden bg-surface-subtle py-16">
+      <div className="mx-auto mb-10 max-w-3xl px-4 text-center">
+        <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+          Dipercaya <Highlight>50+ brand</Highlight> dan instansi
+        </h2>
+        <p className="mt-2 text-base text-slate-600">
+          Dari korporasi nasional, BUMN, hingga instansi pemerintahan.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          {clients.map((client) => (
-            <div
-              key={client.logo}
-              title={client.name}
-              className="flex h-14 w-32 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 px-4 transition-colors hover:border-primary"
-            >
-              <img
-                src={`/images/clients/${client.logo}.png`}
-                alt={client.name}
-                loading="lazy"
-                className="max-h-8 max-w-full object-contain"
-              />
-            </div>
-          ))}
-        </div>
+      </div>
+
+      <div className="logo-marquee space-y-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <LogoRow clients={rowOne} direction="left" />
+        <LogoRow clients={rowTwo} direction="right" />
       </div>
     </section>
   );

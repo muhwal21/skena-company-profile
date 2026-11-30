@@ -21,7 +21,7 @@ const serviceLinks = [
 ];
 
 const navLinks = [
-  { label: "Studi Kasus & Portofolio", href: "#case-studies" },
+  { label: "Portofolio", href: "#portfolio-showcase" },
   { label: "Tentang Kami", href: "#keunggulan" },
   { label: "Karier & Tim Kreatif", href: "#testimoni" },
   { label: "Blog & Wawasan", href: "#faq" },

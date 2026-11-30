@@ -1,77 +1,84 @@
-export type PortfolioCategory = "branding" | "web" | "social";
-
 export type Project = {
+  client: string;
   title: string;
-  label: string;
+  service: string;
+  year?: string;
+  desc: string;
   image: string;
-  category: PortfolioCategory;
-  row: 1 | 2;
 };
 
-export const portfolioFilters: { label: string; value: PortfolioCategory | "all" }[] = [
-  { label: "Semua Proyek", value: "all" },
-  { label: "Branding & Design", value: "branding" },
-  { label: "Website Development", value: "web" },
-  { label: "Social Media", value: "social" },
-];
-
+// Dua proyek pertama adalah studi kasus utama (dari company profile Skena)
 export const projects: Project[] = [
-  // Baris 1 (bergerak ke kiri)
   {
-    title: "Bank Sulselbar Prosperity Kit",
-    label: "Branding & Design",
-    image: "/images/portfolio/bank-sulselbar-prosperity-kit.jpg",
-    category: "branding",
-    row: 1,
+    client: "Bank Sulselbar",
+    title: "Brand Guidelines Book",
+    service: "Branding & Design",
+    year: "2024",
+    desc: "Menyusun Brand Guidelines Book agar komunikasi Bank Sulselbar konsisten, lengkap dengan materi turunannya.",
+    image: "/images/case-studies/bank-sulselbar-brand-guidelines.jpg",
   },
   {
-    title: "Jakarta Sports Week",
-    label: "Event Branding",
+    client: "Dinas Pariwisata Kota Makassar",
+    title: "Kehadiran Digital yang Konsisten",
+    service: "Digital Activation",
+    year: "2021",
+    desc: "Mendampingi dari brand guidelines digital dan social media playbook hingga melatih tim digital mereka.",
+    image: "/images/case-studies/dispar-makassar.jpg",
+  },
+  {
+    client: "Jakarta Sports Week",
+    title: "Identitas Visual Event Olahraga",
+    service: "Event Branding",
+    year: "2025",
+    desc: "Membangun branding event dari nol untuk wadah komunitas olahraga, kompetisi, dan hiburan di Jakarta.",
     image: "/images/portfolio/jakarta-sports-week.jpg",
-    category: "branding",
-    row: 1,
   },
   {
-    title: "Bank BTN",
-    label: "Website Development",
+    client: "Bank BTN",
+    title: "Website Kampanye Bank BTN",
+    service: "Website Development",
+    year: "2022",
+    desc: "Website kampanye Bank BTN untuk promo KPR 6,99% dan peringatan ulang tahun ke-70 BTN.",
     image: "/images/portfolio/bank-btn-website.jpg",
-    category: "web",
-    row: 1,
   },
   {
-    title: "Bosch Home Appliance",
-    label: "Social Media Management",
+    client: "Bosch Home Appliance",
+    title: "Konten Media Sosial Bosch",
+    service: "Social Media Management",
+    year: "2025",
+    desc: "Klien multinasional pertama Skena: strategi media sosial, konten, iklan, hingga KOL untuk pasar Indonesia.",
     image: "/images/portfolio/bosch-social-media.jpg",
-    category: "social",
-    row: 1,
   },
-  // Baris 2 (bergerak ke kanan)
   {
-    title: "Browcyl",
-    label: "Brand Identity",
+    client: "Browcyl",
+    title: "Identitas Brand Browcyl",
+    service: "Brand Identity",
+    year: "2024",
+    desc: "Rebranding brownies pisang asal Makassar agar lebih elegan, dengan elemen pisang sebagai ciri utamanya.",
     image: "/images/portfolio/browcyl-branding.jpg",
-    category: "branding",
-    row: 2,
   },
   {
-    title: "PSM Makassar",
-    label: "Website Development",
+    client: "PSM Makassar",
+    title: "Website Klub PSM Makassar",
+    service: "Website Development",
+    year: "2022",
+    desc: "Website resmi klub PSM Makassar dengan berita, hasil dan jadwal, klasemen, galeri, serta PSM TV.",
     image: "/images/portfolio/psm-makassar-website.jpg",
-    category: "web",
-    row: 2,
   },
   {
-    title: "Telkomsel RoaMAX",
-    label: "Social Media Management",
+    client: "Telkomsel",
+    title: "Kampanye Media Sosial RoaMAX",
+    service: "Social Media Management",
+    year: "2025",
+    desc: "Mengelola media sosial RoaMAX, paket roaming baru Telkomsel, untuk meningkatkan awareness kampanye.",
     image: "/images/portfolio/telkomsel-roamax.jpg",
-    category: "social",
-    row: 2,
   },
   {
-    title: "Kalla Fair",
-    label: "Website Development",
+    client: "Kalla Fair",
+    title: "Website Event Kalla Fair",
+    service: "Website Development",
+    year: "2021",
+    desc: "Website event Kalla Fair 2021 dari Kalla Group, berisi jadwal acara, klaim hadiah, dan info promo.",
     image: "/images/portfolio/kalla-fair-website.jpg",
-    category: "web",
-    row: 2,
   },
 ];

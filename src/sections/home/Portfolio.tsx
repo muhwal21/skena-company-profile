@@ -1,127 +1,165 @@
-import { useState } from "react";
-import BrandAccent from "../../components/ui/BrandAccent";
-import Highlight from "../../components/ui/Highlight";
-import {
-  portfolioFilters,
-  projects,
-  type PortfolioCategory,
-  type Project,
-} from "../../data/portfolio";
+import { useEffect, useRef, useState } from "react";
+import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
+import { projects } from "../../data/portfolio";
+import { WHATSAPP_NUMBER } from "../../data/services";
 
-// Ulangi item sampai cukup panjang, lalu gandakan supaya animasi marquee menyambung mulus
-function buildMarquee(items: Project[]) {
-  if (items.length === 0) return [];
-  let filled = [...items];
-  while (filled.length < 6) filled = [...filled, ...items];
-  return [...filled, ...filled];
-}
+const COMPANY_PROFILE_PDF =
+  "https://downloads.ctfassets.net/vgp5nv4v00bc/6aqstgtqmL2KWSiQD30FmN/881c001aa7693293552e22839000ab52/COMPANY_PROFILE_SKENA_2025__1_.pdf";
 
-function ProjectCard({ project }: { project: Project }) {
-  return (
-    <div className="group relative h-48 w-72 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-md sm:w-80">
-      <img
-        src={project.image}
-        alt={project.title}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/80 via-black/20 to-transparent p-4">
-        <span className="text-[11px] font-bold tracking-wider text-secondary uppercase">
-          {project.label}
-        </span>
-        <h4 className="text-sm font-bold text-white">{project.title}</h4>
-      </div>
-    </div>
-  );
-}
-
+// Gaya ala Purwadhika: satu karya disorot besar, kartu kecil di bawah untuk ganti sorotan
 export default function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState<PortfolioCategory | "all">("all");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [thumbWidth, setThumbWidth] = useState(30);
 
-  const filtered =
-    activeFilter === "all" ? projects : projects.filter((p) => p.category === activeFilter);
+  const active = projects[activeIndex];
 
-  // Semua proyek: pakai pembagian baris asli. Saat difilter: dibagi selang-seling.
-  const rowOne =
-    activeFilter === "all"
-      ? filtered.filter((p) => p.row === 1)
-      : filtered.filter((_, i) => i % 2 === 0);
-  const rowTwo =
-    activeFilter === "all"
-      ? filtered.filter((p) => p.row === 2)
-      : filtered.filter((_, i) => i % 2 === 1);
+  const updateProgress = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setThumbWidth((el.clientWidth / el.scrollWidth) * 100);
+    setProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
+  };
 
-  const marqueeOne = buildMarquee(rowOne);
-  const marqueeTwo = buildMarquee(rowTwo.length > 0 ? rowTwo : rowOne);
+  useEffect(() => {
+    updateProgress();
+    window.addEventListener("resize", updateProgress);
+    return () => window.removeEventListener("resize", updateProgress);
+  }, []);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const el = trackRef.current;
+    const card = el?.querySelector<HTMLElement>("[data-card]");
+    if (!el || !card) return;
+    el.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: "smooth" });
+  };
+
+  const waText = `Halo Skena, saya tertarik dengan proyek seperti ${active.client}.`;
 
   return (
-    <section
-      id="portfolio-showcase"
-      className="relative overflow-hidden border-b border-surface-border bg-white py-20"
-    >
-      <BrandAccent
-        variant="zigzag"
-        className="absolute right-0 bottom-8 hidden w-44 -scale-x-100 md:block lg:w-52"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Judul */}
-        <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section id="portfolio-showcase" className="relative overflow-hidden bg-white pb-20">
+      {/* Bagian sorotan (gelap, selebar layar) */}
+      <div className="relative overflow-hidden bg-neutral-950 text-white">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pt-16 pb-36 sm:px-6 md:grid-cols-2 lg:grid-cols-[5fr_7fr] lg:px-8 lg:pt-20">
           <div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              <Highlight>Karya</Highlight> Skena untuk brand-brand ini
+            <h2 className="font-display text-2xl font-bold text-skena-blue sm:text-3xl">
+              Karya Skena
             </h2>
-            <p className="mt-2 max-w-2xl text-base text-slate-600">
-              Beberapa proyek pilihan untuk brand nasional, BUMN, dan instansi pemerintahan.
-            </p>
-          </div>
-          <a
-            href="#case-studies"
-            className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-slate-900 transition-colors hover:text-secondary"
-          >
-            <span>Lihat kisah sukses</span>
-            <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
-              arrow_forward
-            </span>
-          </a>
-        </div>
 
-        {/* Filter */}
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
-          {portfolioFilters.map((filter) => {
-            const isActive = activeFilter === filter.value;
+            <div key={activeIndex} className="animate-fade-in-up">
+              <p className="mt-8 text-sm font-semibold text-white/70">
+                {active.client}
+                {active.year && <span> · {active.year}</span>}
+              </p>
+              <h3 className="mt-1 line-clamp-2 min-h-[4rem] font-display text-2xl leading-tight font-bold sm:min-h-[5.5rem] sm:text-4xl">
+                {active.title}
+              </h3>
+              <span className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+                {active.service}
+              </span>
+              <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-relaxed text-slate-300 sm:min-h-[3.25rem] sm:text-base sm:leading-relaxed">
+                {active.desc}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Diskusikan Proyek Serupa
+                </a>
+                <a
+                  href={COMPANY_PROFILE_PDF}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-slate-900"
+                >
+                  Lihat Semua Karya
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Halaman penuh dari PDF company profile (16:9), tampil utuh tanpa dipotong / di-zoom */}
+          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl ring-1 ring-white/10">
+            <img
+              key={active.image}
+              src={active.image}
+              alt={`${active.client} – ${active.title}`}
+              className="animate-fade-in h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Deretan kartu kecil, naik menimpa bagian sorotan */}
+      <div className="relative mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          ref={trackRef}
+          onScroll={updateProgress}
+          className="custom-scrollbar flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-2"
+        >
+          {projects.map((project, i) => {
+            const isActive = i === activeIndex;
             return (
               <button
-                key={filter.value}
+                key={project.client + project.title}
                 type="button"
-                onClick={() => setActiveFilter(filter.value)}
-                className={`rounded-full px-5 py-2 text-sm transition-all duration-300 ${
-                  isActive
-                    ? "bg-primary font-semibold text-white shadow-sm"
-                    : "border border-slate-200 bg-white font-medium text-slate-700 hover:border-primary hover:bg-slate-50 hover:text-primary"
+                data-card
+                onClick={() => setActiveIndex(i)}
+                className={`w-[70%] shrink-0 snap-start overflow-hidden rounded-xl bg-white text-left shadow-md transition-all sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] ${
+                  isActive ? "ring-2 ring-skena-navy" : "hover:-translate-y-1"
                 }`}
               >
-                {filter.label}
+                <img
+                  src={project.image}
+                  alt={project.client}
+                  loading="lazy"
+                  className="aspect-16/9 w-full object-cover"
+                />
+                <span className="block p-3">
+                  <span className="block font-display text-base font-bold text-slate-900">
+                    {project.client}
+                  </span>
+                  <span className="block text-sm text-slate-500">{project.service}</span>
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Marquee 2 baris */}
-        <div className="w-full overflow-hidden">
-          <div className="marquee-container marquee-fade-mask relative w-full space-y-4 overflow-hidden py-2">
-            <div className="flex overflow-hidden">
-              <div key={`left-${activeFilter}`} className="animate-marquee-left flex gap-4">
-                {marqueeOne.map((project, i) => (
-                  <ProjectCard key={`${project.title}-${i}`} project={project} />
-                ))}
-              </div>
-            </div>
-            <div className="flex overflow-hidden">
-              <div key={`right-${activeFilter}`} className="animate-marquee-right flex gap-4">
-                {marqueeTwo.map((project, i) => (
-                  <ProjectCard key={`${project.title}-${i}`} project={project} />
-                ))}
-              </div>
-            </div>
+        {/* Garis progres + tombol navigasi */}
+        <div className="mt-6 flex items-center gap-6">
+          <div className="relative h-0.5 flex-1 bg-slate-300">
+            <div
+              className="absolute top-0 h-full bg-slate-900 transition-[left] duration-150"
+              style={{ width: `${thumbWidth}%`, left: `${progress * (100 - thumbWidth)}%` }}
+            />
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-label="Sebelumnya"
+              onClick={() => scrollByCard(-1)}
+              disabled={progress <= 0}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
+            >
+              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Berikutnya"
+              onClick={() => scrollByCard(1)}
+              disabled={progress >= 0.99}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
+            >
+              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+            </button>
           </div>
         </div>
       </div>
