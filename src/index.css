@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Supaya judul section tidak tertutup navbar saat klik link #anchor */
+html {
+  scroll-padding-top: 6.5rem;
+  scroll-behavior: smooth;
+}
+
 @theme {
   /* Warna (nama sama persis dengan desain Stitch) */
   --color-primary: #151e59;

@@ -8,8 +8,8 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-surface text-text-main antialiased">
       <Navbar />
-      {/* pt-32 = ruang untuk navbar yang fixed di atas */}
-      <main className="w-full pt-32">
+      {/* pt-28 = ruang untuk navbar melayang di atas */}
+      <main className="w-full pt-28">
         <Outlet />
       </main>
       <Footer />

@@ -36,12 +36,15 @@ export default function Navbar() {
   const focusService = useServiceFocus((st) => st.focus);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 shadow-sm">
-      {/* Announcement bar (kosong di desain) */}
-      <div className="border-b border-white/10 bg-skena-navy px-4 py-2 text-xs font-medium text-white md:text-sm" />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 pb-6 sm:px-6 lg:px-8">
+      {/* Lapisan buram di belakang navbar supaya konten di celah atas tidak terbaca */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-surface/70 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] backdrop-blur-md"
+      />
 
-      <header className="border-b border-surface-border bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <header className="pointer-events-auto relative mx-auto max-w-7xl rounded-2xl border border-slate-200/80 bg-white/90 shadow-lg shadow-slate-900/5 backdrop-blur-md">
+        <div className="flex h-18 items-center justify-between gap-4 px-4 sm:px-6">
           {/* Logo */}
           <Link
             to="/"
@@ -115,7 +118,7 @@ export default function Navbar() {
 
         {/* Menu mobile */}
         {mobileOpen && (
-          <nav className="border-t border-surface-border bg-white px-4 pb-6 sm:px-6 xl:hidden">
+          <nav className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-b-2xl border-t border-surface-border px-4 pb-6 sm:px-6 xl:hidden">
             <p className="pt-4 pb-2 text-xs font-bold tracking-wider text-text-muted uppercase">
               Layanan &amp; Solusi
             </p>
