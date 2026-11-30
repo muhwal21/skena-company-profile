@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import BrandAccent from "../../components/ui/BrandAccent";
+import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { projects } from "../../data/portfolio";
 import { COMPANY_PROFILE_PDF } from "../../data/company";
@@ -37,27 +39,30 @@ export default function Portfolio() {
   const waText = `Halo Skena, saya tertarik dengan proyek seperti ${active.client}.`;
 
   return (
-    <section id="portfolio-showcase" className="relative overflow-hidden bg-white pb-20">
-      {/* Bagian sorotan (gelap, selebar layar) */}
-      <div className="relative overflow-hidden bg-neutral-950 text-white">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pt-16 pb-36 sm:px-6 md:grid-cols-2 lg:grid-cols-[5fr_7fr] lg:px-8 lg:pt-20">
+    <section
+      id="portfolio-showcase"
+      className="relative overflow-hidden bg-surface-subtle py-16 lg:py-20"
+    >
+      {/* Bagian sorotan */}
+      <div className="relative">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[5fr_7fr] lg:px-8">
           <div>
-            <h2 className="font-display text-2xl font-bold text-skena-blue sm:text-3xl">
-              Karya Skena
+            <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Karya <Highlight>Skena</Highlight>
             </h2>
 
             <div key={activeIndex} className="animate-fade-in-up">
-              <p className="mt-8 text-sm font-semibold text-white/70">
+              <p className="mt-8 text-sm font-semibold text-slate-500">
                 {active.client}
                 {active.year && <span> · {active.year}</span>}
               </p>
-              <h3 className="mt-1 line-clamp-2 min-h-[4rem] font-display text-2xl leading-tight font-bold sm:min-h-[5.5rem] sm:text-4xl">
+              <h3 className="mt-1 line-clamp-2 min-h-[4rem] font-display text-2xl leading-tight font-bold text-slate-900 sm:min-h-[5.5rem] sm:text-4xl">
                 {active.title}
               </h3>
-              <span className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white">
+              <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-skena-navy">
                 {active.service}
               </span>
-              <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-relaxed text-slate-300 sm:min-h-[3.25rem] sm:text-base sm:leading-relaxed">
+              <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-relaxed text-slate-600 sm:min-h-[3.25rem] sm:text-base sm:leading-relaxed">
                 {active.desc}
               </p>
 
@@ -66,7 +71,7 @@ export default function Portfolio() {
                   href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
+                  className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   Diskusikan Proyek Serupa
@@ -75,7 +80,7 @@ export default function Portfolio() {
                   href={COMPANY_PROFILE_PDF}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-slate-900"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
                 >
                   Lihat Semua Karya
                 </a>
@@ -83,20 +88,32 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Halaman penuh dari PDF company profile (16:9), tampil utuh tanpa dipotong / di-zoom */}
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-2xl ring-1 ring-white/10">
-            <img
-              key={active.image}
-              src={active.image}
-              alt={`${active.client} – ${active.title}`}
-              className="animate-fade-in h-full w-full object-cover"
+          {/* Gambar karya, pola titik Skena mengintip dari belakang pojoknya */}
+          <div className="relative">
+            <BrandAccent
+              variant="dots"
+              className="absolute -top-8 -right-8 hidden w-32 sm:block lg:-top-10 lg:-right-10 lg:w-40"
             />
+            <BrandAccent
+              variant="dots"
+              className="absolute -bottom-8 -left-8 hidden w-32 rotate-180 sm:block lg:-bottom-10 lg:-left-10 lg:w-40"
+            />
+
+            {/* Halaman penuh dari PDF company profile (16:9), tampil utuh tanpa dipotong / di-zoom */}
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
+              <img
+                key={active.image}
+                src={active.image}
+                alt={`${active.client} – ${active.title}`}
+                className="animate-fade-in h-full w-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Deretan kartu kecil, naik menimpa bagian sorotan */}
-      <div className="relative mx-auto -mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Deretan kartu kecil untuk ganti sorotan */}
+      <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           ref={trackRef}
           onScroll={updateProgress}
@@ -110,8 +127,8 @@ export default function Portfolio() {
                 type="button"
                 data-card
                 onClick={() => setActiveIndex(i)}
-                className={`w-[70%] shrink-0 snap-start overflow-hidden rounded-xl bg-white text-left shadow-md transition-all sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] ${
-                  isActive ? "ring-2 ring-skena-navy" : "hover:-translate-y-1"
+                className={`w-[70%] shrink-0 snap-start overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 ring-slate-200 transition-all sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] ${
+                  isActive ? "ring-2! ring-skena-navy!" : "hover:-translate-y-1"
                 }`}
               >
                 <img

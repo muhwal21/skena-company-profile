@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // cerminkan dengan class -scale-x-100.
 
 export type AccentVariant =
-  "wave" | "dash" | "swoosh" | "arcs" | "ribbon" | "rings" | "zigzag" | "loop" | "slash";
+  "wave" | "dash" | "swoosh" | "arcs" | "ribbon" | "rings" | "zigzag" | "loop" | "slash" | "dots";
 
 type BrandAccentProps = {
   variant?: AccentVariant;
@@ -24,6 +24,7 @@ const viewBoxes: Record<AccentVariant, string> = {
   zigzag: "0 0 300 170",
   loop: "0 0 300 230",
   slash: "0 0 240 220",
+  dots: "0 0 156 156",
 };
 
 export default function BrandAccent({
@@ -77,6 +78,30 @@ export default function BrandAccent({
         <path d="M0 170 A 170 170 0 0 1 170 0" strokeWidth="20" className={navy} />
         <path d="M0 118 A 118 118 0 0 1 118 0" strokeWidth="20" className="stroke-skena-yellow" />
         <path d="M0 66 A 66 66 0 0 1 66 0" strokeWidth="20" className="stroke-skena-pink" />
+      </>
+    ),
+    dots: (
+      <>
+        {Array.from({ length: 36 }, (_, n) => {
+          const col = n % 6;
+          const row = Math.floor(n / 6);
+          const color =
+            (col + row) % 7 === 3
+              ? "fill-skena-pink"
+              : (col * 2 + row) % 5 === 1
+                ? "fill-skena-yellow"
+                : navyFill;
+          return (
+            <circle
+              key={n}
+              cx={13 + col * 26}
+              cy={13 + row * 26}
+              r="5.5"
+              stroke="none"
+              className={color}
+            />
+          );
+        })}
       </>
     ),
     slash: (

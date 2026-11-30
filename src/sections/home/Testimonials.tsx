@@ -58,10 +58,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 export default function Testimonials() {
   return (
     <section id="testimoni" className="relative overflow-hidden bg-surface py-20">
-      <BrandAccent
-        variant="loop"
-        className="absolute top-10 right-0 hidden w-48 -scale-x-100 md:block lg:w-60"
-      />
+      <BrandAccent variant="loop" className="absolute top-2 left-0 hidden w-48 md:block lg:w-60" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
