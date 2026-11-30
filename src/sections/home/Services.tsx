@@ -128,7 +128,7 @@ export default function Services() {
             >
               <div>
                 {serviceIllustrations[service.id]}
-                <h3 className="mt-4 mb-3 text-lg leading-snug font-bold text-slate-900">
+                <h3 className="mt-4 mb-3 font-display text-lg leading-snug font-bold text-slate-900">
                   {service.title}
                 </h3>
                 <div className="mb-3 flex flex-wrap gap-2">
@@ -141,7 +141,9 @@ export default function Services() {
                     </span>
                   ))}
                 </div>
-                <p className="mb-6 line-clamp-3 text-sm text-slate-600">{service.desc}</p>
+                <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                  {service.desc}
+                </p>
               </div>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}

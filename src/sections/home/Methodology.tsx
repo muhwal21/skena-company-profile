@@ -57,10 +57,10 @@ export default function Methodology() {
               <div className={`mb-2 font-display text-3xl font-extrabold ${step.numberColor}`}>
                 {step.number}
               </div>
-              <div className="mb-1 font-display text-base font-bold tracking-wider text-slate-900 uppercase">
+              <div className="mb-1 font-display text-lg leading-snug font-bold text-slate-900">
                 {step.title}
               </div>
-              <p className="text-xs leading-relaxed text-slate-600">{step.desc}</p>
+              <p className="text-sm leading-relaxed text-slate-600">{step.desc}</p>
             </div>
           ))}
         </div>

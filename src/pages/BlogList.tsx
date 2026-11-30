@@ -1,0 +1,139 @@
+import { useState } from "react";
+import { Link } from "react-router";
+import Highlight from "../components/ui/Highlight";
+import PageHeader from "../components/ui/PageHeader";
+import { blogCategories } from "../data/blogSeed";
+import { useAuth } from "../store/auth";
+import { formatDate, useBlog } from "../store/blog";
+
+export default function BlogList() {
+  const posts = useBlog((state) => state.posts);
+  const { user, logout } = useAuth();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("Semua");
+
+  const keyword = query.trim().toLowerCase();
+  const visible = posts.filter(
+    (post) =>
+      (category === "Semua" || post.category === category) &&
+      (!keyword ||
+        post.title.toLowerCase().includes(keyword) ||
+        post.excerpt.toLowerCase().includes(keyword) ||
+        post.tags.some((tag) => tag.includes(keyword))),
+  );
+
+  return (
+    <>
+      <PageHeader
+        breadcrumb="Blog"
+        accent="arcs"
+        title={
+          <>
+            Blog &amp; <Highlight>wawasan</Highlight>
+          </>
+        }
+        description="Tips branding, konten, dan digital marketing dari tim Skena."
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            to="/blog/create"
+            className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
+          >
+            <span className="material-symbols-outlined text-[18px]">edit</span>
+            Tulis artikel
+          </Link>
+          {user && (
+            <span className="flex items-center gap-3 text-sm text-slate-600">
+              Masuk sebagai <strong className="text-slate-900">{user.name}</strong>
+              <button
+                type="button"
+                onClick={logout}
+                className="font-semibold text-skena-pink hover:underline"
+              >
+                Keluar
+              </button>
+            </span>
+          )}
+        </div>
+      </PageHeader>
+
+      <section className="bg-white py-14 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Pencarian & filter kategori */}
+          <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap gap-2">
+              {["Semua", ...blogCategories].map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setCategory(option)}
+                  aria-pressed={category === option}
+                  className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                    category === option
+                      ? "border-skena-navy bg-skena-navy text-white"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-900"
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+            <label className="relative block lg:w-80">
+              <span className="sr-only">Cari artikel</span>
+              <span className="material-symbols-outlined pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[20px] text-slate-400">
+                search
+              </span>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Cari artikel"
+                className="w-full rounded-lg border border-slate-300 py-2.5 pr-4 pl-10 text-sm outline-none focus:border-skena-navy focus:ring-2 focus:ring-skena-blue"
+              />
+            </label>
+          </div>
+
+          {visible.length === 0 ? (
+            <p className="rounded-3xl border border-slate-200 bg-surface p-10 text-center text-slate-600">
+              Tidak ada artikel yang cocok dengan pencarianmu.
+            </p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {visible.map((post) => (
+                <article
+                  key={post.slug}
+                  className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
+                >
+                  <span className="self-start rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
+                    {post.category}
+                  </span>
+                  <h2 className="mt-4 font-display text-lg leading-snug font-bold text-slate-900">
+                    <Link to={`/blog/${post.slug}`} className="group-hover:text-skena-navy">
+                      {post.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                    {post.excerpt}
+                  </p>
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    <span className="font-semibold text-slate-700">{post.author}</span>
+                    {formatDate(post.date) && (
+                      <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    )}
+                  </div>
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-skena-navy hover:underline"
+                  >
+                    Baca artikel
+                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

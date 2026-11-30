@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { serviceCategories, services } from "../../data/services";
-import { useServiceFocus } from "../../store/serviceFocus";
 import SkenaLogo from "../ui/SkenaLogo";
 
 const categoryDots = [
@@ -18,22 +17,24 @@ const serviceLinks = serviceCategories.map((cat, i) => {
   return {
     label: cat.label,
     desc: items.map((s) => s.title).join(" · "),
-    firstId: items[0]?.id ?? "",
+    to: `/services#${items[0]?.id ?? ""}`,
     dot: categoryDots[i % categoryDots.length],
   };
 });
 
 const navLinks = [
-  { label: "Portofolio", href: "/#portfolio-showcase" },
-  { label: "Tentang Kami", href: "/#keunggulan" },
-  { label: "Testimoni", href: "/#testimoni" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "Tentang Kami", to: "/about" },
+  { label: "Tim Kami", to: "/teams" },
+  { label: "Portofolio", to: "/#portfolio-showcase" },
+  { label: "Blog", to: "/blog" },
 ];
+
+const desktopLink = ({ isActive }: { isActive: boolean }) =>
+  `py-2 transition-colors hover:text-primary ${isActive ? "text-skena-navy" : ""}`;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
-  const focusService = useServiceFocus((st) => st.focus);
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 pb-6 sm:px-6 lg:px-8">
@@ -57,8 +58,13 @@ export default function Navbar() {
 
           {/* Menu desktop */}
           <nav className="hidden items-center gap-7 text-[15px] font-semibold text-slate-700 xl:flex">
-            <div className="group relative flex cursor-pointer items-center gap-1 py-2 transition-colors hover:text-primary">
-              <span>Layanan &amp; Solusi</span>
+            <div className="group relative flex items-center gap-1 py-2 transition-colors hover:text-primary">
+              <NavLink
+                to="/services"
+                className={({ isActive }) => (isActive ? "text-skena-navy" : "")}
+              >
+                Layanan &amp; Solusi
+              </NavLink>
               <span className="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180">
                 keyboard_arrow_down
               </span>
@@ -66,10 +72,9 @@ export default function Navbar() {
               {/* Dropdown */}
               <div className="absolute top-full left-0 z-50 hidden w-72 rounded-xl border border-surface-border bg-white p-3 pt-2 text-sm shadow-xl group-hover:block">
                 {serviceLinks.map((item) => (
-                  <a
+                  <Link
                     key={item.label}
-                    href="/#program-katalog"
-                    onClick={() => focusService(item.firstId)}
+                    to={item.to}
                     className="block rounded-lg p-2.5 transition-colors hover:bg-slate-50"
                   >
                     <div className="flex items-center gap-1.5 font-bold text-slate-900">
@@ -77,31 +82,37 @@ export default function Navbar() {
                       {item.label}
                     </div>
                     <div className="mt-0.5 text-xs text-text-muted">{item.desc}</div>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
 
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="py-2 transition-colors hover:text-primary"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.to.includes("#") ? (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="py-2 transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <NavLink key={link.to} to={link.to} className={desktopLink}>
+                  {link.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
           {/* Tombol kanan */}
           <div className="flex items-center gap-3">
-            <a
-              href="/#konsultasi"
+            <Link
+              to="/#konsultasi"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f]"
             >
               <span className="material-symbols-outlined text-[18px]">chat</span>
               <span>Mulai Konsultasi</span>
-            </a>
+            </Link>
             <button
               type="button"
               aria-label="Menu"
@@ -119,33 +130,34 @@ export default function Navbar() {
         {/* Menu mobile */}
         {mobileOpen && (
           <nav className="max-h-[calc(100vh-7rem)] overflow-y-auto rounded-b-2xl border-t border-surface-border px-4 pb-6 sm:px-6 xl:hidden">
-            <p className="pt-4 pb-2 text-xs font-bold tracking-wider text-text-muted uppercase">
+            <Link
+              to="/services"
+              onClick={closeMobile}
+              className="block pt-4 pb-2 text-xs font-bold tracking-wider text-text-muted uppercase hover:text-slate-900"
+            >
               Layanan &amp; Solusi
-            </p>
+            </Link>
             {serviceLinks.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href="/#program-katalog"
-                onClick={() => {
-                  focusService(item.firstId);
-                  closeMobile();
-                }}
+                to={item.to}
+                onClick={closeMobile}
                 className="flex items-center gap-2 rounded-lg px-2 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-50"
               >
                 <span className={`h-2 w-2 rounded-full ${item.dot}`} />
                 {item.label}
-              </a>
+              </Link>
             ))}
             <div className="my-3 border-t border-surface-border" />
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={closeMobile}
                 className="block rounded-lg px-2 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         )}

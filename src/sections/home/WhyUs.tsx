@@ -2,7 +2,7 @@ import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import { useVideoModal } from "../../store/videoModal";
 
-// Tiap kartu punya satu warna Skena: navy, pink (merah), kuning
+// Tiap kartu punya satu warna Skena: navy, pink (merah), kuning, biru muda
 const reasons: {
   logo: string | null;
   brand: string;
@@ -47,6 +47,17 @@ const reasons: {
     video: "/videos/gojek-festival-ada-jalan.mp4",
     caption: "Gojek Festival Ada Jalan",
   },
+  {
+    logo: null,
+    brand: "Uang Panai' 2: Maha(r)l",
+    topBorder: "border-t-skena-blue",
+    glow: "bg-skena-blue/50",
+    title: "Strategi Promosi Film Layar Lebar",
+    desc: "Menangani film marketing dan strategi media sosial Uang Panai' 2: Maha(r)l untuk mengajak penonton datang ke bioskop.",
+    poster: "/images/videos/uang-panai-2.jpg",
+    video: "/videos/uang-panai-2.mp4",
+    caption: "Uang Panai' 2: Maha(r)l",
+  },
 ];
 
 export default function WhyUs() {
@@ -73,7 +84,7 @@ export default function WhyUs() {
         </div>
 
         {/* Kartu */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {reasons.map((item) => (
             <div
               key={item.title}

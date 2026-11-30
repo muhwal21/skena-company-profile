@@ -1,23 +1,23 @@
 import { COMPANY, COMPANY_PROFILE_PDF, offices, socials } from "../../data/company";
 import { services, WHATSAPP_NUMBER } from "../../data/services";
-import { useServiceFocus } from "../../store/serviceFocus";
+import { Link } from "react-router";
 import SkenaLogo from "../ui/SkenaLogo";
 import SocialIcon from "../ui/SocialIcon";
 
 const exploreLinks = [
-  { label: "Layanan", href: "/#program-katalog" },
-  { label: "Cara Kerja", href: "/#metodologi" },
+  { label: "Tentang Kami", href: "/about" },
+  { label: "Layanan", href: "/services" },
+  { label: "Tim Kami", href: "/teams" },
   { label: "Portofolio", href: "/#portfolio-showcase" },
-  { label: "Testimoni", href: "/#testimoni" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Footer() {
-  const focusService = useServiceFocus((s) => s.focus);
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-skena-navy-dark text-white">
+    <footer className="relative overflow-hidden bg-black text-white">
       {/* Garis tiga warna Skena di bagian atas */}
       <div className="flex h-1.5">
         <span className="flex-1 bg-skena-pink" />
@@ -40,7 +40,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white hover:text-skena-navy"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white hover:text-black"
               >
                 <SocialIcon name={s.name} />
               </a>
@@ -56,9 +56,9 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-white/80">
             {exploreLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors hover:text-white">
+                <Link to={link.href} className="transition-colors hover:text-white">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li>
@@ -82,13 +82,9 @@ export default function Footer() {
           <ul className="mt-5 space-y-3 text-sm text-white/80">
             {services.map((service) => (
               <li key={service.id}>
-                <a
-                  href="/#program-katalog"
-                  onClick={() => focusService(service.id)}
-                  className="transition-colors hover:text-white"
-                >
+                <Link to={`/services#${service.id}`} className="transition-colors hover:text-white">
                   {service.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

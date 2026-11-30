@@ -56,7 +56,7 @@ export default function Portfolio() {
                 {active.client}
                 {active.year && <span> · {active.year}</span>}
               </p>
-              <h3 className="mt-1 line-clamp-2 min-h-[4rem] font-display text-2xl leading-tight font-bold text-slate-900 sm:min-h-[5.5rem] sm:text-4xl">
+              <h3 className="mt-1 line-clamp-2 min-h-[3.75rem] font-display text-2xl leading-tight font-bold text-slate-900 lg:min-h-[4.75rem] lg:text-3xl">
                 {active.title}
               </h3>
               <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-skena-navy">
