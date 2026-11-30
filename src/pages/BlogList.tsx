@@ -5,6 +5,7 @@ import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blogSeed";
 import { useAuth } from "../store/auth";
 import { formatDate, useBlog } from "../store/blog";
+import Seo from "../components/ui/Seo";
 
 export default function BlogList() {
   const posts = useBlog((state) => state.posts);
@@ -24,6 +25,10 @@ export default function BlogList() {
 
   return (
     <>
+      <Seo
+        title="Blog"
+        description="Tips branding, konten, dan digital marketing dari tim Skena."
+      />
       <PageHeader
         breadcrumb="Blog"
         accent="arcs"

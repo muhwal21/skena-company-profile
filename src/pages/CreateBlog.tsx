@@ -4,6 +4,7 @@ import Markdown from "../components/ui/Markdown";
 import { blogCategories } from "../data/blogSeed";
 import { useAuth } from "../store/auth";
 import { useBlog } from "../store/blog";
+import Seo from "../components/ui/Seo";
 
 type Errors = Partial<Record<"title" | "content", string>>;
 
@@ -45,6 +46,7 @@ export default function CreateBlog() {
 
   return (
     <section className="bg-surface pt-10 pb-20 lg:pt-14">
+      <Seo title="Tulis Artikel" description="Tulis dan terbitkan artikel baru di blog Skena." />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/blog"

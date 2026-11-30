@@ -7,6 +7,7 @@ import { WHATSAPP_NUMBER, services } from "../data/services";
 import Methodology from "../sections/home/Methodology";
 import Testimonials from "../sections/home/Testimonials";
 import { serviceIllustrations } from "../sections/home/serviceIllustrations";
+import Seo from "../components/ui/Seo";
 
 // Contoh karya per layanan, dicocokkan dari data portofolio
 const projectServices: Record<string, string[]> = {
@@ -18,6 +19,10 @@ const projectServices: Record<string, string[]> = {
 export default function Services() {
   return (
     <>
+      <Seo
+        title="Layanan"
+        description="Sembilan layanan Skena: branding, website, social media, KOL, video, dokumentasi, event, digital feature, dan kolaborasi."
+      />
       <PageHeader
         breadcrumb="Layanan"
         accent="rings"

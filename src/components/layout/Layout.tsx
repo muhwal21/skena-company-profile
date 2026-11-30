@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -12,7 +13,17 @@ export default function Layout() {
       <Navbar />
       {/* pt-28 = ruang untuk navbar melayang di atas */}
       <main className="w-full pt-28">
-        <Outlet />
+        {/* Tampil sebentar saat halaman baru sedang diunduh */}
+        <Suspense
+          fallback={
+            <div className="flex min-h-[60vh] items-center justify-center" role="status">
+              <span className="h-10 w-10 animate-spin rounded-full border-4 border-skena-blue border-t-skena-navy" />
+              <span className="sr-only">Memuat halaman</span>
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppFloat />

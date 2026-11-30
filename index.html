@@ -5,19 +5,54 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SKENA | Ekosistem Solusi Digital &amp; Akselerasi Brand</title>
+    <meta
+      name="description"
+      content="Skena adalah digital creative agency di Jakarta dan Makassar untuk branding, website, social media, KOL, video, dan event. Dipercaya 50+ brand dan instansi sejak 2020."
+    />
+    <meta name="theme-color" content="#2b2e71" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SKENA | Digital Creative Agency" />
+    <meta
+      property="og:description"
+      content="Digital creative agency di Jakarta dan Makassar. Where creativity meets results."
+    />
+    <meta property="og:image" content="/images/hero/tim-skena.webp" />
 
-    <!-- Font -->
+    <!-- Font dimuat tanpa menahan tampilan halaman -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Space+Grotesk:wght@300..700&display=swap"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
-    <!-- Ikon -->
+    <!-- Ikon: hanya ikon yang dipakai di website (tambahkan nama ikon baru ke icon_names, urut abjad) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,arrow_downward,arrow_forward,call,chat,chevron_left,chevron_right,close,description,download,edit,format_quote,groups,hub,keyboard_arrow_down,location_on,mail,menu,open_in_new,person_search,play_arrow,refresh,search,verified_user&display=block"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Space+Grotesk:wght@300..700&display=swap"
+      />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,arrow_downward,arrow_forward,call,chat,chevron_left,chevron_right,close,description,download,edit,format_quote,groups,hub,keyboard_arrow_down,location_on,mail,menu,open_in_new,person_search,play_arrow,refresh,search,verified_user&display=block"
+      />
+    </noscript>
+
+    <!-- Foto hero pertama dimuat paling awal -->
+    <link rel="preload" as="image" href="/images/hero/tim-skena.webp" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

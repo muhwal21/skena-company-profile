@@ -1,16 +1,19 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router";
 import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/layout/ProtectedRoute";
-import About from "./pages/About";
-import BlogDetail from "./pages/BlogDetail";
-import BlogList from "./pages/BlogList";
-import CreateBlog from "./pages/CreateBlog";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import NotFound from "./pages/NotFound";
-import Portfolio from "./pages/Portfolio";
-import Services from "./pages/Services";
-import Teams from "./pages/Teams";
+
+// Halaman selain Home baru diunduh saat dibuka, supaya Home lebih cepat tampil
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const Teams = lazy(() => import("./pages/Teams"));
+const Portfolio = lazy(() => import("./pages/Portfolio"));
+const BlogList = lazy(() => import("./pages/BlogList"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
+const CreateBlog = lazy(() => import("./pages/CreateBlog"));
+const Login = lazy(() => import("./pages/Login"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   return (

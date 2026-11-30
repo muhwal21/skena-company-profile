@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import SkenaLogo from "../components/ui/SkenaLogo";
 import { useAuth } from "../store/auth";
+import Seo from "../components/ui/Seo";
 
 export default function Login() {
   const { user, login, logout } = useAuth();
@@ -28,6 +29,7 @@ export default function Login() {
 
   return (
     <section className="flex min-h-[75vh] items-center justify-center bg-surface px-4 py-16">
+      <Seo title="Masuk" description="Masuk ke Skena untuk menulis artikel blog." />
       <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-8 shadow-lg sm:p-10">
         <SkenaLogo className="h-9 text-[26px]" />
 

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Highlight from "../components/ui/Highlight";
 import PageHeader from "../components/ui/PageHeader";
 import { divisionsList, roles, type Division } from "../data/teams";
+import Seo from "../components/ui/Seo";
 
 type RandomUser = {
   login: { uuid: string };
@@ -64,6 +65,10 @@ export default function Teams() {
 
   return (
     <>
+      <Seo
+        title="Tim Kami"
+        description="Kenalan dengan marketer, desainer, dan spesialis kreatif di balik setiap proyek Skena."
+      />
       <PageHeader
         breadcrumb="Tim Kami"
         accent="loop"

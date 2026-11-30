@@ -1,4 +1,5 @@
 import Faq from "../sections/home/Faq";
+import Seo from "../components/ui/Seo";
 import Hero from "../sections/home/Hero";
 import Methodology from "../sections/home/Methodology";
 import Portfolio from "../sections/home/Portfolio";
@@ -12,6 +13,10 @@ import WhyUs from "../sections/home/WhyUs";
 export default function Home() {
   return (
     <>
+      <Seo
+        title="Ekosistem Solusi Digital & Akselerasi Brand"
+        description="Skena adalah digital creative agency di Jakarta dan Makassar untuk branding, website, social media, KOL, video, dan event. Dipercaya 50+ brand dan instansi sejak 2020."
+      />
       <Hero />
       <StatsBar />
       <TrustedBrands />

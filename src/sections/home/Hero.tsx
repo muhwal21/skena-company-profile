@@ -28,7 +28,8 @@ export default function Hero() {
                 aria-hidden={i >= heroPhotos.length}
                 width={1081}
                 height={1351}
-                loading={i < 3 ? "eager" : "lazy"}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding={i === 0 ? "sync" : "async"}
                 fetchPriority={i === 0 ? "high" : "auto"}
                 className="aspect-4/5 h-full w-auto object-cover"
               />

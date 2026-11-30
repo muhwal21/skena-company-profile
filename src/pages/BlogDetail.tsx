@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router";
+import Seo from "../components/ui/Seo";
 import Markdown from "../components/ui/Markdown";
 import { useAuth } from "../store/auth";
 import { formatDate, useBlog } from "../store/blog";
@@ -21,6 +22,7 @@ export default function BlogDetail() {
 
   return (
     <article className="bg-white pt-10 pb-20 lg:pt-14">
+      <Seo title={post.title} description={post.excerpt} />
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/blog"

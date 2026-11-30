@@ -13,10 +13,15 @@ import {
   vision,
 } from "../data/about";
 import StatsBar from "../sections/home/StatsBar";
+import Seo from "../components/ui/Seo";
 
 export default function About() {
   return (
     <>
+      <Seo
+        title="Tentang Kami"
+        description="Kenali Skena: digital creative agency yang berdiri di Jakarta pada 2020, visi misi, nilai, team leads, dan tim di Jakarta dan Makassar."
+      />
       <PageHeader
         breadcrumb="Tentang Kami"
         title={

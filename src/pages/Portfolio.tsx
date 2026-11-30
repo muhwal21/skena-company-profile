@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import WhatsAppIcon from "../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER } from "../data/services";
 import { showcase, showcaseServices, type ShowcaseItem } from "../data/showcase";
+import Seo from "../components/ui/Seo";
 
 const PER_PAGE = 9;
 const ALL = "Semua Layanan";
@@ -94,6 +95,10 @@ export default function Portfolio() {
 
   return (
     <>
+      <Seo
+        title="Portofolio"
+        description="Lebih dari 50 karya Skena untuk brand, instansi, dan bisnis lokal dari 9 layanan kreatif."
+      />
       {/* Banner */}
       <section className="bg-surface px-4 pt-4 sm:px-6 lg:px-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-linear-to-r from-black via-skena-navy-dark to-skena-navy px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20">

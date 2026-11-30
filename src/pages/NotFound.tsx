@@ -1,8 +1,10 @@
 import { Link } from "react-router";
+import Seo from "../components/ui/Seo";
 
 export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+      <Seo title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak ditemukan." />
       <p className="font-display text-7xl font-bold text-slate-900">404</p>
       <p className="mt-3 text-text-muted">Halaman yang kamu cari tidak ditemukan.</p>
       <Link
