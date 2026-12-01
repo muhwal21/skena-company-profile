@@ -1,4 +1,6 @@
 export type BlogPost = {
+  objectId?: string; // id baris di tabel Posts Backendless
+  ownerId?: string; // id user yang menulis
   slug: string;
   title: string;
   excerpt: string;

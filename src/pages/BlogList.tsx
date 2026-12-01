@@ -4,11 +4,11 @@ import BlogIllustration from "../components/ui/BlogIllustration";
 import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blogSeed";
 import { useAuth } from "../store/auth";
-import { formatDate, useBlog } from "../store/blog";
+import { formatDate, usePosts } from "../store/blog";
 import Seo from "../components/ui/Seo";
 
 export default function BlogList() {
-  const posts = useBlog((state) => state.posts);
+  const { posts, status, reload } = usePosts();
   const { user, logout } = useAuth();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Semua");
@@ -98,7 +98,38 @@ export default function BlogList() {
             </label>
           </div>
 
-          {visible.length === 0 ? (
+          {status === "idle" || status === "loading" ? (
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div
+                  key={i}
+                  className="animate-pulse overflow-hidden rounded-3xl border border-slate-200"
+                >
+                  <div className="aspect-video bg-slate-200" />
+                  <div className="space-y-3 p-6">
+                    <div className="h-3 w-20 rounded bg-slate-200" />
+                    <div className="h-5 rounded bg-slate-200" />
+                    <div className="h-12 rounded bg-slate-100" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : status === "error" ? (
+            <div className="rounded-3xl border border-slate-200 bg-surface p-10 text-center">
+              <p className="font-display text-lg font-bold text-slate-900">Artikel gagal dimuat.</p>
+              <p className="mt-1 text-sm text-slate-600">
+                Periksa koneksi internet lalu coba lagi.
+              </p>
+              <button
+                type="button"
+                onClick={() => void reload()}
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
+              >
+                <span className="material-symbols-outlined text-[18px]">refresh</span>
+                Coba lagi
+              </button>
+            </div>
+          ) : visible.length === 0 ? (
             <p className="rounded-3xl border border-slate-200 bg-surface p-10 text-center text-slate-600">
               Tidak ada artikel yang cocok dengan pencarianmu.
             </p>

@@ -11,7 +11,7 @@ function ConsultationCard() {
   return (
     <div
       id="konsultasi"
-      className="relative scroll-mt-36 overflow-hidden rounded-3xl bg-skena-navy p-8 text-white shadow-xl sm:p-10"
+      className="relative flex scroll-mt-36 flex-col justify-center overflow-hidden rounded-3xl bg-skena-navy p-8 text-white shadow-xl sm:p-10"
     >
       <BrandAccent
         variant="slash"
@@ -65,7 +65,7 @@ export default function Faq() {
 
   return (
     <section id="faq" className="border-t border-surface-border bg-white py-20">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[3fr_2fr] lg:gap-16 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
           <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
             Pertanyaan yang <Highlight>sering</Highlight> ditanyakan
@@ -73,8 +73,11 @@ export default function Faq() {
           <p className="mt-2 text-base text-slate-600">
             Hal-hal yang biasanya ditanyakan sebelum mulai bekerja sama dengan Skena.
           </p>
+        </div>
 
-          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+        {/* Daftar pertanyaan dan kartu konsultasi sama tinggi */}
+        <div className="mt-8 grid gap-12 lg:grid-cols-[3fr_2fr] lg:items-stretch lg:gap-16">
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
             {faqs.map((item, index) => {
               const isOpen = openIndex === index;
               return (
@@ -113,9 +116,7 @@ export default function Faq() {
               );
             })}
           </div>
-        </div>
 
-        <div className="lg:pt-24">
           <ConsultationCard />
         </div>
       </div>

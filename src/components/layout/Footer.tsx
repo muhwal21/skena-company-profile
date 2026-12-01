@@ -15,7 +15,7 @@ const exploreLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-black text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
       {/* Garis tiga warna Skena di bagian atas */}
       <div className="flex h-1.5">
         <span className="flex-1 bg-skena-pink" />

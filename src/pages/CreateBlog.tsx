@@ -19,26 +19,38 @@ export default function CreateBlog() {
   const [content, setContent] = useState("");
   const [preview, setPreview] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const next: Errors = {};
     if (title.trim().length < 5) next.title = "Judul minimal 5 karakter.";
     if (content.trim().length < 50) next.content = "Isi artikel minimal 50 karakter.";
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length || !user) return;
 
-    const post = addPost({
-      title: title.trim(),
-      content: content.trim(),
-      category,
-      author: user?.name ?? "Tim Skena",
-      tags: tags
-        .split(",")
-        .map((tag) => tag.trim().toLowerCase())
-        .filter(Boolean),
-    });
-    navigate(`/blog/${post.slug}`);
+    setSaving(true);
+    setSaveError("");
+    try {
+      const post = await addPost(
+        {
+          title: title.trim(),
+          content: content.trim(),
+          category,
+          author: user.name,
+          tags: tags
+            .split(",")
+            .map((tag) => tag.trim().toLowerCase())
+            .filter(Boolean),
+        },
+        user.token,
+      );
+      navigate(`/blog/${post.slug}`);
+    } catch {
+      setSaveError("Artikel gagal disimpan. Coba masuk ulang lalu terbitkan lagi.");
+      setSaving(false);
+    }
   };
 
   const inputClass =
@@ -163,6 +175,12 @@ export default function CreateBlog() {
             )}
           </div>
 
+          {saveError && (
+            <p role="alert" className="text-sm font-semibold text-skena-pink">
+              {saveError}
+            </p>
+          )}
+
           <div className="flex justify-end gap-3 border-t border-slate-100 pt-6">
             <Link
               to="/blog"
@@ -172,9 +190,10 @@ export default function CreateBlog() {
             </Link>
             <button
               type="submit"
-              className="rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
+              disabled={saving}
+              className="rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark disabled:opacity-60"
             >
-              Terbitkan
+              {saving ? "Menyimpan…" : "Terbitkan"}
             </button>
           </div>
         </form>

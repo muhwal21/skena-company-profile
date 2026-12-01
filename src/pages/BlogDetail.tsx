@@ -3,22 +3,38 @@ import Seo from "../components/ui/Seo";
 import BlogIllustration from "../components/ui/BlogIllustration";
 import Markdown from "../components/ui/Markdown";
 import { useAuth } from "../store/auth";
-import { formatDate, useBlog } from "../store/blog";
+import { formatDate, useBlog, usePosts } from "../store/blog";
 import NotFound from "./NotFound";
 
 export default function BlogDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const post = useBlog((state) => state.posts.find((p) => p.slug === slug));
+  const { posts, status } = usePosts();
+  const post = posts.find((p) => p.slug === slug);
   const deletePost = useBlog((state) => state.deletePost);
-  const isAdmin = useAuth((state) => state.user?.role === "admin");
+  const user = useAuth((state) => state.user);
+  // Admin bisa menghapus semua artikel, penulis hanya artikelnya sendiri
+  const canDelete = !!user && (user.role === "admin" || post?.ownerId === user.objectId);
 
+  if (status === "idle" || status === "loading") {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center" role="status">
+        <span className="h-10 w-10 animate-spin rounded-full border-4 border-skena-blue border-t-skena-navy" />
+        <span className="sr-only">Memuat artikel</span>
+      </div>
+    );
+  }
   if (!post) return <NotFound />;
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
+    if (!user || !post.objectId) return;
     if (!window.confirm(`Hapus artikel "${post.title}"?`)) return;
-    deletePost(post.slug);
-    navigate("/blog");
+    try {
+      await deletePost(post.objectId, user.token);
+      navigate("/blog");
+    } catch {
+      window.alert("Artikel gagal dihapus. Coba lagi.");
+    }
   };
 
   return (
@@ -70,7 +86,7 @@ export default function BlogDetail() {
           </ul>
         )}
 
-        {isAdmin && (
+        {canDelete && (
           <div className="mt-10 border-t border-slate-100 pt-8">
             <button
               type="button"

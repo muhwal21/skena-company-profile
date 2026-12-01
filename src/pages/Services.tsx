@@ -313,7 +313,7 @@ export default function Services() {
       </section>
 
       {/* Pilihan kerja sama */}
-      <section className="bg-[#16171d] py-20 text-white">
+      <section className="bg-ink py-20 text-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-display text-3xl font-extrabold sm:text-4xl">

@@ -20,12 +20,13 @@ export default function Login() {
     formState: { errors, isSubmitting },
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema) });
 
-  const onSubmit = (data: LoginInput) => {
-    if (login(data.email, data.password)) {
-      navigate(from, { replace: true });
-    } else {
-      setError("root", { message: "Email atau kata sandi salah." });
+  const onSubmit = async (data: LoginInput) => {
+    const error = await login(data.email, data.password);
+    if (error) {
+      setError("root", { message: error });
+      return;
     }
+    navigate(from, { replace: true });
   };
 
   return (
@@ -99,7 +100,7 @@ export default function Login() {
               disabled={isSubmitting}
               className="w-full rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
             >
-              Masuk
+              {isSubmitting ? "Memproses…" : "Masuk"}
             </button>
 
             <p className="text-center text-sm text-slate-600">

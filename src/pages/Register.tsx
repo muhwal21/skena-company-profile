@@ -23,10 +23,10 @@ export default function Register() {
   // Yang sudah masuk tidak perlu daftar lagi
   if (user) return <Navigate to="/login" replace />;
 
-  const onSubmit = (data: RegisterInput) => {
-    const error = createAccount(data);
+  const onSubmit = async (data: RegisterInput) => {
+    const error = await createAccount(data);
     if (error) {
-      setError("email", { message: error });
+      setError(error.startsWith("Email") ? "email" : "root", { message: error });
       return;
     }
     navigate(from, { replace: true });
@@ -90,12 +90,18 @@ export default function Register() {
             />
           </FormField>
 
+          {errors.root && (
+            <p role="alert" className="text-sm font-semibold text-skena-pink">
+              {errors.root.message}
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={isSubmitting}
             className="w-full rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
           >
-            Daftar
+            {isSubmitting ? "Memproses…" : "Daftar"}
           </button>
 
           <p className="text-center text-sm text-slate-600">
