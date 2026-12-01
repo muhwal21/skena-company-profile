@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import Highlight from "../components/ui/Highlight";
 import PageHeader from "../components/ui/PageHeader";
 import WhatsAppIcon from "../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER } from "../data/services";
@@ -106,7 +105,7 @@ export default function Portfolio() {
         accent="burst"
         title={
           <>
-            Karya <Highlight>Skena</Highlight>
+            Karya <span className="text-skena-yellow">Skena</span>
           </>
         }
         description={`${showcase.length} karya dari 9 layanan Skena untuk brand, instansi, dan bisnis lokal.`}

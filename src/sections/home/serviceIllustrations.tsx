@@ -149,12 +149,3 @@ export const serviceIllustrations: Record<string, ReactNode> = {
     </div>
   ),
 };
-
-// Layanan yang sudah punya gambar ilustrasi (WebP). Layanan lain tetap memakai ilustrasi di atas.
-export const serviceImages: Record<string, string> = {
-  branding: "/images/services/branding-design.webp",
-  website: "/images/services/website-development.webp",
-  social: "/images/services/social-media-management.webp",
-  kol: "/images/services/kol-influencer-marketing.webp",
-  video: "/images/services/video-marketing.webp",
-};

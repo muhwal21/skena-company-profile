@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BrandAccent from "../../components/ui/BrandAccent";
+import BrandAccent, { type AccentVariant } from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import { testimonials, type Testimonial } from "../../data/testimonials";
 
@@ -52,10 +52,21 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   );
 }
 
-export default function Testimonials() {
+type Props = {
+  // Motif bisa diganti per halaman supaya tidak sama dengan di Home
+  accent?: AccentVariant;
+  accentSide?: "left" | "right";
+};
+
+export default function Testimonials({ accent = "loop", accentSide = "left" }: Props) {
   return (
     <section id="testimoni" className="relative overflow-hidden bg-surface py-20">
-      <BrandAccent variant="loop" className="absolute top-2 left-0 hidden w-48 md:block lg:w-60" />
+      <BrandAccent
+        variant={accent}
+        className={`absolute top-2 hidden w-48 md:block lg:w-60 ${
+          accentSide === "left" ? "left-0" : "right-0 -scale-x-100"
+        }`}
+      />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">

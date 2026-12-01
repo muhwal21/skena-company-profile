@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import Highlight from "../components/ui/Highlight";
 import PageHeader from "../components/ui/PageHeader";
 import { divisionsList, roles, type Division } from "../data/teams";
 import Seo from "../components/ui/Seo";
@@ -71,10 +70,12 @@ export default function Teams() {
       />
       <PageHeader
         breadcrumb="Tim Kami"
+        image="/images/hero/risin-creative.webp"
+        imagePosition="50% 30%"
         accent="bubbles"
         title={
           <>
-            Kenalan dengan <Highlight>tim Skena</Highlight>
+            Kenalan dengan <span className="text-skena-yellow">tim Skena</span>
           </>
         }
         description="Marketer, desainer, dan spesialis yang bekerja bareng di setiap proyek Skena."

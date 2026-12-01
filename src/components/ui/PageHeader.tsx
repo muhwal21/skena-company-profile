@@ -7,35 +7,59 @@ type PageHeaderProps = {
   description: string;
   breadcrumb: string;
   accent?: AccentVariant;
+  // Foto di sisi kanan (gaya Purwadhika). Kalau kosong, motif Skena yang tampil.
+  image?: string;
+  imagePosition?: string;
   children?: ReactNode;
 };
 
-// Judul halaman yang dipakai di semua halaman selain Home
+// Header halaman gelap gaya Purwadhika, dipakai di semua halaman selain Home.
+// Kata yang ingin ditonjolkan di judul dibungkus <span className="text-skena-yellow">.
 export default function PageHeader({
   title,
   description,
   breadcrumb,
   accent = "stack",
+  image,
+  imagePosition = "center",
   children,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-skena-blue/60 bg-skena-blue/25 pt-10 pb-14 lg:pt-14 lg:pb-16">
-      <BrandAccent
-        variant={accent}
-        className="absolute top-1/2 right-0 hidden w-60 -translate-y-1/2 -scale-x-100 md:block lg:w-80 xl:w-96"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
-          <Link to="/" className="hover:text-slate-900">
+    <section className="relative overflow-hidden bg-[#16171d] text-white">
+      {image ? (
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            style={{ objectPosition: imagePosition }}
+            className="absolute inset-y-0 right-0 h-full w-full object-cover md:w-[62%]"
+          />
+          <div className="absolute inset-0 bg-[#16171d]/80 md:bg-transparent md:bg-linear-to-r md:from-[#16171d] md:from-38% md:via-[#16171d]/80 md:via-52% md:to-transparent md:to-85%" />
+        </>
+      ) : (
+        <BrandAccent
+          variant={accent}
+          onDark
+          className="absolute top-1/2 right-0 hidden w-60 -translate-y-1/2 -scale-x-100 md:block lg:w-80 xl:w-96"
+        />
+      )}
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/60">
+          <Link to="/" className="hover:text-white">
             Beranda
           </Link>
           <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-          <span className="font-semibold text-slate-900">{breadcrumb}</span>
+          <span className="font-semibold text-white">{breadcrumb}</span>
         </nav>
-        <h1 className="mt-4 max-w-3xl font-display text-3xl leading-tight font-extrabold text-slate-900 sm:text-4xl lg:text-5xl">
+        <h1 className="mt-5 max-w-2xl font-display text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">{description}</p>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+          {description}
+        </p>
         {children}
       </div>
     </section>

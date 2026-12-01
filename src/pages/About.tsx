@@ -24,40 +24,39 @@ export default function About() {
       />
       <PageHeader
         breadcrumb="Tentang Kami"
+        image="/images/hero/founder-skena.webp"
         title={
           <>
-            Tentang <Highlight>Skena</Highlight>
+            Tentang <span className="text-skena-yellow">Skena</span>
           </>
         }
         description="Digital creative agency yang lahir di Jakarta pada 2020 dan kini berkarya dari Jakarta dan Makassar."
       />
 
-      {/* Cerita: gaya banner Purwadhika, foto di kanan dengan gradasi gelap dari kiri */}
-      <section className="relative overflow-hidden bg-[#16171d] text-white">
-        <img
-          src="/images/hero/founder-skena.webp"
-          alt="Para founder Skena berdiskusi"
-          width={2067}
-          height={870}
-          loading="lazy"
-          className="absolute inset-y-0 right-0 h-full w-full object-cover object-center md:w-[70%]"
-        />
-        <div className="absolute inset-0 bg-[#16171d]/75 md:bg-transparent md:bg-linear-to-r md:from-[#16171d] md:from-30% md:via-[#16171d]/85 md:via-45% md:to-transparent md:to-80%" />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <div className="max-w-xl">
-            <h2 className="font-display text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
-              Berawal dari <span className="text-skena-yellow">satu meja</span>
+      {/* Cerita */}
+      <section className="bg-white py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[7fr_5fr] lg:gap-16 lg:px-8">
+          <div>
+            <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+              Berawal dari <Highlight>satu meja</Highlight>
             </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/80 sm:text-lg">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               {history.story.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="mt-8 border-l-4 border-skena-pink pl-5 font-display text-lg font-bold text-white">
+            <blockquote className="mt-8 border-l-4 border-skena-pink pl-5 font-display text-lg font-bold text-slate-900">
               “{history.belief}”
             </blockquote>
           </div>
+          <img
+            src="/images/hero/tim-skena.webp"
+            alt="Tim Skena di perayaan ulang tahun ke-6"
+            width={1081}
+            height={1351}
+            loading="lazy"
+            className="aspect-4/5 w-full rounded-3xl object-cover shadow-xl lg:max-w-md lg:justify-self-end"
+          />
         </div>
       </section>
 

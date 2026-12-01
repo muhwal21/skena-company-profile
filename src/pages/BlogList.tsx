@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import BlogIllustration from "../components/ui/BlogIllustration";
-import Highlight from "../components/ui/Highlight";
 import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blogSeed";
 import { useAuth } from "../store/auth";
@@ -35,7 +34,7 @@ export default function BlogList() {
         accent="steps"
         title={
           <>
-            Blog &amp; <Highlight>wawasan</Highlight>
+            Blog &amp; <span className="text-skena-yellow">wawasan</span>
           </>
         }
         description="Tips branding, konten, dan digital marketing dari tim Skena."
@@ -43,18 +42,18 @@ export default function BlogList() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             to="/blog/create"
-            className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
           >
             <span className="material-symbols-outlined text-[18px]">edit</span>
             Tulis artikel
           </Link>
           {user && (
-            <span className="flex items-center gap-3 text-sm text-slate-600">
-              Masuk sebagai <strong className="text-slate-900">{user.name}</strong>
+            <span className="flex items-center gap-3 text-sm text-white/75">
+              Masuk sebagai <strong className="text-white">{user.name}</strong>
               <button
                 type="button"
                 onClick={logout}
-                className="font-semibold text-skena-pink hover:underline"
+                className="font-semibold text-skena-yellow hover:underline"
               >
                 Keluar
               </button>

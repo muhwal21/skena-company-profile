@@ -1,4 +1,4 @@
-import BrandAccent from "../../components/ui/BrandAccent";
+import BrandAccent, { type AccentVariant } from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 
 const steps = [
@@ -28,15 +28,23 @@ const steps = [
   },
 ];
 
-export default function Methodology() {
+type Props = {
+  // Motif bisa diganti per halaman supaya tidak sama dengan di Home
+  accent?: AccentVariant;
+  accentSide?: "left" | "right";
+};
+
+export default function Methodology({ accent = "swoosh", accentSide = "left" }: Props) {
   return (
     <section
       id="metodologi"
       className="relative overflow-hidden border-y border-surface-border bg-white py-20"
     >
       <BrandAccent
-        variant="swoosh"
-        className="absolute top-10 left-0 hidden w-44 md:block lg:w-56"
+        variant={accent}
+        className={`absolute top-10 hidden w-44 md:block lg:w-56 ${
+          accentSide === "left" ? "left-0" : "right-0 -scale-x-100"
+        }`}
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-16 max-w-2xl text-center">
