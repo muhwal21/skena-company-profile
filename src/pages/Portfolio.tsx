@@ -112,7 +112,7 @@ export default function Portfolio() {
       />
 
       <section ref={gridRef} className="scroll-mt-28 bg-surface-subtle py-12 lg:py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[260px_1fr] lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[280px_1fr] lg:px-8">
           {/* Filter: dropdown di HP, daftar pilihan di desktop */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
@@ -131,31 +131,37 @@ export default function Portfolio() {
                 </select>
               </label>
 
-              <fieldset className="hidden lg:block">
-                <legend className="mb-3 font-display text-base font-bold text-slate-900">
-                  Layanan
-                </legend>
-                <div className="space-y-1">
-                  {[ALL, ...showcaseServices].map((service) => (
-                    <label
-                      key={service}
-                      className={`flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 text-sm transition-colors hover:bg-slate-50 ${
-                        active === service ? "font-bold text-skena-navy" : "text-slate-700"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="layanan"
-                        checked={active === service}
-                        onChange={() => chooseService(service)}
-                        className="h-4 w-4 accent-skena-navy"
-                      />
-                      <span className="flex-1">{service}</span>
-                      <span className="text-xs text-slate-400">{count(service)}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
+              <nav aria-label="Filter layanan" className="hidden lg:block">
+                <p className="mb-3 px-3 font-display text-base font-bold text-slate-900">Layanan</p>
+                <ul className="space-y-1">
+                  {[ALL, ...showcaseServices].map((service) => {
+                    const isActive = active === service;
+                    return (
+                      <li key={service}>
+                        <button
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => chooseService(service)}
+                          className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                            isActive
+                              ? "bg-skena-navy font-semibold text-white"
+                              : "text-slate-700 hover:bg-slate-100"
+                          }`}
+                        >
+                          <span className="leading-snug">{service}</span>
+                          <span
+                            className={`min-w-7 shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold ${
+                              isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {count(service)}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             </div>
           </aside>
 
