@@ -14,8 +14,6 @@ const exploreLinks = [
 ];
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="relative overflow-hidden bg-black text-white">
       {/* Garis tiga warna Skena di bagian atas */}
@@ -134,12 +132,9 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <span>
-            © {year} {COMPANY.legalName}. All rights reserved.
-          </span>
-          <span>Jakarta · Makassar</span>
-        </div>
+        <p className="mx-auto max-w-7xl px-4 py-6 text-center text-xs text-white/60 sm:px-6 lg:px-8">
+          © All rights reserved. Skena Wahana Kreatif
+        </p>
       </div>
     </footer>
   );

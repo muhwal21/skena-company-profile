@@ -2,7 +2,7 @@
 
 /* Supaya judul section tidak tertutup navbar saat klik link #anchor */
 html {
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.5rem;
   scroll-behavior: smooth;
 }
 

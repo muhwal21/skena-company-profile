@@ -32,32 +32,31 @@ export default function About() {
         description="Digital creative agency yang lahir di Jakarta pada 2020 dan kini berkarya dari Jakarta dan Makassar."
       />
 
-      {/* Cerita */}
-      <section className="bg-white py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Berawal dari <Highlight>satu meja</Highlight>
+      {/* Cerita: gaya banner Purwadhika, foto di kanan dengan gradasi gelap dari kiri */}
+      <section className="relative overflow-hidden bg-[#16171d] text-white">
+        <img
+          src="/images/hero/founder-skena.webp"
+          alt="Para founder Skena berdiskusi"
+          width={2067}
+          height={870}
+          loading="lazy"
+          className="absolute inset-y-0 right-0 h-full w-full object-cover object-center md:w-[70%]"
+        />
+        <div className="absolute inset-0 bg-[#16171d]/75 md:bg-transparent md:bg-linear-to-r md:from-[#16171d] md:from-30% md:via-[#16171d]/85 md:via-45% md:to-transparent md:to-80%" />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">
+              Berawal dari <span className="text-skena-yellow">satu meja</span>
             </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/80 sm:text-lg">
               {history.story.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <blockquote className="mt-8 border-l-4 border-skena-pink pl-5 font-display text-lg font-bold text-slate-900">
+            <blockquote className="mt-8 border-l-4 border-skena-pink pl-5 font-display text-lg font-bold text-white">
               “{history.belief}”
             </blockquote>
-          </div>
-          <div className="relative">
-            <BrandAccent variant="dots" className="absolute -top-8 -right-6 hidden w-32 sm:block" />
-            <img
-              src="/images/hero/founder-skena.webp"
-              alt="Para founder Skena berdiskusi"
-              width={2067}
-              height={870}
-              loading="lazy"
-              className="relative w-full rounded-3xl object-cover shadow-xl"
-            />
           </div>
         </div>
       </section>
@@ -76,14 +75,14 @@ export default function About() {
           <div className="grid gap-6 md:grid-cols-2">
             <div className="relative overflow-hidden rounded-3xl bg-skena-navy p-8 text-white sm:p-10">
               <BrandAccent
-                variant="slash"
+                variant="spiral"
                 onDark
-                className="pointer-events-none absolute -right-2 -bottom-2 w-28 -scale-x-100 opacity-80"
+                className="pointer-events-none absolute -right-6 -bottom-6 w-40 opacity-80"
               />
               <h3 className="font-display text-2xl font-bold text-skena-yellow">Visi</h3>
-              <p className="relative mt-4 pr-10 text-lg leading-relaxed">{vision}</p>
+              <p className="relative mt-4 pr-24 text-lg leading-relaxed sm:pr-32">{vision}</p>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-surface p-8 sm:p-10">
+            <div className="rounded-3xl border border-slate-200 bg-skena-blue/25 p-8 sm:p-10">
               <h3 className="font-display text-2xl font-bold text-skena-pink">Misi</h3>
               <p className="mt-4 text-lg leading-relaxed text-slate-700">{mission}</p>
             </div>
@@ -92,7 +91,7 @@ export default function About() {
       </section>
 
       {/* Nilai / budaya kerja */}
-      <section className="border-y border-surface-border bg-surface py-20">
+      <section className="bg-surface-subtle py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
@@ -142,7 +141,7 @@ export default function About() {
       </section>
 
       {/* Team leads */}
-      <section className="border-y border-surface-border bg-surface py-20">
+      <section className="bg-skena-blue/25 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">

@@ -71,7 +71,7 @@ export default function Teams() {
       />
       <PageHeader
         breadcrumb="Tim Kami"
-        accent="loop"
+        accent="bubbles"
         title={
           <>
             Kenalan dengan <Highlight>tim Skena</Highlight>
@@ -80,7 +80,7 @@ export default function Teams() {
         description="Marketer, desainer, dan spesialis yang bekerja bareng di setiap proyek Skena."
       />
 
-      <section className="bg-white py-16 lg:py-20">
+      <section className="bg-surface-subtle py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Filter divisi */}
           <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter divisi">

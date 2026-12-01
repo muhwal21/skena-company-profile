@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import BlogIllustration from "../components/ui/BlogIllustration";
 import Highlight from "../components/ui/Highlight";
 import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blogSeed";
@@ -31,7 +32,7 @@ export default function BlogList() {
       />
       <PageHeader
         breadcrumb="Blog"
-        accent="arcs"
+        accent="steps"
         title={
           <>
             Blog &amp; <Highlight>wawasan</Highlight>
@@ -107,32 +108,42 @@ export default function BlogList() {
               {visible.map((post) => (
                 <article
                   key={post.slug}
-                  className="group flex flex-col rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-shadow hover:shadow-lg"
                 >
-                  <span className="self-start rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
-                    {post.category}
-                  </span>
-                  <h2 className="mt-4 font-display text-lg leading-snug font-bold text-slate-900">
-                    <Link to={`/blog/${post.slug}`} className="group-hover:text-skena-navy">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
-                    {post.excerpt}
-                  </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
-                    <span className="font-semibold text-slate-700">{post.author}</span>
-                    {formatDate(post.date) && (
-                      <time dateTime={post.date}>{formatDate(post.date)}</time>
-                    )}
-                  </div>
-                  <Link
-                    to={`/blog/${post.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-skena-navy hover:underline"
-                  >
-                    Baca artikel
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                  <Link to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true">
+                    <BlogIllustration
+                      category={post.category}
+                      cover={post.cover}
+                      alt={post.title}
+                      className="aspect-video w-full"
+                    />
                   </Link>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="self-start rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
+                      {post.category}
+                    </span>
+                    <h2 className="mt-4 font-display text-lg leading-snug font-bold text-slate-900">
+                      <Link to={`/blog/${post.slug}`} className="group-hover:text-skena-navy">
+                        {post.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                      {post.excerpt}
+                    </p>
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                      <span className="font-semibold text-slate-700">{post.author}</span>
+                      {formatDate(post.date) && (
+                        <time dateTime={post.date}>{formatDate(post.date)}</time>
+                      )}
+                    </div>
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-skena-navy hover:underline"
+                    >
+                      Baca artikel
+                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>

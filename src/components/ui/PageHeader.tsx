@@ -15,14 +15,14 @@ export default function PageHeader({
   title,
   description,
   breadcrumb,
-  accent = "swoosh",
+  accent = "stack",
   children,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden border-b border-surface-border bg-surface pt-10 pb-14 lg:pt-14 lg:pb-16">
+    <section className="relative overflow-hidden border-b border-skena-blue/60 bg-skena-blue/25 pt-10 pb-14 lg:pt-14 lg:pb-16">
       <BrandAccent
         variant={accent}
-        className="absolute top-4 right-0 hidden w-40 -scale-x-100 md:block lg:w-52"
+        className="absolute top-1/2 right-0 hidden w-60 -translate-y-1/2 -scale-x-100 md:block lg:w-80 xl:w-96"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">

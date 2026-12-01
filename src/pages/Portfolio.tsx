@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
+import Highlight from "../components/ui/Highlight";
+import PageHeader from "../components/ui/PageHeader";
 import WhatsAppIcon from "../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER } from "../data/services";
 import { showcase, showcaseServices, type ShowcaseItem } from "../data/showcase";
 import Seo from "../components/ui/Seo";
 
-const PER_PAGE = 9;
+const PER_PAGE = 6;
 const ALL = "Semua Layanan";
 
 function ProjectModal({ item, onClose }: { item: ShowcaseItem; onClose: () => void }) {
@@ -99,30 +101,21 @@ export default function Portfolio() {
         title="Portofolio"
         description="Lebih dari 50 karya Skena untuk brand, instansi, dan bisnis lokal dari 9 layanan kreatif."
       />
-      {/* Banner */}
-      <section className="bg-surface px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-linear-to-r from-black via-skena-navy-dark to-skena-navy px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/60">
-            <Link to="/" className="hover:text-white">
-              Beranda
-            </Link>
-            <span className="material-symbols-outlined text-[16px]">chevron_right</span>
-            <span className="font-semibold text-white">Portofolio</span>
-          </nav>
-          <h1 className="mt-4 font-display text-4xl tracking-tight uppercase sm:text-5xl lg:text-6xl">
-            <span className="font-extrabold">Karya Skena</span>{" "}
-            <span className="font-light text-white/80">Showcase</span>
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-white/75">
-            {showcase.length} karya dari 9 layanan Skena untuk brand, instansi, dan bisnis lokal.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        breadcrumb="Portofolio"
+        accent="burst"
+        title={
+          <>
+            Karya <Highlight>Skena</Highlight>
+          </>
+        }
+        description={`${showcase.length} karya dari 9 layanan Skena untuk brand, instansi, dan bisnis lokal.`}
+      />
 
-      <section ref={gridRef} className="scroll-mt-28 bg-surface py-12 lg:py-16">
+      <section ref={gridRef} className="scroll-mt-28 bg-surface-subtle py-12 lg:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[260px_1fr] lg:px-8">
           {/* Filter: dropdown di HP, daftar pilihan di desktop */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
               <label className="block lg:hidden">
                 <span className="text-xs text-slate-500">Layanan</span>
@@ -207,7 +200,7 @@ export default function Portfolio() {
                   aria-label="Sebelumnya"
                   disabled={page === 1}
                   onClick={() => goToPage(page - 1)}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
                 >
                   <span className="material-symbols-outlined text-[20px]">chevron_left</span>
                 </button>
@@ -217,10 +210,10 @@ export default function Portfolio() {
                     type="button"
                     aria-current={n === page ? "page" : undefined}
                     onClick={() => goToPage(n)}
-                    className={`h-10 w-10 rounded-lg text-sm font-bold ${
+                    className={`h-9 w-9 rounded-full text-sm font-bold transition-colors ${
                       n === page
                         ? "bg-skena-navy text-white"
-                        : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                        : "border border-slate-300 bg-white text-slate-700 hover:border-slate-900"
                     }`}
                   >
                     {n}
@@ -231,7 +224,7 @@ export default function Portfolio() {
                   aria-label="Berikutnya"
                   disabled={page === totalPages}
                   onClick={() => goToPage(page + 1)}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
                 >
                   <span className="material-symbols-outlined text-[20px]">chevron_right</span>
                 </button>

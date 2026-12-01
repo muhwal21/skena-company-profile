@@ -5,7 +5,23 @@ import type { ReactNode } from "react";
 // cerminkan dengan class -scale-x-100.
 
 export type AccentVariant =
-  "wave" | "dash" | "swoosh" | "arcs" | "ribbon" | "rings" | "zigzag" | "loop" | "slash" | "dots";
+  | "wave"
+  | "dash"
+  | "swoosh"
+  | "arcs"
+  | "ribbon"
+  | "rings"
+  | "zigzag"
+  | "loop"
+  | "slash"
+  | "dots"
+  | "stack"
+  | "chevron"
+  | "bubbles"
+  | "steps"
+  | "cross"
+  | "spiral"
+  | "burst";
 
 type BrandAccentProps = {
   variant?: AccentVariant;
@@ -25,6 +41,13 @@ const viewBoxes: Record<AccentVariant, string> = {
   loop: "0 0 300 230",
   slash: "0 0 240 220",
   dots: "0 0 156 156",
+  stack: "0 0 300 240",
+  chevron: "0 0 280 260",
+  bubbles: "0 0 300 260",
+  steps: "0 0 280 240",
+  cross: "0 0 240 220",
+  spiral: "0 0 200 200",
+  burst: "0 0 300 260",
 };
 
 export default function BrandAccent({
@@ -78,6 +101,67 @@ export default function BrandAccent({
         <path d="M0 170 A 170 170 0 0 1 170 0" strokeWidth="20" className={navy} />
         <path d="M0 118 A 118 118 0 0 1 118 0" strokeWidth="20" className="stroke-skena-yellow" />
         <path d="M0 66 A 66 66 0 0 1 66 0" strokeWidth="20" className="stroke-skena-pink" />
+      </>
+    ),
+    stack: (
+      <>
+        <path d="M-30 45 H200" strokeWidth="30" className={navy} />
+        <path d="M-30 120 H140" strokeWidth="30" className="stroke-skena-pink" />
+        <path d="M-30 195 H250" strokeWidth="30" className="stroke-skena-yellow" />
+        <circle cx="200" cy="120" r="15" className={navyFill} />
+      </>
+    ),
+    chevron: (
+      <>
+        <path d="M-30 30 L90 130 L-30 230" strokeWidth="30" className={navy} />
+        <path d="M50 30 L170 130 L50 230" strokeWidth="30" className="stroke-skena-pink" />
+        <circle cx="240" cy="130" r="18" className="fill-skena-yellow" />
+      </>
+    ),
+    bubbles: (
+      <>
+        <circle cx="20" cy="140" r="95" className={navyFill} />
+        <circle cx="175" cy="60" r="42" className="fill-skena-pink" />
+        <circle cx="200" cy="200" r="30" className="fill-skena-yellow" />
+        <circle cx="262" cy="125" r="18" strokeWidth="10" className={navy} />
+      </>
+    ),
+    steps: (
+      <>
+        <path d="M-30 215 H60 V150 H140 V85 H220 V25" strokeWidth="26" className={navy} />
+        <path d="M-30 150 H10" strokeWidth="26" className="stroke-skena-pink" />
+        <circle cx="250" cy="150" r="16" className="fill-skena-yellow" />
+        <path d="M170 210 H240" strokeWidth="26" className="stroke-skena-pink" />
+      </>
+    ),
+    cross: (
+      <>
+        <path d="M70 40 V160 M10 100 H130" strokeWidth="28" className={navy} />
+        <path d="M180 20 V80 M150 50 H210" strokeWidth="18" className="stroke-skena-pink" />
+        <path d="M190 150 V200 M165 175 H215" strokeWidth="16" className="stroke-skena-yellow" />
+      </>
+    ),
+    spiral: (
+      <>
+        <path
+          d="M100 100 a12 12 0 1 1 -24 0 a28 28 0 1 1 56 0 a44 44 0 1 1 -88 0 a60 60 0 1 1 120 0"
+          strokeWidth="12"
+          className={navy}
+        />
+        <circle cx="178" cy="40" r="10" className="fill-skena-yellow" />
+        <circle cx="30" cy="175" r="8" className="fill-skena-pink" />
+      </>
+    ),
+    burst: (
+      <>
+        {/* Garis memancar dari tepi kiri, seperti sinar */}
+        <path d="M70 130 L250 130" strokeWidth="24" className={navy} />
+        <path d="M70 110 L200 20" strokeWidth="24" className="stroke-skena-pink" />
+        <path d="M70 150 L200 240" strokeWidth="24" className="stroke-skena-yellow" />
+        <path d="M60 95 L95 15" strokeWidth="18" className={navy} />
+        <path d="M60 165 L95 245" strokeWidth="18" className="stroke-skena-pink" />
+        <circle cx="10" cy="130" r="62" className="fill-skena-yellow" />
+        <circle cx="10" cy="130" r="30" className={navyFill} />
       </>
     ),
     dots: (

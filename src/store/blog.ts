@@ -43,7 +43,18 @@ export const useBlog = create<BlogState>()(
       },
       deletePost: (slug) => set((state) => ({ posts: state.posts.filter((p) => p.slug !== slug) })),
     }),
-    { name: "skena-blog" },
+    {
+      name: "skena-blog",
+      // Artikel awal selalu memakai versi terbaru dari kode, artikel buatan pengguna tetap disimpan
+      merge: (persisted, current) => {
+        const saved = (persisted as Partial<BlogState> | undefined)?.posts ?? [];
+        const seedSlugs = new Set(seedPosts.map((p) => p.slug));
+        return {
+          ...current,
+          posts: [...saved.filter((p) => !seedSlugs.has(p.slug)), ...seedPosts],
+        };
+      },
+    },
   ),
 );
 

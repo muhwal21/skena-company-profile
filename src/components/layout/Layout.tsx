@@ -11,8 +11,8 @@ export default function Layout() {
     <div className="min-h-screen bg-surface text-text-main antialiased">
       <ScrollManager />
       <Navbar />
-      {/* pt-28 = ruang untuk navbar melayang di atas */}
-      <main className="w-full pt-28">
+      {/* pt-18 = ruang untuk navbar yang menempel di atas */}
+      <main className="w-full pt-18">
         {/* Tampil sebentar saat halaman baru sedang diunduh */}
         <Suspense
           fallback={

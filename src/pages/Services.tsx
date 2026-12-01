@@ -6,7 +6,7 @@ import { projects } from "../data/portfolio";
 import { WHATSAPP_NUMBER, services } from "../data/services";
 import Methodology from "../sections/home/Methodology";
 import Testimonials from "../sections/home/Testimonials";
-import { serviceIllustrations } from "../sections/home/serviceIllustrations";
+import { serviceIllustrations, serviceImages } from "../sections/home/serviceIllustrations";
 import Seo from "../components/ui/Seo";
 
 // Contoh karya per layanan, dicocokkan dari data portofolio
@@ -25,7 +25,7 @@ export default function Services() {
       />
       <PageHeader
         breadcrumb="Layanan"
-        accent="rings"
+        accent="chevron"
         title={
           <>
             Layanan <Highlight>Skena</Highlight>
@@ -47,7 +47,7 @@ export default function Services() {
       </PageHeader>
 
       {/* Detail tiap layanan */}
-      <div className="bg-white">
+      <div>
         {services.map((service, index) => {
           const examples = projects.filter((p) =>
             (projectServices[service.id] ?? []).includes(p.service),
@@ -58,14 +58,25 @@ export default function Services() {
             <section
               key={service.id}
               id={service.id}
-              className="scroll-mt-28 border-b border-surface-border py-16 last:border-b-0 lg:py-20"
+              className={`scroll-mt-28 py-16 lg:py-20 ${reversed ? "bg-surface-subtle" : "bg-white"}`}
             >
               <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-                <div
-                  className={`rounded-3xl border border-slate-200/80 bg-surface p-6 sm:p-10 ${reversed ? "lg:order-2" : ""}`}
-                >
-                  {serviceIllustrations[service.id]}
-                </div>
+                {serviceImages[service.id] ? (
+                  <img
+                    src={serviceImages[service.id]}
+                    alt={`Ilustrasi ${service.title}`}
+                    width={1380}
+                    height={740}
+                    loading="lazy"
+                    className={`aspect-[1380/740] w-full rounded-3xl object-cover ring-1 ring-slate-200/80 ${reversed ? "lg:order-2" : ""}`}
+                  />
+                ) : (
+                  <div
+                    className={`rounded-3xl border border-slate-200/80 p-6 sm:p-10 ${reversed ? "bg-white lg:order-2" : "bg-surface-subtle"}`}
+                  >
+                    {serviceIllustrations[service.id]}
+                  </div>
+                )}
 
                 <div>
                   <span className="font-display text-sm font-bold text-skena-pink">
@@ -128,7 +139,7 @@ export default function Services() {
       <Testimonials />
 
       {/* Ajakan unduh company profile */}
-      <section className="bg-white pb-20">
+      <section className="bg-skena-blue/25 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-skena-navy p-8 text-white sm:p-10 md:flex-row md:items-center">
             <div>

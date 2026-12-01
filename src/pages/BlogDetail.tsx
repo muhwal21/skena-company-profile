@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router";
 import Seo from "../components/ui/Seo";
+import BlogIllustration from "../components/ui/BlogIllustration";
 import Markdown from "../components/ui/Markdown";
 import { useAuth } from "../store/auth";
 import { formatDate, useBlog } from "../store/blog";
@@ -48,6 +49,13 @@ export default function BlogDetail() {
           )}
         </p>
 
+        <BlogIllustration
+          category={post.category}
+          cover={post.cover}
+          alt={post.title}
+          className="mt-8 aspect-video w-full overflow-hidden rounded-3xl"
+        />
+
         <div className="mt-10">
           <Markdown content={post.content} />
         </div>
@@ -62,19 +70,8 @@ export default function BlogDetail() {
           </ul>
         )}
 
-        <div className="mt-10 flex flex-wrap gap-3 border-t border-slate-100 pt-8">
-          {post.source && (
-            <a
-              href={post.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
-            >
-              Baca selengkapnya di skena.co.id
-              <span className="material-symbols-outlined text-[18px]">open_in_new</span>
-            </a>
-          )}
-          {isAdmin && (
+        {isAdmin && (
+          <div className="mt-10 border-t border-slate-100 pt-8">
             <button
               type="button"
               onClick={handleDelete}
@@ -82,8 +79,8 @@ export default function BlogDetail() {
             >
               Hapus artikel
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </article>
   );

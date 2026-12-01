@@ -43,7 +43,7 @@ function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" 
             alt={i < clients.length ? client.name : ""}
             aria-hidden={i >= clients.length}
             loading="lazy"
-            className="h-9 w-auto max-w-[150px] shrink-0 object-contain md:h-11 md:max-w-[180px]"
+            className="h-7 w-auto max-w-[110px] shrink-0 object-contain md:h-8 md:max-w-[130px]"
           />
         ))}
       </div>
