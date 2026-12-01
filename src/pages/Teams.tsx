@@ -70,8 +70,11 @@ export default function Teams() {
       />
       <PageHeader
         breadcrumb="Tim Kami"
-        image="/images/hero/risin-creative.webp"
-        imagePosition="50% 30%"
+        gallery={[
+          "/images/team/tim-creative.webp",
+          "/images/team/tim-operational.webp",
+          "/images/team/tim-sales-marketing.webp",
+        ]}
         accent="bubbles"
         title={
           <>

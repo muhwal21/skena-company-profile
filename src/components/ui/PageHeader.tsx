@@ -10,6 +10,8 @@ type PageHeaderProps = {
   // Foto di sisi kanan (gaya Purwadhika). Kalau kosong, motif Skena yang tampil.
   image?: string;
   imagePosition?: string;
+  // Beberapa foto yang bergeser pelan di sisi kanan (seperti hero di Home)
+  gallery?: string[];
   children?: ReactNode;
 };
 
@@ -22,11 +24,30 @@ export default function PageHeader({
   accent = "stack",
   image,
   imagePosition = "center",
+  gallery,
   children,
 }: PageHeaderProps) {
   return (
     <section className="relative overflow-hidden bg-[#16171d] text-white">
-      {image ? (
+      {gallery && gallery.length > 0 ? (
+        <>
+          <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[38%]">
+            <div className="hero-track flex h-full w-max gap-2">
+              {[...gallery, ...gallery].map((src, i) => (
+                <img
+                  key={i}
+                  src={src}
+                  alt=""
+                  aria-hidden="true"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="aspect-4/5 h-full w-auto object-cover"
+                />
+              ))}
+            </div>
+          </div>
+          <div className="absolute inset-0 bg-[#16171d]/80 md:bg-transparent md:bg-linear-to-r md:from-[#16171d] md:from-38% md:via-[#16171d]/80 md:via-52% md:to-transparent md:to-85%" />
+        </>
+      ) : image ? (
         <>
           <img
             src={image}
