@@ -29,5 +29,5 @@ export const socials: { name: SocialName; label: string; href: string }[] = [
   { name: "instagram", label: "Instagram", href: "https://www.instagram.com/skena.co.id" },
   { name: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@skena.co.id" },
   { name: "facebook", label: "Facebook", href: "https://www.facebook.com/skena.co.id" },
-  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/skena-co-id" },
+  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/skenaindonesia/" },
 ];
