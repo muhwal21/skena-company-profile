@@ -13,6 +13,7 @@ const BlogList = lazy(() => import("./pages/BlogList"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const CreateBlog = lazy(() => import("./pages/CreateBlog"));
 const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
         />
         <Route path="blog/:slug" element={<BlogDetail />} />
         <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
