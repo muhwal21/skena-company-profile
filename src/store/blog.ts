@@ -7,7 +7,9 @@ import { api } from "../lib/backendless";
 // dan tanggal disimpan di kolom "publishedAt" karena nama "date" dilarang Backendless.
 type PostRow = Omit<BlogPost, "tags" | "date"> & { tags?: string; publishedAt?: string };
 
-type NewPost = Pick<BlogPost, "title" | "content" | "category" | "tags"> & { author: string };
+type NewPost = Pick<BlogPost, "title" | "content" | "category" | "tags" | "cover"> & {
+  author: string;
+};
 
 type BlogState = {
   posts: BlogPost[];

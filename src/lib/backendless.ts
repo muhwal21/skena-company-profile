@@ -37,3 +37,21 @@ export async function api<T>(
   }
   return data as T;
 }
+
+// Upload file ke File Service Backendless, hasilnya alamat publik file tersebut
+export async function uploadFile(file: Blob, path: string, token: string): Promise<string> {
+  const form = new FormData();
+  form.append("file", file, path.split("/").pop());
+
+  const response = await fetch(`${BASE_URL}/files/${path}?overwrite=true`, {
+    method: "POST",
+    headers: { "user-token": token },
+    body: form,
+  });
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new BackendlessError(data?.message ?? `Upload gagal (${response.status})`, data?.code);
+  }
+  return data.fileURL as string;
+}

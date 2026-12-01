@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
+import CoverDropzone from "../components/ui/CoverDropzone";
 import Markdown from "../components/ui/Markdown";
 import { blogCategories } from "../data/blog";
+import { uploadFile } from "../lib/backendless";
+import { toWebp } from "../lib/image";
 import { useAuth } from "../store/auth";
 import { useBlog } from "../store/blog";
 import Seo from "../components/ui/Seo";
@@ -16,6 +19,7 @@ export default function CreateBlog() {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState(blogCategories[0]);
   const [tags, setTags] = useState("");
+  const [coverFile, setCoverFile] = useState<File | null>(null);
   const [content, setContent] = useState("");
   const [preview, setPreview] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
@@ -33,11 +37,18 @@ export default function CreateBlog() {
     setSaving(true);
     setSaveError("");
     try {
+      // Upload cover dulu (kalau ada), alamatnya disimpan di kolom "cover"
+      let cover: string | undefined;
+      if (coverFile) {
+        const webp = await toWebp(coverFile);
+        cover = await uploadFile(webp, `blog-covers/${Date.now()}.webp`, user.token);
+      }
       const post = await addPost(
         {
           title: title.trim(),
           content: content.trim(),
           category,
+          cover,
           author: user.name,
           tags: tags
             .split(",")
@@ -98,6 +109,8 @@ export default function CreateBlog() {
               </span>
             )}
           </label>
+
+          <CoverDropzone file={coverFile} onChange={setCoverFile} />
 
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block">
