@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { create } from "zustand";
-import { seedPosts, type BlogPost } from "../data/blogSeed";
+import type { BlogPost } from "../types/blog";
 import { api } from "../lib/backendless";
 
 // Bentuk baris di tabel "Posts" Backendless. Tags disimpan sebagai teks dipisah koma,
@@ -57,14 +57,7 @@ export const useBlog = create<BlogState>()((set, get) => ({
     if (get().status === "loading") return;
     set({ status: "loading" });
     try {
-      let rows = await api<PostRow[]>(LIST_QUERY);
-      // Pertama kali dipakai: tabel masih kosong, isi dengan artikel awal
-      if (rows.length === 0) {
-        for (const post of seedPosts) {
-          await api("/data/Posts", { method: "POST", body: toRow(post) });
-        }
-        rows = await api<PostRow[]>(LIST_QUERY);
-      }
+      const rows = await api<PostRow[]>(LIST_QUERY);
       set({ posts: rows.map(fromRow), status: "ready" });
     } catch {
       set({ status: "error" });

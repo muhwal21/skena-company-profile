@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section className="bg-surface px-4 pt-4 pb-8 sm:px-6 lg:px-8">
       {/* Kartu hero: deretan foto tim Skena di belakang, gradasi hitam dari kiri */}
-      <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center overflow-hidden rounded-3xl bg-ink text-white lg:min-h-[620px]">
+      <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center overflow-hidden rounded-3xl bg-black text-white lg:min-h-[620px]">
         {/* Semua foto tim dari post "People Behind Skena", tampil utuh dan bergeser pelan */}
         <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[28%]">
           <div className="hero-track flex h-full w-max gap-2">
@@ -36,7 +36,7 @@ export default function Hero() {
             ))}
           </div>
         </div>
-        <div className="absolute inset-0 bg-ink/75 md:bg-transparent md:bg-linear-to-r md:from-ink md:from-40% md:via-ink/70 md:via-60% md:to-ink/0 md:to-90%" />
+        <div className="absolute inset-0 bg-black/75 md:bg-transparent md:bg-linear-to-r md:from-black md:from-40% md:via-black/70 md:via-60% md:to-black/0 md:to-90%" />
 
         <div className="relative z-10 w-full px-6 py-14 sm:px-10 lg:px-14 lg:py-16">
           <div className="max-w-2xl space-y-6">

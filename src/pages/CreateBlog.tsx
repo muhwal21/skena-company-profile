@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import Markdown from "../components/ui/Markdown";
-import { blogCategories } from "../data/blogSeed";
+import { blogCategories } from "../data/blog";
 import { useAuth } from "../store/auth";
 import { useBlog } from "../store/blog";
 import Seo from "../components/ui/Seo";

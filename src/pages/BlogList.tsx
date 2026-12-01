@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import BlogIllustration from "../components/ui/BlogIllustration";
 import PageHeader from "../components/ui/PageHeader";
-import { blogCategories } from "../data/blogSeed";
+import { blogCategories } from "../data/blog";
 import { useAuth } from "../store/auth";
 import { formatDate, usePosts } from "../store/blog";
 import Seo from "../components/ui/Seo";

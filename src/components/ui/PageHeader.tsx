@@ -28,7 +28,7 @@ export default function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
+    <section className="relative overflow-hidden bg-black text-white">
       {gallery && gallery.length > 0 ? (
         <>
           <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[38%]">
@@ -45,7 +45,7 @@ export default function PageHeader({
               ))}
             </div>
           </div>
-          <div className="absolute inset-0 bg-ink/80 md:bg-transparent md:bg-linear-to-r md:from-ink md:from-38% md:via-ink/80 md:via-52% md:to-transparent md:to-85%" />
+          <div className="absolute inset-0 bg-black/80 md:bg-transparent md:bg-linear-to-r md:from-black md:from-38% md:via-black/80 md:via-52% md:to-transparent md:to-85%" />
         </>
       ) : image ? (
         <>
@@ -57,7 +57,7 @@ export default function PageHeader({
             style={{ objectPosition: imagePosition }}
             className="absolute inset-y-0 right-0 h-full w-full object-cover md:w-[62%]"
           />
-          <div className="absolute inset-0 bg-ink/80 md:bg-transparent md:bg-linear-to-r md:from-ink md:from-38% md:via-ink/80 md:via-52% md:to-transparent md:to-85%" />
+          <div className="absolute inset-0 bg-black/80 md:bg-transparent md:bg-linear-to-r md:from-black md:from-38% md:via-black/80 md:via-52% md:to-transparent md:to-85%" />
         </>
       ) : (
         <BrandAccent
