@@ -10,13 +10,16 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <figure className="flex h-full flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-7">
       <div>
-        <div className="mb-5 flex items-center">
+        <div className="mb-5 flex items-center justify-between gap-3">
           <img
             src={item.companyLogo}
             alt={item.company}
             loading="lazy"
             className="h-8 w-[120px] object-contain object-left"
           />
+          <span className="rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
+            {item.service}
+          </span>
         </div>
 
         <blockquote

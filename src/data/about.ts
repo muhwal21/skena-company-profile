@@ -48,21 +48,25 @@ export const teamLeads = [
   {
     name: "Iksan Bangsawan",
     role: "Chief Executive Officer",
+    bio: "Memimpin arah bisnis Skena dan memastikan setiap layanan memberi dampak nyata bagi klien.",
     photo: "/images/team/iksan-bangsawan.webp",
   },
   {
     name: "Ryan Hidayat",
     role: "Chief Marketing Officer",
+    bio: "Menyusun strategi pemasaran Skena dan membangun kemitraan dengan brand serta instansi.",
     photo: "/images/team/ryan-hidayat.webp",
   },
   {
     name: "Fakhri Ramadhan",
     role: "Chief Project Officer",
+    bio: "Mengawal setiap proyek dari brief sampai hasil akhir agar tepat waktu dan sesuai kebutuhan klien.",
     photo: "/images/team/fakhri-ramadhan.webp",
   },
   {
     name: "Rachmat Al Muarrif",
     role: "Chief Operational Officer",
+    bio: "Menjaga operasional tim di Jakarta dan Makassar tetap rapi, efisien, dan saling terhubung.",
     photo: "/images/team/rachmat-al-muarrif.webp",
   },
 ];

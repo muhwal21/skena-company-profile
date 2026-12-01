@@ -167,6 +167,7 @@ export default function About() {
                 <figcaption className="p-5 text-center">
                   <div className="font-display text-lg font-bold text-slate-900">{lead.name}</div>
                   <div className="text-sm font-semibold text-skena-pink">{lead.role}</div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{lead.bio}</p>
                 </figcaption>
               </figure>
             ))}

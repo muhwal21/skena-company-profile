@@ -14,6 +14,7 @@ import {
 } from "../data/services";
 import { showcase } from "../data/showcase";
 import Testimonials from "../sections/home/Testimonials";
+import { testimonials } from "../data/testimonials";
 import TrustedBrands from "../sections/home/TrustedBrands";
 
 const waLink = (text: string) =>
@@ -265,6 +266,7 @@ export default function Services() {
               {listed.map((service) => {
                 const count = workCount(service.title);
                 const cat = serviceCategories.find((c) => c.value === service.category)?.label;
+                const review = testimonials.find((t) => t.service === service.title);
                 return (
                   <article
                     key={service.id}
@@ -286,6 +288,21 @@ export default function Services() {
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.desc}</p>
                     <p className="mt-3 text-sm text-slate-500">{service.tags.join(" · ")}</p>
+                    <p className="mt-3 text-sm text-slate-700">
+                      <span className="font-semibold text-slate-900">Harga:</span> menyesuaikan
+                      kebutuhan dan skala proyek. Konsultasi gratis via WhatsApp.
+                    </p>
+                    {review && (
+                      <figure className="mt-4 rounded-xl border-l-4 border-skena-pink bg-surface p-4">
+                        <blockquote className="line-clamp-3 text-sm leading-relaxed text-slate-700 italic">
+                          “{review.quote}”
+                        </blockquote>
+                        <figcaption className="mt-2 text-xs text-slate-500">
+                          <span className="font-semibold text-slate-900">{review.name}</span>,{" "}
+                          {review.role} · {review.company}
+                        </figcaption>
+                      </figure>
+                    )}
                     <div className="mt-5 flex flex-wrap gap-3">
                       {count > 0 && (
                         <Link
