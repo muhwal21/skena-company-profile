@@ -3,8 +3,9 @@ import { create } from "zustand";
 import { seedPosts, type BlogPost } from "../data/blogSeed";
 import { api } from "../lib/backendless";
 
-// Bentuk baris di tabel "Posts" Backendless (tags disimpan sebagai teks dipisah koma)
-type PostRow = Omit<BlogPost, "tags"> & { tags?: string };
+// Bentuk baris di tabel "Posts" Backendless. Tags disimpan sebagai teks dipisah koma,
+// dan tanggal disimpan di kolom "publishedAt" karena nama "date" dilarang Backendless.
+type PostRow = Omit<BlogPost, "tags" | "date"> & { tags?: string; publishedAt?: string };
 
 type NewPost = Pick<BlogPost, "title" | "content" | "category" | "tags"> & { author: string };
 
@@ -32,16 +33,20 @@ const toExcerpt = (content: string) => {
   return plain.length > 160 ? `${plain.slice(0, 157).trimEnd()}…` : plain;
 };
 
-const toRow = (post: BlogPost): PostRow => ({ ...post, tags: post.tags.join(",") });
+const toRow = ({ date, ...post }: BlogPost): PostRow => ({
+  ...post,
+  tags: post.tags.join(","),
+  publishedAt: date,
+});
 
-const fromRow = (row: PostRow): BlogPost => ({
+const fromRow = ({ publishedAt, ...row }: PostRow): BlogPost => ({
   ...row,
   tags: row.tags ? row.tags.split(",").filter(Boolean) : [],
-  date: row.date ?? undefined,
+  date: publishedAt ?? undefined,
   cover: row.cover ?? undefined,
 });
 
-const LIST_QUERY = "/data/Posts?pageSize=100&sortBy=date%20desc";
+const LIST_QUERY = "/data/Posts?pageSize=100&sortBy=publishedAt%20desc";
 
 // Artikel diambil dari tabel "Posts" di Backendless
 export const useBlog = create<BlogState>()((set, get) => ({
