@@ -58,7 +58,7 @@ function ArrowButton({ dir, onClick }: { dir: "left" | "right"; onClick: () => v
       aria-label={dir === "left" ? "Sebelumnya" : "Berikutnya"}
       className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy"
     >
-      <span className="material-symbols-outlined text-[20px]">
+      <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
         {dir === "left" ? "chevron_left" : "chevron_right"}
       </span>
     </button>
@@ -164,14 +164,17 @@ export default function Services() {
                       key={tag}
                       className="flex items-center gap-2 text-sm font-semibold text-slate-700"
                     >
-                      <span className="material-symbols-outlined text-[20px] text-skena-pink">
+                      <span
+                        aria-hidden="true"
+                        className="material-symbols-outlined text-[20px] text-skena-pink"
+                      >
                         check
                       </span>
                       {tag}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 text-xs text-slate-500">Contoh karya: {spotlight.client}</p>
+                <p className="mt-5 text-xs text-slate-600">Contoh karya: {spotlight.client}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to={`/portfolio?layanan=${encodeURIComponent(spotlightService.title)}`}
@@ -204,8 +207,12 @@ export default function Services() {
                 type="button"
                 aria-label={`Tampilkan layanan ${i + 1}`}
                 onClick={() => setFeaturedIndex(i)}
-                className={`h-2 rounded-full transition-all ${i === featuredIndex ? "w-8 bg-skena-navy" : "w-2 bg-slate-300"}`}
-              />
+                className="flex h-6 items-center px-1"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all ${i === featuredIndex ? "w-8 bg-skena-navy" : "w-2 bg-slate-300"}`}
+                />
+              </button>
             ))}
           </div>
         </div>
@@ -353,7 +360,10 @@ export default function Services() {
                 <ul className="mt-6 flex-1 space-y-2 text-left text-sm text-white/85">
                   {plan.points.map((point) => (
                     <li key={point} className="flex gap-2">
-                      <span className="material-symbols-outlined text-[20px] text-skena-yellow">
+                      <span
+                        aria-hidden="true"
+                        className="material-symbols-outlined text-[20px] text-skena-yellow"
+                      >
                         check
                       </span>
                       {point}
@@ -458,7 +468,9 @@ export default function Services() {
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-skena-navy transition-colors hover:bg-slate-100"
             >
-              <span className="material-symbols-outlined text-[20px]">download</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                download
+              </span>
               Unduh Company Profile
             </a>
           </div>

@@ -44,7 +44,9 @@ export default function BlogList() {
             to="/blog/create"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
           >
-            <span className="material-symbols-outlined text-[18px]">edit</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+              edit
+            </span>
             Tulis artikel
           </Link>
           {user && (
@@ -85,7 +87,10 @@ export default function BlogList() {
             </div>
             <label className="relative block lg:w-80">
               <span className="sr-only">Cari artikel</span>
-              <span className="material-symbols-outlined pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[20px] text-slate-400">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[20px] text-slate-500"
+              >
                 search
               </span>
               <input
@@ -125,7 +130,9 @@ export default function BlogList() {
                 onClick={() => void reload()}
                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
-                <span className="material-symbols-outlined text-[18px]">refresh</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                  refresh
+                </span>
                 Coba lagi
               </button>
             </div>
@@ -171,7 +178,9 @@ export default function BlogList() {
                       className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-skena-navy hover:underline"
                     >
                       Baca artikel
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                        arrow_forward
+                      </span>
                     </Link>
                   </div>
                 </article>

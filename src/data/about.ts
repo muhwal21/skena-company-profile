@@ -34,7 +34,7 @@ export const values = [
     icon: "person_search",
     title: "Individual Approach",
     desc: "Solusi yang disusun khusus sesuai kebutuhan bisnis masing-masing klien.",
-    color: "text-secondary",
+    color: "text-secondary-dark",
   },
   {
     icon: "hub",

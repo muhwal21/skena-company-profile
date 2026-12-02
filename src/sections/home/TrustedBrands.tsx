@@ -1,29 +1,30 @@
 import Highlight from "../../components/ui/Highlight";
 
-type Client = { name: string; logo: string };
+// width = lebar logo saat tingginya 32px, supaya ruangnya sudah dipesan sebelum gambar dimuat
+type Client = { name: string; logo: string; width: number };
 
 // Logo resmi (SVG/PNG) — 2 baris yang bergerak berlawanan arah, ala Purwadhika
 const rowOne: Client[] = [
-  { name: "Telkomsel", logo: "telkomsel.svg" },
-  { name: "Gojek", logo: "gojek.svg" },
-  { name: "GoPay", logo: "gopay.svg" },
-  { name: "Traveloka", logo: "traveloka.webp" },
-  { name: "Telkom Indonesia", logo: "telkom-indonesia.svg" },
-  { name: "XL Axiata", logo: "xl-axiata.svg" },
-  { name: "Kementerian Kesehatan RI", logo: "kemenkes.svg" },
-  { name: "Narasi", logo: "narasi.svg" },
-  { name: "Bebek Tepi Sawah", logo: "bebek-tepi-sawah.webp" },
+  { name: "Telkomsel", logo: "telkomsel.svg", width: 187 },
+  { name: "Gojek", logo: "gojek.svg", width: 112 },
+  { name: "GoPay", logo: "gopay.svg", width: 126 },
+  { name: "Traveloka", logo: "traveloka.webp", width: 143 },
+  { name: "Telkom Indonesia", logo: "telkom-indonesia.svg", width: 58 },
+  { name: "XL Axiata", logo: "xl-axiata.svg", width: 129 },
+  { name: "Kementerian Kesehatan RI", logo: "kemenkes.svg", width: 43 },
+  { name: "Narasi", logo: "narasi.svg", width: 109 },
+  { name: "Bebek Tepi Sawah", logo: "bebek-tepi-sawah.webp", width: 49 },
 ];
 
 const rowTwo: Client[] = [
-  { name: "Bank BTN", logo: "bank-btn.svg" },
-  { name: "Bank Syariah Indonesia", logo: "bank-bsi.svg" },
-  { name: "Bank Sulselbar", logo: "bank-sulselbar.webp" },
-  { name: "BPJS Ketenagakerjaan", logo: "bpjs-ketenagakerjaan.svg" },
-  { name: "Pupuk Indonesia", logo: "pupuk-indonesia.webp" },
-  { name: "Pertamina Gas Negara", logo: "pgn.svg" },
-  { name: "Bosch", logo: "bosch.svg" },
-  { name: "Honda", logo: "honda.svg" },
+  { name: "Bank BTN", logo: "bank-btn.svg", width: 137 },
+  { name: "Bank Syariah Indonesia", logo: "bank-bsi.svg", width: 115 },
+  { name: "Bank Sulselbar", logo: "bank-sulselbar.webp", width: 59 },
+  { name: "BPJS Ketenagakerjaan", logo: "bpjs-ketenagakerjaan.svg", width: 138 },
+  { name: "Pupuk Indonesia", logo: "pupuk-indonesia.webp", width: 69 },
+  { name: "Pertamina Gas Negara", logo: "pgn.svg", width: 110 },
+  { name: "Bosch", logo: "bosch.svg", width: 143 },
+  { name: "Honda", logo: "honda.svg", width: 40 },
 ];
 
 function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" | "right" }) {
@@ -42,6 +43,8 @@ function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" 
             src={`/images/clients/${client.logo}`}
             alt={i < clients.length ? client.name : ""}
             aria-hidden={i >= clients.length}
+            width={client.width}
+            height={32}
             loading="lazy"
             className="h-7 w-auto max-w-[110px] shrink-0 object-contain md:h-8 md:max-w-[130px]"
           />

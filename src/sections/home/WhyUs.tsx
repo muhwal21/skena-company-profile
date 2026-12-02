@@ -118,12 +118,11 @@ export default function WhyUs() {
               <button
                 type="button"
                 onClick={() => openVideo(item.video, `Skena × ${item.caption}`)}
-                aria-label={`Putar video Skena × ${item.caption}`}
                 className="relative block aspect-4/3 w-full cursor-pointer overflow-hidden text-left"
               >
                 <img
                   src={item.poster}
-                  alt={`Video Skena × ${item.caption}`}
+                  alt={`Putar video Skena × ${item.caption}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -131,7 +130,12 @@ export default function WhyUs() {
                 {/* Tombol play */}
                 <span className="absolute right-4 bottom-4">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/90 bg-black/40 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-skena-navy">
-                    <span className="material-symbols-outlined pl-0.5 text-[26px]">play_arrow</span>
+                    <span
+                      aria-hidden="true"
+                      className="material-symbols-outlined pl-0.5 text-[26px]"
+                    >
+                      play_arrow
+                    </span>
                   </span>
                 </span>
               </button>

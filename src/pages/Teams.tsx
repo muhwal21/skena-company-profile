@@ -135,7 +135,9 @@ export default function Teams() {
                 onClick={() => loadMembers()}
                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
-                <span className="material-symbols-outlined text-[18px]">refresh</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                  refresh
+                </span>
                 Coba lagi
               </button>
             </div>
@@ -163,7 +165,9 @@ export default function Teams() {
                   <p className="mt-1 text-xs text-slate-500">{member.division}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{member.bio}</p>
                   <p className="mt-4 flex items-center justify-center gap-1 text-xs text-slate-500">
-                    <span className="material-symbols-outlined text-[16px]">location_on</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
+                      location_on
+                    </span>
                     {member.city}
                   </p>
                 </article>

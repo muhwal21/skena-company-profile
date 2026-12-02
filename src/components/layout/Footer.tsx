@@ -48,9 +48,9 @@ export default function Footer() {
 
         {/* Jelajahi */}
         <div>
-          <h3 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
+          <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Jelajahi
-          </h3>
+          </h2>
           <ul className="mt-5 space-y-3 text-sm text-white/80">
             {exploreLinks.map((link) => (
               <li key={link.href}>
@@ -74,9 +74,9 @@ export default function Footer() {
 
         {/* Layanan */}
         <div>
-          <h3 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
+          <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Layanan
-          </h3>
+          </h2>
           <ul className="mt-5 space-y-3 text-sm text-white/80">
             {services.map((service) => (
               <li key={service.id}>
@@ -90,9 +90,9 @@ export default function Footer() {
 
         {/* Kantor & kontak */}
         <div>
-          <h3 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
+          <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Kantor
-          </h3>
+          </h2>
           <div className="mt-5 space-y-5 text-sm">
             {offices.map((office) => (
               <div key={office.city}>
@@ -110,7 +110,10 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 hover:text-white"
               >
-                <span className="material-symbols-outlined text-[20px] text-skena-yellow">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-[20px] text-skena-yellow"
+                >
                   call
                 </span>
                 {COMPANY.phone}
@@ -121,7 +124,10 @@ export default function Footer() {
                 href={`mailto:${COMPANY.email}`}
                 className="flex items-center gap-3 hover:text-white"
               >
-                <span className="material-symbols-outlined text-[20px] text-skena-yellow">
+                <span
+                  aria-hidden="true"
+                  className="material-symbols-outlined text-[20px] text-skena-yellow"
+                >
                   mail
                 </span>
                 {COMPANY.email}

@@ -61,7 +61,9 @@ function ProjectModal({ item, onClose }: { item: ShowcaseItem; onClose: () => vo
               aria-label="Tutup"
               className="flex h-12 w-12 items-center justify-center rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100"
             >
-              <span className="material-symbols-outlined">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined">
+                close
+              </span>
             </button>
           </div>
         </div>
@@ -167,7 +169,7 @@ export default function Portfolio() {
 
           <div>
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {items.map((item) => (
+              {items.map((item, i) => (
                 <button
                   key={item.id}
                   type="button"
@@ -180,7 +182,8 @@ export default function Portfolio() {
                       alt={item.client}
                       width={1280}
                       height={720}
-                      loading="lazy"
+                      loading={i < 3 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : "auto"}
                       className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <span className="absolute top-3 right-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-skena-pink shadow-sm">
@@ -190,7 +193,7 @@ export default function Portfolio() {
                   <span className="mt-3 block font-display text-base font-bold text-slate-900 group-hover:text-skena-navy">
                     {item.client}
                   </span>
-                  <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-slate-500">
+                  <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-slate-600">
                     {item.desc}
                   </span>
                 </button>
@@ -207,7 +210,9 @@ export default function Portfolio() {
                   onClick={() => goToPage(page - 1)}
                   className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
                 >
-                  <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                    chevron_left
+                  </span>
                 </button>
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                   <button
@@ -231,7 +236,9 @@ export default function Portfolio() {
                   onClick={() => goToPage(page + 1)}
                   className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
                 >
-                  <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                    chevron_right
+                  </span>
                 </button>
               </nav>
             )}

@@ -75,7 +75,9 @@ export default function CoverDropzone({ file, onChange }: Props) {
               aria-label="Hapus cover"
               className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/90 text-slate-900 shadow-sm hover:bg-white"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                close
+              </span>
             </button>
           </div>
         </div>
@@ -97,7 +99,10 @@ export default function CoverDropzone({ file, onChange }: Props) {
               : "border-slate-300 bg-surface hover:border-skena-navy hover:bg-skena-blue/15"
           }`}
         >
-          <span className="material-symbols-outlined text-[40px] text-skena-navy">
+          <span
+            aria-hidden="true"
+            className="material-symbols-outlined text-[40px] text-skena-navy"
+          >
             add_photo_alternate
           </span>
           <p className="text-sm font-semibold text-slate-900">

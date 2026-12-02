@@ -28,7 +28,10 @@ export default function AboutPreview() {
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {values.map((value) => (
               <li key={value.title} className="flex items-start gap-3">
-                <span className={`material-symbols-outlined mt-0.5 text-[22px] ${value.color}`}>
+                <span
+                  aria-hidden="true"
+                  className={`material-symbols-outlined mt-0.5 text-[22px] ${value.color}`}
+                >
                   {value.icon}
                 </span>
                 <span className="text-sm font-semibold text-slate-900">{value.title}</span>
@@ -41,7 +44,9 @@ export default function AboutPreview() {
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
           >
             Kenali Skena lebih jauh
-            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+              arrow_forward
+            </span>
           </Link>
         </div>
       </div>

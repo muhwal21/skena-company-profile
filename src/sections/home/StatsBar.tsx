@@ -39,7 +39,7 @@ export default function StatsBar() {
               >
                 <div
                   className={`font-display text-2xl font-extrabold tracking-tight md:text-xl md:whitespace-nowrap lg:text-3xl ${
-                    stat.highlight ? "text-secondary" : "text-slate-900"
+                    stat.highlight ? "text-secondary-dark" : "text-slate-900"
                   }`}
                 >
                   {stat.count ? <CountUp {...stat.count} /> : stat.text}

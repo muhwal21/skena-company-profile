@@ -11,7 +11,9 @@ export default function NotFound() {
         to="/"
         className="mt-6 inline-flex h-12 items-center gap-2 rounded-lg bg-skena-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-skena-navy-dark"
       >
-        <span className="material-symbols-outlined text-lg">arrow_back</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-lg">
+          arrow_back
+        </span>
         Kembali ke Beranda
       </Link>
     </div>

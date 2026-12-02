@@ -4,7 +4,7 @@ import Highlight from "../../components/ui/Highlight";
 const steps = [
   {
     number: "01",
-    numberColor: "text-secondary",
+    numberColor: "text-secondary-dark",
     title: "1. Discover",
     desc: "Riset mendalam mengenai identitas brand, kebutuhan pasar, target audiens, dan audit kompetitif awal.",
   },
@@ -22,7 +22,7 @@ const steps = [
   },
   {
     number: "04",
-    numberColor: "text-secondary",
+    numberColor: "text-secondary-dark",
     title: "4. Launch",
     desc: "Penyerahan source code lengkap, file master desain, serta pendampingan aktivasi campaign secara resmi.",
   },

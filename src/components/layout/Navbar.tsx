@@ -59,7 +59,10 @@ export default function Navbar() {
               >
                 Layanan &amp; Solusi
               </NavLink>
-              <span className="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180">
+              <span
+                aria-hidden="true"
+                className="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180"
+              >
                 keyboard_arrow_down
               </span>
 
@@ -110,7 +113,9 @@ export default function Navbar() {
               to="/#konsultasi"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f]"
             >
-              <span className="material-symbols-outlined text-[18px]">chat</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                chat
+              </span>
               <span>Mulai Konsultasi</span>
             </Link>
             <button
@@ -120,7 +125,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((open) => !open)}
               className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 xl:hidden"
             >
-              <span className="material-symbols-outlined text-2xl">
+              <span aria-hidden="true" className="material-symbols-outlined text-2xl">
                 {mobileOpen ? "close" : "menu"}
               </span>
             </button>

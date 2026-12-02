@@ -70,7 +70,9 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 rounded-lg border border-white px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white hover:text-slate-900 sm:text-base"
               >
                 <span>Lihat Layanan</span>
-                <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                  arrow_downward
+                </span>
               </a>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Skena, saya ingin konsultasi.")}`}

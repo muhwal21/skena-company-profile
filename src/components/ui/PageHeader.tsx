@@ -72,7 +72,9 @@ export default function PageHeader({
           <Link to="/" className="hover:text-white">
             Beranda
           </Link>
-          <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
+            chevron_right
+          </span>
           <span className="font-semibold text-white">{breadcrumb}</span>
         </nav>
         <h1 className="mt-5 max-w-2xl font-display text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">

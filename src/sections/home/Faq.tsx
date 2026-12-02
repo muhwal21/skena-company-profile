@@ -39,17 +39,30 @@ function ConsultationCard() {
 
         <ul className="mt-8 space-y-3 border-t border-white/15 pt-6 pr-24 text-sm text-white/85">
           <li className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-[20px] text-skena-yellow">call</span>
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined text-[20px] text-skena-yellow"
+            >
+              call
+            </span>
             +62 811-4220-204
           </li>
           <li className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-[20px] text-skena-yellow">mail</span>
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined text-[20px] text-skena-yellow"
+            >
+              mail
+            </span>
             <a href="mailto:halo@skena.co.id" className="hover:underline">
               halo@skena.co.id
             </a>
           </li>
           <li className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-[20px] text-skena-yellow">
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined text-[20px] text-skena-yellow"
+            >
               location_on
             </span>
             Jakarta &amp; Makassar
@@ -93,6 +106,7 @@ export default function Faq() {
                       {item.question}
                     </span>
                     <span
+                      aria-hidden="true"
                       className={`material-symbols-outlined shrink-0 rounded-full border p-1 text-[20px] transition-transform duration-300 ${
                         isOpen
                           ? "rotate-45 border-skena-navy bg-skena-navy text-white"

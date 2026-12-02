@@ -52,7 +52,7 @@ export default function Portfolio() {
             </h2>
 
             <div key={activeIndex} className="animate-fade-in-up">
-              <p className="mt-8 text-sm font-semibold text-slate-500">
+              <p className="mt-8 text-sm font-semibold text-slate-600">
                 {active.client}
                 {active.year && <span> · {active.year}</span>}
               </p>
@@ -162,7 +162,9 @@ export default function Portfolio() {
               disabled={progress <= 0}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
-              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                chevron_left
+              </span>
             </button>
             <button
               type="button"
@@ -171,7 +173,9 @@ export default function Portfolio() {
               disabled={progress >= 0.99}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
-              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                chevron_right
+              </span>
             </button>
           </div>
         </div>

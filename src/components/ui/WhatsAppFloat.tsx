@@ -40,9 +40,11 @@ export default function WhatsAppFloat() {
             type="button"
             onClick={closeBubble}
             aria-label="Tutup sapaan"
-            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-700"
           >
-            <span className="material-symbols-outlined text-[16px]">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
+              close
+            </span>
           </button>
           <a href={waLink} target="_blank" rel="noreferrer" className="block">
             <span className="block font-bold text-slate-900">Hi! 👋</span>

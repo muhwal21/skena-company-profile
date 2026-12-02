@@ -75,7 +75,9 @@ export default function CreateBlog() {
           to="/blog"
           className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-900"
         >
-          <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+            arrow_back
+          </span>
           Semua artikel
         </Link>
         <h1 className="mt-6 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">

@@ -12,7 +12,7 @@ export default function Layout() {
       <ScrollManager />
       <Navbar />
       {/* pt-18 = ruang untuk navbar yang menempel di atas */}
-      <main className="w-full pt-18">
+      <main className="min-h-screen w-full pt-18">
         {/* Tampil sebentar saat halaman baru sedang diunduh */}
         <Suspense
           fallback={

@@ -34,7 +34,9 @@ export default function VideoModal() {
           aria-label="Tutup video"
           className="absolute -top-12 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
         >
-          <span className="material-symbols-outlined">close</span>
+          <span aria-hidden="true" className="material-symbols-outlined">
+            close
+          </span>
         </button>
         <video
           key={src}

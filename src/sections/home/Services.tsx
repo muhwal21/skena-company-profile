@@ -174,7 +174,9 @@ export default function Services() {
               disabled={progress <= 0}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
-              <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                chevron_left
+              </span>
             </button>
             <button
               type="button"
@@ -183,7 +185,9 @@ export default function Services() {
               disabled={progress >= 0.99}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
             >
-              <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
+                chevron_right
+              </span>
             </button>
           </div>
         </div>
@@ -192,7 +196,9 @@ export default function Services() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-6 shadow-sm md:flex-row">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary/20 text-secondary-dark">
-              <span className="material-symbols-outlined text-[28px]">description</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[28px]">
+                description
+              </span>
             </div>
             <div>
               <div className="text-base font-bold text-slate-900">
@@ -210,7 +216,9 @@ export default function Services() {
             rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
           >
-            <span className="material-symbols-outlined text-[18px]">download</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+              download
+            </span>
             <span>Unduh Company Profile</span>
           </a>
         </div>

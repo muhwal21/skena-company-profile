@@ -106,7 +106,10 @@ export default function About() {
                 key={value.title}
                 className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm"
               >
-                <span className={`material-symbols-outlined text-[36px] ${value.color}`}>
+                <span
+                  aria-hidden="true"
+                  className={`material-symbols-outlined text-[36px] ${value.color}`}
+                >
                   {value.icon}
                 </span>
                 <h3 className="mt-3 font-display text-lg leading-snug font-bold text-slate-900">
@@ -215,7 +218,9 @@ export default function About() {
               className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
             >
               Kenal tim kami
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+                arrow_forward
+              </span>
             </Link>
             <Link
               to="/services"
