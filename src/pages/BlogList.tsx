@@ -156,7 +156,7 @@ export default function BlogList() {
                     />
                   </Link>
                   <div className="flex flex-1 flex-col p-6">
-                    <span className="self-start rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
+                    <span className="self-start border-b-2 border-skena-pink pb-0.5 text-sm font-semibold text-skena-navy">
                       {post.category}
                     </span>
                     <h2 className="mt-4 font-display text-lg leading-snug font-bold text-slate-900">

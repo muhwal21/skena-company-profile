@@ -3,20 +3,21 @@ import Seo from "../components/ui/Seo";
 import BlogIllustration from "../components/ui/BlogIllustration";
 import Markdown from "../components/ui/Markdown";
 import { useAuth } from "../store/auth";
-import { formatDate, useBlog, usePosts } from "../store/blog";
+import { useDeletePost, usePosts } from "../hooks/usePost";
+import { formatDate } from "../lib/formatDate";
 import NotFound from "./NotFound";
 
 export default function BlogDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { posts, status } = usePosts();
+  const { data: posts = [], isPending } = usePosts();
   const post = posts.find((p) => p.slug === slug);
-  const deletePost = useBlog((state) => state.deletePost);
+  const deletePost = useDeletePost();
   const user = useAuth((state) => state.user);
   // Admin bisa menghapus semua artikel, penulis hanya artikelnya sendiri
   const canDelete = !!user && (user.role === "admin" || post?.ownerId === user.objectId);
 
-  if (status === "idle" || status === "loading") {
+  if (isPending) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center" role="status">
         <span className="h-10 w-10 animate-spin rounded-full border-4 border-skena-blue border-t-skena-navy" />
@@ -30,7 +31,7 @@ export default function BlogDetail() {
     if (!user || !post.objectId) return;
     if (!window.confirm(`Hapus artikel "${post.title}"?`)) return;
     try {
-      await deletePost(post.objectId, user.token);
+      await deletePost.mutateAsync({ objectId: post.objectId, token: user.token });
       navigate("/blog");
     } catch {
       window.alert("Artikel gagal dihapus. Coba lagi.");
@@ -51,7 +52,7 @@ export default function BlogDetail() {
           Semua artikel
         </Link>
 
-        <span className="mt-6 block w-fit rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
+        <span className="mt-6 block w-fit border-b-2 border-skena-pink pb-0.5 text-sm font-semibold text-skena-navy">
           {post.category}
         </span>
         <h1 className="mt-4 font-display text-3xl leading-tight font-extrabold text-slate-900 sm:text-4xl">

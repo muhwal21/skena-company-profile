@@ -6,14 +6,14 @@ import { blogCategories } from "../data/blog";
 import { uploadFile } from "../lib/backendless";
 import { toWebp } from "../lib/image";
 import { useAuth } from "../store/auth";
-import { useBlog } from "../store/blog";
+import { useCreatePost } from "../hooks/usePost";
 import Seo from "../components/ui/Seo";
 
 type Errors = Partial<Record<"title" | "content", string>>;
 
 export default function CreateBlog() {
   const user = useAuth((state) => state.user);
-  const addPost = useBlog((state) => state.addPost);
+  const createPost = useCreatePost();
   const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
@@ -43,8 +43,8 @@ export default function CreateBlog() {
         const webp = await toWebp(coverFile);
         cover = await uploadFile(webp, `blog-covers/${Date.now()}.webp`, user.token);
       }
-      const post = await addPost(
-        {
+      const post = await createPost.mutateAsync({
+        post: {
           title: title.trim(),
           content: content.trim(),
           category,
@@ -55,8 +55,8 @@ export default function CreateBlog() {
             .map((tag) => tag.trim().toLowerCase())
             .filter(Boolean),
         },
-        user.token,
-      );
+        token: user.token,
+      });
       navigate(`/blog/${post.slug}`);
     } catch {
       setSaveError("Artikel gagal disimpan. Coba masuk ulang lalu terbitkan lagi.");
