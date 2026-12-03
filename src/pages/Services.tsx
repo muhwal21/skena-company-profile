@@ -186,7 +186,7 @@ export default function Services() {
                     href={waLink(spotlightService.waText)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
+                    className="rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
                   >
                     Hubungi kami
                   </a>
@@ -323,7 +323,7 @@ export default function Services() {
                         href={waLink(service.waText)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-slate-900 px-5 py-2.5 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
+                        className="rounded-lg border border-slate-900 px-5 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
                       >
                         Hubungi kami
                       </a>
@@ -376,8 +376,8 @@ export default function Services() {
                   rel="noopener noreferrer"
                   className={`mt-8 rounded-lg px-5 py-3 text-sm font-bold ${
                     plan.highlight
-                      ? "bg-skena-pink text-white hover:bg-[#c9304f]"
-                      : "border border-white text-white hover:bg-white hover:text-slate-900"
+                      ? "bg-skena-pink text-white transition-colors hover:bg-whatsapp"
+                      : "border border-white text-white transition-colors hover:border-whatsapp hover:bg-whatsapp"
                   }`}
                 >
                   Hubungi kami

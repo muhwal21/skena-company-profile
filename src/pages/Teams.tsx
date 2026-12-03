@@ -1,64 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import PageHeader from "../components/ui/PageHeader";
-import { divisionsList, roles, type Division } from "../data/teams";
+import { divisionsList, type Division } from "../data/teams";
+import { useTeam } from "../hooks/useTeam";
 import Seo from "../components/ui/Seo";
 
-type RandomUser = {
-  login: { uuid: string };
-  name: { first: string; last: string };
-  picture: { large: string };
-  location: { city: string; country: string };
-  email: string;
-};
-
-type Member = {
-  id: string;
-  name: string;
-  photo: string;
-  city: string;
-  email: string;
-  role: string;
-  division: Division;
-  bio: string;
-};
-
-// seed membuat daftar orang selalu sama setiap kali halaman dibuka
-const API_URL = `https://randomuser.me/api/?results=${roles.length}&seed=skena&inc=login,name,picture,location,email`;
-
 export default function Teams() {
-  const [members, setMembers] = useState<Member[]>([]);
-  const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
   const [filter, setFilter] = useState<Division | "Semua">("Semua");
-
-  const loadMembers = useCallback(async (signal?: AbortSignal) => {
-    setStatus("loading");
-    try {
-      const response = await fetch(API_URL, { signal });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data: { results: RandomUser[] } = await response.json();
-      setMembers(
-        data.results.map((user, i) => ({
-          id: user.login.uuid,
-          name: `${user.name.first} ${user.name.last}`,
-          photo: user.picture.large,
-          city: `${user.location.city}, ${user.location.country}`,
-          email: user.email,
-          role: roles[i].title,
-          division: roles[i].division,
-          bio: roles[i].bio,
-        })),
-      );
-      setStatus("success");
-    } catch (error) {
-      if ((error as Error).name !== "AbortError") setStatus("error");
-    }
-  }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    loadMembers(controller.signal);
-    return () => controller.abort();
-  }, [loadMembers]);
+  const { data: members = [], isPending, isError, refetch } = useTeam();
 
   const visible = filter === "Semua" ? members : members.filter((m) => m.division === filter);
 
@@ -106,7 +54,7 @@ export default function Teams() {
             ))}
           </div>
 
-          {status === "loading" && (
+          {isPending && (
             <div
               className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
               aria-busy="true"
@@ -122,7 +70,7 @@ export default function Teams() {
             </div>
           )}
 
-          {status === "error" && (
+          {isError && (
             <div className="rounded-3xl border border-slate-200 bg-surface p-10 text-center">
               <p className="font-display text-lg font-bold text-slate-900">
                 Data tim gagal dimuat.
@@ -132,7 +80,7 @@ export default function Teams() {
               </p>
               <button
                 type="button"
-                onClick={() => loadMembers()}
+                onClick={() => void refetch()}
                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
@@ -143,7 +91,7 @@ export default function Teams() {
             </div>
           )}
 
-          {status === "success" && (
+          {!isPending && !isError && (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {visible.map((member) => (
                 <article

@@ -162,7 +162,7 @@ export default function CreateBlog() {
             </div>
 
             {preview ? (
-              <div className="mt-1.5 min-h-[18rem] rounded-lg border border-slate-200 p-4">
+              <div className="mt-1.5 min-h-72 rounded-lg border border-slate-200 p-4">
                 {content.trim() ? (
                   <Markdown content={content} />
                 ) : (

@@ -4,11 +4,12 @@ import BlogIllustration from "../components/ui/BlogIllustration";
 import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blog";
 import { useAuth } from "../store/auth";
-import { formatDate, usePosts } from "../store/blog";
+import { usePosts } from "../hooks/usePost";
+import { formatDate } from "../lib/formatDate";
 import Seo from "../components/ui/Seo";
 
 export default function BlogList() {
-  const { posts, status, reload } = usePosts();
+  const { data: posts = [], isPending, isError, refetch } = usePosts();
   const { user, logout } = useAuth();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Semua");
@@ -102,8 +103,7 @@ export default function BlogList() {
               />
             </label>
           </div>
-
-          {status === "idle" || status === "loading" ? (
+          {isPending ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
               {Array.from({ length: 6 }, (_, i) => (
                 <div
@@ -119,7 +119,7 @@ export default function BlogList() {
                 </div>
               ))}
             </div>
-          ) : status === "error" ? (
+          ) : isError ? (
             <div className="rounded-3xl border border-slate-200 bg-surface p-10 text-center">
               <p className="font-display text-lg font-bold text-slate-900">Artikel gagal dimuat.</p>
               <p className="mt-1 text-sm text-slate-600">
@@ -127,7 +127,7 @@ export default function BlogList() {
               </p>
               <button
                 type="button"
-                onClick={() => void reload()}
+                onClick={() => void refetch()}
                 className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[18px]">

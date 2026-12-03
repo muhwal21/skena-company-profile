@@ -149,7 +149,7 @@ export default function Services() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
+                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp"
               >
                 <WhatsAppIcon />
                 <span>Hubungi Kami</span>

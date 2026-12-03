@@ -9,6 +9,8 @@ html {
 @theme {
   /* Abu-abu gelap pengganti hitam untuk latar gelap (hero, header halaman, footer) */
   --color-ink: #2b2d36;
+  /* Hijau WhatsApp untuk hover tombol Hubungi */
+  --color-whatsapp: #25d366;
   /* Warna (nama sama persis dengan desain Stitch) */
   --color-primary: #151e59;
   --color-primary-dark: #0d133d;

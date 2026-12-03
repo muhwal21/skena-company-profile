@@ -78,7 +78,7 @@ export default function Hero() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Halo Skena, saya ingin konsultasi.")}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-sm transition-colors hover:bg-slate-100 sm:text-base"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-sm transition-colors hover:bg-whatsapp hover:text-white sm:text-base"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 <span>Hubungi Kami</span>
