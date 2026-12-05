@@ -39,7 +39,10 @@ export default function PageHeader({
                   src={src}
                   alt=""
                   aria-hidden="true"
+                  width={720}
+                  height={900}
                   loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
                   className="aspect-4/5 h-full w-auto object-cover"
                 />
               ))}

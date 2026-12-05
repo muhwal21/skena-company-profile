@@ -14,20 +14,31 @@ export default function BlogIllustration({
   cover,
   alt,
   className = "",
+  sizes = "100vw",
+  priority = false,
 }: {
   category: string;
   cover?: string;
   alt?: string;
   className?: string;
+  sizes?: string; // perkiraan lebar gambar di layar, supaya browser memilih ukuran yang pas
+  priority?: boolean; // true untuk gambar yang langsung terlihat saat halaman dibuka
 }) {
-  const file = covers[category] ?? "umkm";
+  const src = cover ?? `/images/blog/${covers[category] ?? "umkm"}.webp`;
+  // Gambar lokal punya versi kecil (-800.webp); cover upload dari Backendless tidak
+  const isLocal = src.startsWith("/images/blog/");
+  const srcSet = isLocal ? `${src.replace(".webp", "-800.webp")} 800w, ${src} 1376w` : undefined;
+
   return (
     <img
-      src={cover ?? `/images/blog/${file}.webp`}
+      src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={alt ?? `Ilustrasi ${category}`}
       width={1376}
       height={768}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       className={`object-cover ${className}`}
     />
   );

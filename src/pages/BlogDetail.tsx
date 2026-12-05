@@ -72,6 +72,8 @@ export default function BlogDetail() {
           category={post.category}
           cover={post.cover}
           alt={post.title}
+          sizes="(min-width: 768px) 768px, 100vw"
+          priority
           className="mt-8 aspect-video w-full overflow-hidden rounded-3xl"
         />
 

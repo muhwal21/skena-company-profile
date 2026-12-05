@@ -142,7 +142,7 @@ export default function BlogList() {
             </p>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {visible.map((post) => (
+              {visible.map((post, i) => (
                 <article
                   key={post.slug}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm transition-shadow hover:shadow-lg"
@@ -152,6 +152,8 @@ export default function BlogList() {
                       category={post.category}
                       cover={post.cover}
                       alt={post.title}
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                      priority={i < 3}
                       className="aspect-video w-full"
                     />
                   </Link>

@@ -35,7 +35,7 @@ export default function WhatsAppFloat() {
   return (
     <div className="fixed right-5 bottom-5 z-50 flex items-end gap-3 sm:right-8 sm:bottom-8">
       {showBubble && (
-        <div className="animate-fade-in-up relative mb-1 w-56 rounded-2xl rounded-br-sm bg-white p-4 pr-9 text-sm shadow-xl ring-1 ring-slate-200">
+        <div className="animate-fade-in-up relative mb-1 hidden w-56 rounded-2xl rounded-br-sm bg-white p-4 pr-9 text-sm shadow-xl ring-1 ring-slate-200 sm:block">
           <button
             type="button"
             onClick={closeBubble}

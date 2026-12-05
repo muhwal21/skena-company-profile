@@ -111,7 +111,7 @@ export default function Navbar() {
             </Link>
             <Link
               to="/#konsultasi"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f]"
+              className="hidden items-center justify-center gap-2 rounded-lg bg-skena-pink px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#c9304f] sm:inline-flex"
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
                 chat
@@ -171,6 +171,16 @@ export default function Navbar() {
             className="mt-4 flex items-center justify-center rounded-lg border border-slate-900 px-4 py-2.5 text-sm font-bold text-slate-900 md:hidden"
           >
             Masuk
+          </Link>
+          <Link
+            to="/#konsultasi"
+            onClick={closeMobile}
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-skena-pink px-4 py-2.5 text-sm font-bold text-white sm:hidden"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
+              chat
+            </span>
+            Mulai Konsultasi
           </Link>
         </nav>
       )}
