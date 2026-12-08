@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import CoverDropzone from "../components/ui/CoverDropzone";
 import Markdown from "../components/ui/Markdown";
@@ -26,7 +26,7 @@ export default function CreateBlog() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Errors = {};
     if (title.trim().length < 5) next.title = "Judul minimal 5 karakter.";
