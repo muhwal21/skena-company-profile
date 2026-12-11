@@ -90,11 +90,11 @@ export default function Portfolio() {
           <div className="relative">
             <BrandAccent
               variant="dots"
-              className="absolute -top-8 -right-8 hidden w-32 sm:block lg:-top-10 lg:-right-10 lg:w-40"
+              className="absolute -top-5 -right-3 w-20 sm:-top-8 sm:-right-8 sm:w-32 lg:-top-10 lg:-right-10 lg:w-40"
             />
             <BrandAccent
               variant="dots"
-              className="absolute -bottom-8 -left-8 hidden w-32 rotate-180 sm:block lg:-bottom-10 lg:-left-10 lg:w-40"
+              className="absolute -bottom-5 -left-3 w-20 rotate-180 sm:-bottom-8 sm:-left-8 sm:w-32 lg:-bottom-10 lg:-left-10 lg:w-40"
             />
 
             {/* Halaman penuh dari PDF company profile (16:9), tampil utuh tanpa dipotong / di-zoom */}

@@ -66,7 +66,7 @@ export default function Testimonials({ accent = "loop", accentSide = "left" }: P
     <section id="testimoni" className="relative overflow-hidden bg-surface py-20">
       <BrandAccent
         variant={accent}
-        className={`absolute top-2 hidden w-48 md:block lg:w-60 ${
+        className={`absolute top-1 w-20 md:top-2 md:w-48 lg:w-60 ${
           accentSide === "left" ? "left-0" : "right-0 -scale-x-100"
         }`}
       />

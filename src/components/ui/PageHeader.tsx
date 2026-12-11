@@ -70,6 +70,12 @@ export default function PageHeader({
             variant={accent}
             className="absolute top-1/2 right-0 hidden w-60 -translate-y-1/2 -scale-x-100 md:block lg:w-80 xl:w-96"
           />
+          {/* Versi HP: motif kecil di pojok kanan atas, versi terang karena latarnya biru penuh */}
+          <BrandAccent
+            variant={accent}
+            onDark
+            className="absolute -top-2 -right-6 w-32 -scale-x-100 opacity-80 md:hidden"
+          />
         </>
       )}
 

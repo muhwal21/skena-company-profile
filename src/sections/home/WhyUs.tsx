@@ -70,7 +70,7 @@ export default function WhyUs() {
     >
       <BrandAccent
         variant="ribbon"
-        className="absolute top-14 left-0 hidden w-52 md:block lg:w-64"
+        className="absolute top-2 -left-5 w-20 md:top-14 md:left-0 md:w-52 lg:w-64"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul section */}

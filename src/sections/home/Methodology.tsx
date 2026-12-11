@@ -42,7 +42,7 @@ export default function Methodology({ accent = "swoosh", accentSide = "left" }: 
     >
       <BrandAccent
         variant={accent}
-        className={`absolute top-10 hidden w-44 md:block lg:w-56 ${
+        className={`absolute top-1 w-20 md:top-10 md:w-44 lg:w-56 ${
           accentSide === "left" ? "left-0" : "right-0 -scale-x-100"
         }`}
       />

@@ -80,7 +80,7 @@ export default function Services() {
     <section id="program-katalog" className="relative overflow-hidden bg-surface py-20">
       <BrandAccent
         variant="rings"
-        className="absolute top-10 right-0 hidden w-36 -scale-x-100 md:block lg:w-44"
+        className="absolute top-1 -right-3 w-16 -scale-x-100 md:top-10 md:right-0 md:w-36 lg:w-44"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul */}
