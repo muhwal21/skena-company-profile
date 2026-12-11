@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Ubah **tebal** dan *miring* di dalam satu baris
+// **tebal** dan *miring*
 function inline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g).map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**"))
@@ -11,7 +11,7 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-// Penampil Markdown sederhana: judul (#, ##, ###), daftar (-), dan paragraf
+// markdown sederhana
 export default function Markdown({ content }: { content: string }) {
   const blocks: ReactNode[] = [];
   let list: string[] = [];

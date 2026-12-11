@@ -1,4 +1,4 @@
-// Data kontak & kantor sesuai halaman kontak Company Profile SKENA 2025
+// kontak & kantor
 export const COMPANY = {
   legalName: "PT Skena Wahana Kreatif",
   tagline: "Where creativity meets results.",
@@ -24,7 +24,7 @@ export const offices = [
 
 export type SocialName = "instagram" | "tiktok" | "facebook" | "linkedin";
 
-// Semua akun memakai nama skena.co.id
+// sosmed
 export const socials: { name: SocialName; label: string; href: string }[] = [
   { name: "instagram", label: "Instagram", href: "https://www.instagram.com/skena.co.id" },
   { name: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@skena.co.id" },

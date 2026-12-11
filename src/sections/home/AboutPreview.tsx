@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import Highlight from "../../components/ui/Highlight";
 import { history, values } from "../../data/about";
 
-// Ringkasan profil perusahaan di Home: latar belakang, tim, dan budaya
+// ringkasan tentang skena
 export default function AboutPreview() {
   return (
     <section className="bg-surface py-20">

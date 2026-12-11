@@ -6,8 +6,7 @@ type ServiceFocusState = {
   clear: () => void;
 };
 
-// Dipakai tombol di luar section Layanan (tag Hero, navbar, footer)
-// untuk menggeser carousel ke kartu layanan tertentu
+// fokus ke kartu layanan dari luar section
 export const useServiceFocus = create<ServiceFocusState>()((set) => ({
   target: null,
   focus: (serviceId) => set({ target: serviceId }),

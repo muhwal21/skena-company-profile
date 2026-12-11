@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const SITE = "SKENA";
 
-// Mengganti judul tab dan meta description sesuai halaman yang sedang dibuka
+// title + meta description
 export default function Seo({ title, description }: { title: string; description: string }) {
   useEffect(() => {
     document.title = `${title} | ${SITE}`;

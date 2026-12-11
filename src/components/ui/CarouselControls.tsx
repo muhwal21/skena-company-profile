@@ -1,6 +1,6 @@
 type Props = {
-  progress: number; // 0 sampai 1, dari useCarousel
-  thumbWidth: number; // persen, dari useCarousel
+  progress: number;
+  thumbWidth: number;
   isStart: boolean;
   isEnd: boolean;
   onPrev: () => void;
@@ -8,7 +8,7 @@ type Props = {
   className?: string;
 };
 
-// Garis progres + tombol panah di bawah carousel
+// garis + tombol panah
 export default function CarouselControls({
   progress,
   thumbWidth,
@@ -18,7 +18,6 @@ export default function CarouselControls({
   onNext,
   className = "",
 }: Props) {
-  // Garis hitam berhenti tepat di ujung kanan saat progress = 1
   const left = progress * (100 - thumbWidth);
 
   return (

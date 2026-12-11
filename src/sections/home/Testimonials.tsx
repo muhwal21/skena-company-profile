@@ -56,7 +56,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 }
 
 type Props = {
-  // Motif bisa diganti per halaman supaya tidak sama dengan di Home
+  // motif bisa diganti
   accent?: AccentVariant;
   accentSide?: "left" | "right";
 };

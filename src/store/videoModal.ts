@@ -7,7 +7,7 @@ type VideoModalState = {
   close: () => void;
 };
 
-// Menyimpan video yang sedang diputar, bisa dibuka dari komponen mana saja
+// state popup video
 export const useVideoModal = create<VideoModalState>()((set) => ({
   src: null,
   title: "",

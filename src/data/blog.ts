@@ -1,4 +1,4 @@
-// Kategori artikel blog (dipakai untuk filter dan form tulis artikel)
+// kategori blog
 export const blogCategories = [
   "Branding",
   "Digital Marketing",

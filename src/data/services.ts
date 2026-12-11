@@ -19,7 +19,7 @@ export const serviceCategories: { label: string; value: ServiceCategory }[] = [
   { label: "Event & Lainnya", value: "event" },
 ];
 
-// Urutan dikelompokkan per kategori (dipakai chip navigasi di carousel)
+// urut per kategori
 export const services: Service[] = [
   {
     id: "branding",

@@ -21,7 +21,7 @@ export default function Register() {
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({ resolver: zodResolver(registerSchema) });
 
-  // Yang sudah masuk tidak perlu daftar lagi
+  // sudah login
   if (user) return <Navigate to="/login" replace />;
 
   const onSubmit = async (data: RegisterInput) => {

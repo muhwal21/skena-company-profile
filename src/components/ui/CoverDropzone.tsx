@@ -7,7 +7,7 @@ type Props = {
   onChange: (file: File | null) => void;
 };
 
-// Kotak untuk memilih atau menjatuhkan (drag & drop) gambar cover artikel
+// upload cover (drag & drop)
 export default function CoverDropzone({ file, onChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);

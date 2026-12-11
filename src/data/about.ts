@@ -1,4 +1,4 @@
-// Semua isi diambil dari Company Profile SKENA 2025 dan Instagram resmi @skena.co.id
+// sumber: compro 2025 & ig skena
 
 export const history = {
   founded: "Januari 2020",
@@ -89,7 +89,7 @@ export const divisions = [
   },
 ];
 
-// Tonggak perjalanan, diambil dari tahun proyek di company profile
+// milestone
 export const milestones = [
   { year: "2020", text: "Skena berdiri di Jakarta, berawal dari satu meja." },
   {

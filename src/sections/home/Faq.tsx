@@ -88,7 +88,7 @@ export default function Faq() {
           </p>
         </div>
 
-        {/* Daftar pertanyaan dan kartu konsultasi sama tinggi */}
+        {/* faq + konsultasi */}
         <div className="mt-8 grid gap-12 lg:grid-cols-[3fr_2fr] lg:items-stretch lg:gap-16">
           <div className="divide-y divide-slate-200 border-y border-slate-200">
             {faqs.map((item, index) => {

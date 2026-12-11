@@ -1,9 +1,9 @@
 import Highlight from "../../components/ui/Highlight";
 
-// width = lebar logo saat tingginya 32px, supaya ruangnya sudah dipesan sebelum gambar dimuat
+// width = lebar logo di tinggi 32px
 type Client = { name: string; logo: string; width: number };
 
-// Logo resmi (SVG/PNG) — 2 baris yang bergerak berlawanan arah, ala Purwadhika
+// logo klien
 const rowOne: Client[] = [
   { name: "Telkomsel", logo: "telkomsel.svg", width: 187 },
   { name: "Gojek", logo: "gojek.svg", width: 112 },
@@ -28,7 +28,7 @@ const rowTwo: Client[] = [
 ];
 
 function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" | "right" }) {
-  // Daftar digandakan supaya animasinya menyambung tanpa jeda
+  // digandakan biar nyambung
   const items = [...clients, ...clients];
   return (
     <div className="flex overflow-hidden">

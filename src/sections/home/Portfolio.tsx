@@ -8,7 +8,7 @@ import { WHATSAPP_NUMBER } from "../../data/services";
 import CarouselControls from "../../components/ui/CarouselControls";
 import { useCarousel } from "../../hooks/useCarousel";
 
-// Gaya ala Purwadhika: satu karya disorot besar, kartu kecil di bawah untuk ganti sorotan
+// karya utama + kartu kecil
 export default function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
   const carousel = useCarousel();
@@ -22,7 +22,7 @@ export default function Portfolio() {
       id="portfolio-showcase"
       className="relative overflow-hidden bg-surface-subtle py-16 lg:py-20"
     >
-      {/* Bagian sorotan */}
+      {/* sorotan */}
       <div className="relative">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-[5fr_7fr] lg:px-8">
           <div>
@@ -65,7 +65,7 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Gambar karya, pola titik Skena mengintip dari belakang pojoknya */}
+          {/* gambar karya */}
           <div className="relative">
             <BrandAccent
               variant="dots"
@@ -76,7 +76,6 @@ export default function Portfolio() {
               className="absolute -bottom-5 -left-3 w-20 rotate-180 sm:-bottom-8 sm:-left-8 sm:w-32 lg:-bottom-10 lg:-left-10 lg:w-40"
             />
 
-            {/* Halaman penuh dari PDF company profile (16:9), tampil utuh tanpa dipotong / di-zoom */}
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
               <img
                 key={active.image}
@@ -89,51 +88,48 @@ export default function Portfolio() {
         </div>
       </div>
 
-      {/* Deretan kartu kecil untuk ganti sorotan */}
+      {/* kartu kecil */}
       <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          ref={carousel.trackRef}
-          onScroll={carousel.update}
-          className="custom-scrollbar flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-2"
-        >
-          {projects.map((project, i) => {
-            const isActive = i === activeIndex;
-            return (
-              <button
-                key={project.client + project.title}
-                type="button"
-                data-card
-                onClick={() => setActiveIndex(i)}
-                className={`w-[70%] shrink-0 snap-start overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 ring-slate-200 transition-all sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] ${
-                  isActive ? "ring-2! ring-skena-navy!" : "hover:-translate-y-1"
-                }`}
-              >
-                <img
-                  src={project.image}
-                  alt={project.client}
-                  loading="lazy"
-                  className="aspect-16/9 w-full object-cover"
-                />
-                <span className="block p-3">
-                  <span className="block font-display text-base font-bold text-slate-900">
-                    {project.client}
+        <div ref={carousel.emblaRef} className="-mx-1 overflow-hidden px-1 pt-1 pb-2">
+          <div className="flex gap-4">
+            {projects.map((project, i) => {
+              const isActive = i === activeIndex;
+              return (
+                <button
+                  key={project.client + project.title}
+                  type="button"
+                  onClick={() => setActiveIndex(i)}
+                  className={`w-[70%] shrink-0 overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 ring-slate-200 transition-all sm:w-[calc(33.333%-11px)] lg:w-[calc(25%-12px)] ${
+                    isActive ? "ring-2! ring-skena-navy!" : "hover:-translate-y-1"
+                  }`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.client}
+                    loading="lazy"
+                    className="aspect-16/9 w-full object-cover"
+                  />
+                  <span className="block p-3">
+                    <span className="block font-display text-base font-bold text-slate-900">
+                      {project.client}
+                    </span>
+                    <span className="block text-sm text-slate-500">{project.service}</span>
                   </span>
-                  <span className="block text-sm text-slate-500">{project.service}</span>
-                </span>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Garis progres + tombol navigasi */}
+        {/* navigasi */}
         <CarouselControls
           className="mt-6"
           progress={carousel.progress}
           thumbWidth={carousel.thumbWidth}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
-          onPrev={() => carousel.scrollByCard(-1)}
-          onNext={() => carousel.scrollByCard(1)}
+          onPrev={carousel.prev}
+          onNext={carousel.next}
         />
       </div>
     </section>

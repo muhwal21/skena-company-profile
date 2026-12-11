@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Ilustrasi header tiap kartu layanan (dibuat dengan div + Tailwind, bukan gambar)
+// ilustrasi kartu layanan
 export const serviceIllustrations: Record<string, ReactNode> = {
   branding: (
     <div className="relative flex h-36 w-full flex-col justify-between overflow-hidden rounded-xl bg-linear-to-br from-skena-navy/10 via-skena-navy/20 to-skena-navy/30 p-3">

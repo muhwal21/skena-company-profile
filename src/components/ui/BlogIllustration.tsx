@@ -1,7 +1,7 @@
-// Semua gambar blog disimpan di Backendless Files (folder blog-covers)
+// gambar blog dari backendless
 const FILES_URL = `${import.meta.env.VITE_BACKENDLESS_URL}/api/files/blog-covers`;
 
-// Ilustrasi bawaan tiap kategori, dipakai kalau artikel tidak punya cover sendiri
+// gambar default per kategori
 const covers: Record<string, string> = {
   Branding: "branding",
   "Digital Marketing": "digital-marketing",
@@ -11,7 +11,6 @@ const covers: Record<string, string> = {
   UMKM: "umkm",
 };
 
-// Pakai sampul khusus artikel kalau ada, kalau tidak pakai ilustrasi kategori
 export default function BlogIllustration({
   category,
   cover,
@@ -24,11 +23,11 @@ export default function BlogIllustration({
   cover?: string;
   alt?: string;
   className?: string;
-  sizes?: string; // perkiraan lebar gambar di layar, supaya browser memilih ukuran yang pas
-  priority?: boolean; // true untuk gambar yang langsung terlihat saat halaman dibuka
+  sizes?: string;
+  priority?: boolean;
 }) {
   const src = cover ?? `${FILES_URL}/kategori/${covers[category] ?? "umkm"}.webp`;
-  // Tiap gambar di blog-covers punya versi kecil "-800.webp" untuk layar HP
+  // versi kecil buat hp
   const hasSmall = src.includes("/blog-covers/") && src.endsWith(".webp");
   const srcSet = hasSmall ? `${src.replace(/\.webp$/, "-800.webp")} 800w, ${src} 1376w` : undefined;
 

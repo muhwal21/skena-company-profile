@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Aturan validasi form login & register. Dipakai bersama React Hook Form lewat zodResolver.
+// validasi login & register
 
 const email = z
   .string()

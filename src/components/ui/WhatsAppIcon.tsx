@@ -1,4 +1,4 @@
-// Logo resmi WhatsApp (gelembung + telepon)
+// ikon whatsapp
 export default function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg className={`fill-current ${className}`} viewBox="0 0 24 24" aria-hidden="true">

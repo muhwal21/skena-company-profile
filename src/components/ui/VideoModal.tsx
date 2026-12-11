@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useVideoModal } from "../../store/videoModal";
 
-// Pemutar video layar penuh (dipasang sekali di Layout)
+// popup video
 export default function VideoModal() {
   const { src, title, close } = useVideoModal();
 
-  // Tutup dengan tombol Esc & kunci scroll halaman saat terbuka
+  // esc untuk tutup
   useEffect(() => {
     if (!src) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();

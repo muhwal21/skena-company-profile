@@ -38,8 +38,7 @@ export default function CreateBlog() {
     setSaving(true);
     setSaveError("");
     try {
-      // Upload cover dulu (kalau ada): versi besar + versi kecil 800px untuk HP.
-      // Alamat versi besar disimpan di kolom "cover".
+      // upload cover (besar + 800px)
       let cover: string | undefined;
       if (coverFile) {
         const name = `blog-covers/${Date.now()}`;

@@ -5,10 +5,10 @@ export type Testimonial = {
   companyLogo: string;
   photo: string;
   quote: string;
-  service: string; // layanan yang dipakai klien, sama dengan judul di data/services.ts
+  service: string;
 };
 
-// Testimoni asli dari halaman "Clients Testimony" company profile Skena (2024)
+// testimoni dari compro skena
 export const testimonials: Testimonial[] = [
   {
     name: "Valencia",

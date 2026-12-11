@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 
-// Aksen garis khas Skena (navy, kuning, pink).
-// Semua motif dibuat "keluar" dari tepi kiri/atas gambar. Untuk menempel di tepi KANAN layar,
-// cerminkan dengan class -scale-x-100.
+// motif skena, pakai -scale-x-100 untuk sisi kanan
 
 export type AccentVariant =
   | "wave"
@@ -26,7 +24,7 @@ export type AccentVariant =
 type BrandAccentProps = {
   variant?: AccentVariant;
   className?: string;
-  // Di background gelap, garis navy diganti putih supaya tetap terlihat
+  // navy jadi putih di bg gelap
   onDark?: boolean;
 };
 
@@ -154,7 +152,6 @@ export default function BrandAccent({
     ),
     burst: (
       <>
-        {/* Garis memancar dari tepi kiri, seperti sinar */}
         <path d="M70 130 L250 130" strokeWidth="24" className={navy} />
         <path d="M70 110 L200 20" strokeWidth="24" className="stroke-skena-pink" />
         <path d="M70 150 L200 240" strokeWidth="24" className="stroke-skena-yellow" />

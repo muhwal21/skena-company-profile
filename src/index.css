@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
-/* Supaya judul section tidak tertutup navbar saat klik link #anchor */
+/* offset navbar */
 html {
   scroll-padding-top: 5.5rem;
   scroll-behavior: smooth;
 }
 
 @theme {
-  /* Abu-abu gelap pengganti hitam untuk latar gelap (hero, header halaman, footer) */
   --color-ink: #2b2d36;
-  /* Hijau WhatsApp untuk hover tombol Hubungi */
+  /* hijau whatsapp */
   --color-whatsapp: #25d366;
-  /* Warna (nama sama persis dengan desain Stitch) */
+  /* warna */
   --color-primary: #151e59;
   --color-primary-dark: #0d133d;
   --color-primary-container: #1d2873;
@@ -26,14 +25,14 @@ html {
   --color-text-main: #0f172a;
   --color-text-muted: #64748b;
 
-  /* Warna asli brand Skena (dari company profile) */
+  /* warna brand skena */
   --color-skena-navy: #2b2e71;
   --color-skena-navy-dark: #1f2157;
   --color-skena-yellow: #efcc4a;
   --color-skena-pink: #cf2f55;
-  --color-skena-blue: #bfdbfe; /* biru muda: highlight judul & badge */
+  --color-skena-blue: #bfdbfe;
 
-  /* Font */
+  /* font */
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
 }
@@ -53,21 +52,20 @@ html {
   }
 }
 
-/* Sembunyikan scrollbar (dipakai di tab & portfolio) */
+/* sembunyikan scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Highlight ala stabilo (biru muda) di bawah teks judul */
+/* highlight judul */
 .marker {
-  /* Pita biru muda di ±40% bagian bawah teks */
   background-image: linear-gradient(transparent 58%, var(--color-skena-blue) 58%);
   padding: 0 0.12em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* Baris logo klien yang bergerak pelan (gaya Purwadhika) */
+/* logo klien jalan */
 @keyframes logo-left {
   from {
     transform: translateX(0);
@@ -101,7 +99,7 @@ html {
   }
 }
 
-/* Transisi halus saat karya di Portfolio berganti */
+/* animasi masuk */
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -127,7 +125,7 @@ html {
   animation: fade-in 0.6s ease-out both;
 }
 
-/* Deretan foto tim di hero, bergeser pelan ke kiri tanpa putus */
+/* foto hero jalan */
 @keyframes hero-marquee {
   from {
     transform: translateX(0);

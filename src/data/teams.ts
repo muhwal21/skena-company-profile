@@ -1,4 +1,4 @@
-// Peran yang dipakai untuk mensimulasikan daftar tim (data orang diambil dari randomuser.me)
+// jabatan tim (orangnya dari randomuser)
 export type Division = "Creative & Production" | "Operational" | "Sales & Marketing";
 
 export const divisionsList: Division[] = [

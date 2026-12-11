@@ -1,4 +1,4 @@
-// Koneksi ke Backendless lewat REST API (fetch bawaan browser, tanpa SDK)
+// backendless rest api
 // Alamat diambil dari .env.local -> VITE_BACKENDLESS_URL=https://xxxx.backendless.app
 const BASE_URL = `${import.meta.env.VITE_BACKENDLESS_URL}/api`;
 
@@ -13,7 +13,7 @@ export class BackendlessError extends Error {
 type Options = {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
-  token?: string | null; // user-token dari hasil login
+  token?: string | null;
 };
 
 export async function api<T>(
@@ -38,7 +38,7 @@ export async function api<T>(
   return data as T;
 }
 
-// Upload file ke File Service Backendless, hasilnya alamat publik file tersebut
+// upload file
 export async function uploadFile(file: Blob, path: string, token: string): Promise<string> {
   const form = new FormData();
   form.append("file", file, path.split("/").pop());

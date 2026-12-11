@@ -16,45 +16,29 @@ import { useCarousel } from "../../hooks/useCarousel";
 
 export default function Services() {
   const carousel = useCarousel();
-  const { trackRef } = carousel;
+  const { index, goTo } = carousel;
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("branding");
 
-  // Saat digeser: perbarui garis progres, lalu tandai kategori kartu paling kiri yang terlihat
-  const handleScroll = () => {
-    carousel.update();
-    const el = trackRef.current;
-    const step = carousel.getStep();
-    if (!el || !step) return;
-    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
-    const index = atEnd ? services.length - 1 : Math.round(el.scrollLeft / step);
-    const current = services[Math.min(index, services.length - 1)];
+  // kategori ikut kartu aktif
+  useEffect(() => {
+    const current = services[index];
     if (current) setActiveCategory(current.category);
-  };
+  }, [index]);
 
-  // Lompat ke kartu pertama dari kategori yang dipilih
+  // klik chip kategori
   const goToCategory = (category: ServiceCategory) => {
-    const el = trackRef.current;
-    const index = services.findIndex((s) => s.category === category);
-    const card = el?.querySelectorAll<HTMLElement>("[data-card]")[index];
-    if (!el || !card) return;
-    el.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
+    goTo(services.findIndex((s) => s.category === category));
     setActiveCategory(category);
   };
 
-  // Geser ke kartu tertentu saat dipilih dari Hero, navbar, atau footer
+  // fokus dari hero/navbar/footer
   const focusTarget = useServiceFocus((s) => s.target);
   const clearFocus = useServiceFocus((s) => s.clear);
   useEffect(() => {
     if (!focusTarget) return;
-    const el = trackRef.current;
-    const index = services.findIndex((s) => s.id === focusTarget);
-    const card = el?.querySelectorAll<HTMLElement>("[data-card]")[index];
-    if (el && card) {
-      el.scrollTo({ left: card.offsetLeft - 4, behavior: "smooth" });
-      setActiveCategory(services[index].category);
-    }
+    goTo(services.findIndex((s) => s.id === focusTarget));
     clearFocus();
-  }, [focusTarget, clearFocus]);
+  }, [focusTarget, clearFocus, goTo]);
 
   return (
     <section id="program-katalog" className="relative overflow-hidden bg-surface py-20">
@@ -73,7 +57,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Chip kategori: klik untuk lompat, ikut menyala saat digeser */}
+        {/* chip kategori */}
         <div className="custom-scrollbar mb-6 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1">
           {serviceCategories.map((cat) => {
             const isActive = activeCategory === cat.value;
@@ -94,62 +78,59 @@ export default function Services() {
           })}
         </div>
 
-        {/* Baris kartu (bisa digeser) */}
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          className="custom-scrollbar relative -mx-1 flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto px-1 pb-2"
-        >
-          {services.map((service) => (
-            <div
-              key={service.id}
-              data-card
-              className="flex w-[80%] shrink-0 snap-start flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:shadow-md sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
-            >
-              <div>
-                {serviceIllustrations[service.id]}
-                <h3 className="mt-4 mb-3 font-display text-lg leading-snug font-bold text-slate-900">
-                  {service.title}
-                </h3>
-                <div className="mb-3 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center rounded-full border border-slate-700 px-3 py-1 text-xs font-medium text-slate-800"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-slate-600">
-                  {service.desc}
-                </p>
-              </div>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp"
+        {/* kartu */}
+        <div ref={carousel.emblaRef} className="-mx-1 overflow-hidden px-1 pb-2">
+          <div className="flex gap-6">
+            {services.map((service) => (
+              <div
+                key={service.id}
+                className="flex w-[80%] shrink-0 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all hover:shadow-md sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
-                <WhatsAppIcon />
-                <span>Hubungi Kami</span>
-              </a>
-            </div>
-          ))}
+                <div>
+                  {serviceIllustrations[service.id]}
+                  <h3 className="mt-4 mb-3 font-display text-lg leading-snug font-bold text-slate-900">
+                    {service.title}
+                  </h3>
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full border border-slate-700 px-3 py-1 text-xs font-medium text-slate-800"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                    {service.desc}
+                  </p>
+                </div>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp"
+                >
+                  <WhatsAppIcon />
+                  <span>Hubungi Kami</span>
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Garis progres + tombol navigasi */}
+        {/* navigasi */}
         <CarouselControls
           className="mt-8"
           progress={carousel.progress}
           thumbWidth={carousel.thumbWidth}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
-          onPrev={() => carousel.scrollByCard(-1)}
-          onNext={() => carousel.scrollByCard(1)}
+          onPrev={carousel.prev}
+          onNext={carousel.next}
         />
 
-        {/* Banner unduh company profile */}
+        {/* unduh compro */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-6 shadow-sm md:flex-row">
           <div className="flex items-center gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary/20 text-secondary-dark">

@@ -33,7 +33,7 @@ export default function About() {
         description="Digital creative agency yang lahir di Jakarta pada 2020 dan kini berkarya dari Jakarta dan Makassar."
       />
 
-      {/* Cerita */}
+      {/* cerita */}
       <section className="bg-white py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[7fr_5fr] lg:gap-16 lg:px-8">
           <div>
@@ -62,7 +62,7 @@ export default function About() {
 
       <StatsBar />
 
-      {/* Visi & misi */}
+      {/* visi misi */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
@@ -89,7 +89,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Nilai / budaya kerja */}
+      {/* nilai */}
       <section className="bg-surface-subtle py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -122,7 +122,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Perjalanan */}
+      {/* perjalanan */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-12 text-center font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
@@ -142,7 +142,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team leads */}
+      {/* team leads */}
       <section className="bg-skena-blue/25 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -178,7 +178,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Divisi */}
+      {/* divisi */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">

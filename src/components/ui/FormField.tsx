@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Pembungkus input: label, input, dan pesan error dari Zod
+// label + input + error
 export default function FormField({
   label,
   error,

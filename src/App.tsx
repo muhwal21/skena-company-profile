@@ -4,7 +4,7 @@ import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/layout/ProtectedRoute";
 import Home from "./pages/Home";
 
-// Halaman selain Home baru diunduh saat dibuka, supaya Home lebih cepat tampil
+// lazy load selain home
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
 const Teams = lazy(() => import("./pages/Teams"));

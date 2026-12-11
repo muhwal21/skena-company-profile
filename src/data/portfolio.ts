@@ -7,7 +7,7 @@ export type Project = {
   image: string;
 };
 
-// Dua proyek pertama adalah studi kasus utama (dari company profile Skena)
+// studi kasus
 export const projects: Project[] = [
   {
     client: "Bank Sulselbar",

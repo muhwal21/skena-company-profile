@@ -8,7 +8,7 @@ type Stat = {
   text?: string;
 };
 
-// Skena berdiri Januari 2020, jumlah tahun dihitung otomatis
+// berdiri 2020
 const YEARS_ACTIVE = new Date().getFullYear() - 2020;
 
 const stats: Stat[] = [

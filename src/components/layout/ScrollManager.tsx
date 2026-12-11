@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 
-// Saat pindah halaman: scroll ke atas, atau ke section #id kalau URL punya hash (misal /#faq)
+// scroll ke atas / ke #id
 export default function ScrollManager() {
   const { pathname, hash } = useLocation();
 
@@ -10,7 +10,7 @@ export default function ScrollManager() {
       window.scrollTo({ top: 0 });
       return;
     }
-    // Tunggu sebentar sampai section selesai dirender
+    // tunggu render
     const timer = window.setTimeout(() => {
       document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
     }, 80);

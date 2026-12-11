@@ -20,7 +20,7 @@ import TrustedBrands from "../sections/home/TrustedBrands";
 const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-// Layanan yang disorot, dengan contoh karya asli dari portofolio
+// layanan unggulan
 const featured = [
   {
     id: "branding",
@@ -117,7 +117,7 @@ export default function Services() {
 
       <TrustedBrands />
 
-      {/* Layanan paling diminati */}
+      {/* paling diminati */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -218,7 +218,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Semua layanan dengan filter kategori */}
+      {/* semua layanan */}
       <section id="layanan-lainnya" className="scroll-mt-24 bg-surface-subtle py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-10 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
@@ -336,7 +336,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Pilihan kerja sama */}
+      {/* kerja sama */}
       <section className="bg-ink py-20 text-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -388,7 +388,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Studi kasus */}
+      {/* studi kasus */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -450,7 +450,7 @@ export default function Services() {
 
       <Testimonials accent="cross" accentSide="right" />
 
-      {/* Ajakan unduh company profile */}
+      {/* unduh compro */}
       <section className="bg-skena-blue/25 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-skena-navy p-8 text-white sm:p-10 md:flex-row md:items-center">

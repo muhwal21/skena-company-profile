@@ -15,10 +15,10 @@ export default function Hero() {
 
   return (
     <section className="bg-surface px-4 pt-4 pb-8 sm:px-6 lg:px-8">
-      {/* Kartu hero: deretan foto tim Skena di belakang, gradasi hitam dari kiri */}
+      {/* hero */}
       <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center overflow-hidden rounded-3xl bg-skena-navy text-white lg:min-h-[620px]">
-        {/* Semua foto tim dari post "People Behind Skena", tampil utuh dan bergeser pelan */}
-        {/* Di HP foto diburamkan sedikit supaya tulisan di atasnya tetap terbaca */}
+        {/* foto tim jalan */}
+        {/* blur di hp */}
         <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[28%]">
           <div className="hero-track flex h-full w-max scale-105 gap-2 blur-[6px] md:scale-100 md:blur-none">
             {[...heroPhotos, ...heroPhotos].map((photo, i) => (

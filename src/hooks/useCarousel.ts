@@ -1,49 +1,59 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 
-// Logika carousel geser yang dipakai bersama (Layanan & Karya di beranda).
-// Pakai: pasang trackRef + onScroll di baris kartu, beri tiap kartu atribut data-card,
-// lalu kirim nilai lainnya ke <CarouselControls />.
+// carousel pakai embla
 export function useCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0); // 0 = paling kiri, 1 = paling kanan
-  const [thumbWidth, setThumbWidth] = useState(25); // lebar garis hitam dalam persen
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", containScroll: "trimSnaps" });
+  const [progress, setProgress] = useState(0); // 0 awal, 1 akhir
+  const [thumbWidth, setThumbWidth] = useState(25); // lebar garis (%)
+  const [index, setIndex] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
-  // Jarak geser satu kartu = lebar kartu + jarak antar kartu (diambil dari class gap-*)
-  const getStep = useCallback(() => {
-    const el = trackRef.current;
-    const card = el?.querySelector<HTMLElement>("[data-card]");
-    if (!el || !card) return 0;
-    return card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
-  }, []);
-
-  // Hitung ulang lebar dan posisi garis setiap kali baris digeser atau layar berubah ukuran
   const update = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    setThumbWidth((el.clientWidth / el.scrollWidth) * 100);
-    setProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
-  }, []);
+    if (!emblaApi) return;
+    setProgress(Math.max(0, Math.min(1, emblaApi.scrollProgress())));
+    setCanPrev(emblaApi.canScrollPrev());
+    setCanNext(emblaApi.canScrollNext());
+    // di ujung kanan = kartu terakhir
+    const last = emblaApi.slideNodes().length - 1;
+    setIndex(emblaApi.canScrollNext() ? emblaApi.selectedScrollSnap() : last);
+    // lebar garis = bagian yang kelihatan
+    const view = emblaApi.rootNode().clientWidth;
+    const total = emblaApi.containerNode().scrollWidth;
+    setThumbWidth(total ? Math.min(100, (view / total) * 100) : 100);
+  }, [emblaApi]);
 
   useEffect(() => {
+    if (!emblaApi) return;
     update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
+    emblaApi.on("scroll", update).on("select", update).on("reInit", update);
+    return () => {
+      emblaApi.off("scroll", update).off("select", update).off("reInit", update);
+    };
+  }, [emblaApi, update]);
 
-  // Geser satu kartu: 1 = ke kanan, -1 = ke kiri
-  const scrollByCard = (direction: 1 | -1) => {
-    trackRef.current?.scrollBy({ left: direction * getStep(), behavior: "smooth" });
-  };
+  // ke kartu tertentu
+  const goTo = useCallback(
+    (i: number) => {
+      if (!emblaApi || i < 0) return;
+      emblaApi.scrollTo(Math.min(i, emblaApi.scrollSnapList().length - 1));
+    },
+    [emblaApi],
+  );
+
+  const prev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const next = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return {
-    trackRef,
-    update,
-    getStep,
-    scrollByCard,
+    emblaRef,
+    index,
     progress,
     thumbWidth,
-    isStart: progress <= 0,
-    isEnd: progress >= 0.99,
+    isStart: !canPrev,
+    isEnd: !canNext,
+    prev,
+    next,
+    goTo,
   };
 }

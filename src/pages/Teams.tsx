@@ -34,7 +34,7 @@ export default function Teams() {
 
       <section className="bg-surface-subtle py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Filter divisi */}
+          {/* filter divisi */}
           <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter divisi">
             {(["Semua", ...divisionsList] as const).map((option) => (
               <button

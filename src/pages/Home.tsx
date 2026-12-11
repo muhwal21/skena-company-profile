@@ -10,7 +10,6 @@ import TrustedBrands from "../sections/home/TrustedBrands";
 import AboutPreview from "../sections/home/AboutPreview";
 import WhyUs from "../sections/home/WhyUs";
 
-// Alur: siapa Skena → kenapa Skena → layanan → cara kerja → bukti (karya & testimoni) → FAQ
 export default function Home() {
   return (
     <>

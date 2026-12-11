@@ -6,12 +6,12 @@ const message = "Halo Skena, saya ingin konsultasi tentang kebutuhan brand saya.
 const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 const STORAGE_KEY = "skena-wa-bubble-closed";
 
-// Tombol WhatsApp melayang + balon sapaan seperti Purwadhika (tampil di semua halaman)
+// tombol whatsapp melayang
 export default function WhatsAppFloat() {
   const [showBubble, setShowBubble] = useState(false);
 
   useEffect(() => {
-    // Balon muncul sebentar setelah halaman dibuka, kecuali sudah ditutup di sesi ini
+    // balon sapaan
     let closed = false;
     try {
       closed = sessionStorage.getItem(STORAGE_KEY) === "1";
@@ -28,7 +28,7 @@ export default function WhatsAppFloat() {
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      // abaikan kalau storage tidak tersedia
+      // abaikan
     }
   };
 

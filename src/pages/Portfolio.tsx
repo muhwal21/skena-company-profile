@@ -72,7 +72,6 @@ function ProjectModal({ item, onClose }: { item: ShowcaseItem; onClose: () => vo
   );
 }
 
-// Gaya halaman portofolio Purwadhika: banner, filter di samping, grid kartu, dan halaman bernomor
 export default function Portfolio() {
   const [params, setParams] = useSearchParams();
   const active = params.get("layanan") ?? ALL;
@@ -115,7 +114,7 @@ export default function Portfolio() {
 
       <section ref={gridRef} className="scroll-mt-28 bg-surface-subtle py-12 lg:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[280px_1fr] lg:px-8">
-          {/* Filter: dropdown di HP, daftar pilihan di desktop */}
+          {/* filter */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
               <label className="block lg:hidden">
@@ -200,7 +199,7 @@ export default function Portfolio() {
               ))}
             </div>
 
-            {/* Halaman bernomor */}
+            {/* pagination */}
             {totalPages > 1 && (
               <nav aria-label="Halaman" className="mt-12 flex items-center justify-center gap-2">
                 <button

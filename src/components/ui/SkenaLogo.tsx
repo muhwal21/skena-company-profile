@@ -3,7 +3,7 @@ type SkenaLogoProps = {
   textClassName?: string;
 };
 
-// Logo Skena: 3 garis diagonal (navy, kuning, pink) + tulisan SKENA
+// logo skena
 export default function SkenaLogo({
   className = "h-9",
   textClassName = "text-skena-navy",

@@ -11,7 +11,7 @@ const categoryDots = [
   "bg-secondary",
 ];
 
-// Isi dropdown diambil dari data layanan asli, dikelompokkan per kategori
+// dropdown layanan
 const serviceLinks = serviceCategories.map((cat, i) => {
   const items = services.filter((s) => s.category === cat.value);
   return {
@@ -39,7 +39,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-surface-border bg-white/95 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
+        {/* logo */}
         <Link
           to="/"
           className="flex shrink-0 items-center"
@@ -50,7 +50,7 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-7">
-          {/* Menu desktop */}
+          {/* menu desktop */}
           <nav className="hidden items-center gap-7 text-[15px] font-semibold text-slate-700 xl:flex">
             <div className="group relative flex items-center gap-1 py-2 transition-colors hover:text-primary">
               <NavLink
@@ -66,7 +66,7 @@ export default function Navbar() {
                 keyboard_arrow_down
               </span>
 
-              {/* Dropdown */}
+              {/* dropdown */}
               <div className="absolute top-full left-0 z-50 hidden w-72 rounded-xl border border-surface-border bg-white p-3 pt-2 text-sm shadow-xl group-hover:block">
                 {serviceLinks.map((item) => (
                   <Link
@@ -101,7 +101,7 @@ export default function Navbar() {
             )}
           </nav>
 
-          {/* Tombol kanan */}
+          {/* tombol */}
           <div className="flex items-center gap-3">
             <Link
               to="/login"
@@ -133,7 +133,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+      {/* menu hp */}
       {mobileOpen && (
         <nav className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-surface-border bg-white px-4 pb-6 sm:px-6 xl:hidden">
           <Link

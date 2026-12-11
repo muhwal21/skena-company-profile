@@ -7,16 +7,15 @@ type PageHeaderProps = {
   description: string;
   breadcrumb: string;
   accent?: AccentVariant;
-  // Foto di sisi kanan (gaya Purwadhika). Kalau kosong, motif Skena yang tampil.
+  // foto kanan, kalau kosong pakai motif
   image?: string;
   imagePosition?: string;
-  // Beberapa foto yang bergeser pelan di sisi kanan (seperti hero di Home)
+  // foto jalan
   gallery?: string[];
   children?: ReactNode;
 };
 
-// Header halaman gelap gaya Purwadhika, dipakai di semua halaman selain Home.
-// Kata yang ingin ditonjolkan di judul dibungkus <span className="text-skena-yellow">.
+// header halaman
 export default function PageHeader({
   title,
   description,
@@ -64,13 +63,13 @@ export default function PageHeader({
         </>
       ) : (
         <>
-          {/* Tanpa foto: gradasi biru di kiri (area teks) memudar ke putih di kanan */}
+          {/* gradasi biru ke putih */}
           <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,#2b2e71_0%,#2b2e71_38%,#34388a_46%,#4f53a3_55%,#7a7ebd_65%,#aeb1d7_76%,#dcdef0_88%,#ffffff_100%)] md:block" />
           <BrandAccent
             variant={accent}
             className="absolute top-1/2 right-0 hidden w-60 -translate-y-1/2 -scale-x-100 md:block lg:w-80 xl:w-96"
           />
-          {/* Versi HP: motif kecil di pojok kanan atas, versi terang karena latarnya biru penuh */}
+          {/* motif hp */}
           <BrandAccent
             variant={accent}
             onDark

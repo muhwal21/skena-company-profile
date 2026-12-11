@@ -11,7 +11,7 @@ export type User = {
   token: string;
 };
 
-// Bentuk data user yang dikirim balik oleh Backendless
+// data user
 type BackendlessUser = {
   objectId: string;
   email: string;
@@ -22,7 +22,7 @@ type BackendlessUser = {
 
 type AuthState = {
   user: User | null;
-  login: (email: string, password: string) => Promise<string | null>; // null = berhasil
+  login: (email: string, password: string) => Promise<string | null>;
   register: (data: RegisterInput) => Promise<string | null>;
   logout: () => Promise<void>;
 };
@@ -35,7 +35,7 @@ const toUser = (data: BackendlessUser): User => ({
   token: data["user-token"] ?? "",
 });
 
-// Pesan error Backendless diterjemahkan supaya mudah dipahami pengguna
+// pesan error
 const friendlyError = (error: unknown) => {
   if (error instanceof BackendlessError) {
     if (error.code === 3003) return "Email atau kata sandi salah.";
@@ -45,7 +45,7 @@ const friendlyError = (error: unknown) => {
   return "Tidak bisa terhubung ke server. Coba lagi.";
 };
 
-// Hanya data user + token yang disimpan di localStorage, akun & kata sandi ada di Backendless
+// simpan user di localStorage
 export const useAuth = create<AuthState>()(
   persist(
     (set, get) => ({
@@ -68,7 +68,7 @@ export const useAuth = create<AuthState>()(
             method: "POST",
             body: { name, email, password, role: "writer" },
           });
-          // Setelah daftar, langsung masuk
+          // langsung login
           return await get().login(email, password);
         } catch (error) {
           return friendlyError(error);
@@ -83,7 +83,7 @@ export const useAuth = create<AuthState>()(
     {
       name: "skena-auth",
       partialize: (state) => ({ user: state.user }),
-      // Versi 2 = login lewat Backendless. Data login lama (versi lokal) dibuang.
+      // v2: reset data login lama
       version: 2,
       migrate: () => ({ user: null }),
     },

@@ -7,7 +7,7 @@ export type FaqItem = {
 
 const serviceList = services.map((s) => s.title).join(", ");
 
-// Semua jawaban diambil dari Company Profile SKENA 2025
+// sumber: compro skena 2025
 export const faqs: FaqItem[] = [
   {
     question: "Apa itu Skena?",

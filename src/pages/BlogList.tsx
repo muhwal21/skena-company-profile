@@ -73,7 +73,7 @@ export default function BlogList() {
 
       <section className="bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Pencarian & filter kategori */}
+          {/* filter & cari */}
           <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {["Semua", ...blogCategories].map((option) => (

@@ -12,9 +12,9 @@ export default function Layout() {
     <div className="min-h-screen bg-surface text-text-main antialiased">
       <ScrollManager />
       <Navbar />
-      {/* pt-18 = ruang untuk navbar yang menempel di atas */}
+      {/* pt-18 buat navbar */}
       <main className="min-h-screen w-full pt-18">
-        {/* Tampil sebentar saat halaman baru sedang diunduh */}
+        {/* loading */}
         <Suspense
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center" role="status">

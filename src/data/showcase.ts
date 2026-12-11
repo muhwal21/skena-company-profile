@@ -1,4 +1,4 @@
-// Karya Skena dari Company Profile SKENA 2025 (satu halaman PDF per karya)
+// karya skena (compro 2025)
 export type ShowcaseItem = {
   id: string;
   client: string;

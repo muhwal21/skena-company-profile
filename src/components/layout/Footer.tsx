@@ -16,7 +16,7 @@ const exploreLinks = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-black text-white">
-      {/* Garis tiga warna Skena di bagian atas */}
+      {/* garis warna */}
       <div className="flex h-1.5">
         <span className="flex-1 bg-skena-pink" />
         <span className="flex-1 bg-skena-yellow" />
@@ -24,7 +24,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.6fr] lg:px-8">
-        {/* Brand */}
+        {/* brand */}
         <div>
           <SkenaLogo className="h-10 text-[28px]" textClassName="text-white" />
           <p className="mt-2 text-sm font-semibold text-white/70">Digital Creative Agency</p>
@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Jelajahi */}
+        {/* jelajahi */}
         <div>
           <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Jelajahi
@@ -72,7 +72,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Layanan */}
+        {/* layanan */}
         <div>
           <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Layanan
@@ -88,7 +88,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Kantor & kontak */}
+        {/* kontak */}
         <div>
           <h2 className="font-display text-sm font-bold tracking-wider text-skena-yellow uppercase">
             Kantor

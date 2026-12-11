@@ -2,7 +2,7 @@ import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import { useVideoModal } from "../../store/videoModal";
 
-// Tiap kartu punya satu warna Skena: navy, pink (merah), kuning, biru muda
+// warna tiap kartu
 const reasons: {
   logo: string | null;
   brand: string;
@@ -73,7 +73,7 @@ export default function WhyUs() {
         className="absolute top-2 -left-5 w-20 md:top-14 md:left-0 md:w-52 lg:w-64"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Judul section */}
+        {/* judul */}
         <div className="mx-auto mb-16 max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
             <Highlight>Mengapa</Highlight> memilih Skena?
@@ -83,20 +83,19 @@ export default function WhyUs() {
           </p>
         </div>
 
-        {/* Kartu */}
+        {/* kartu */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {reasons.map((item) => (
             <div
               key={item.title}
               className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-t-4 border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:shadow-xl ${item.topBorder}`}
             >
-              {/* Semburat warna lembut di pojok kanan atas */}
               <div
                 className={`pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full blur-3xl ${item.glow}`}
               />
 
               <div className="relative p-5">
-                {/* Logo klien */}
+                {/* logo */}
                 <div className="mb-3 flex h-11 items-center">
                   {item.logo ? (
                     <img src={item.logo} alt={item.brand} className="h-11 w-auto" />
@@ -114,7 +113,7 @@ export default function WhyUs() {
                 </p>
               </div>
 
-              {/* Cover video (dari frame judul Reels Skena) menempel ke tepi bawah kartu */}
+              {/* cover video */}
               <button
                 type="button"
                 onClick={() => openVideo(item.video, `Skena × ${item.caption}`)}
@@ -127,7 +126,7 @@ export default function WhyUs() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
-                {/* Tombol play */}
+                {/* play */}
                 <span className="absolute right-4 bottom-4">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/90 bg-black/40 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-skena-navy">
                     <span

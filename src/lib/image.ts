@@ -1,4 +1,4 @@
-// Perkecil gambar di browser lalu ubah ke WebP supaya cover blog tetap ringan
+// resize + ubah ke webp
 export async function toWebp(file: File, maxWidth = 1376, quality = 0.8): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, maxWidth / bitmap.width);
