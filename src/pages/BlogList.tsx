@@ -49,7 +49,7 @@ export default function BlogList() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             to="/blog/create"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-100"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
               edit
@@ -134,7 +134,7 @@ export default function BlogList() {
               <button
                 type="button"
                 onClick={() => void refetch()}
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
                   refresh

@@ -31,7 +31,7 @@ function ConsultationCard() {
           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-7 inline-flex items-center gap-2 rounded-lg bg-skena-pink px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-skena-pink px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           <WhatsAppIcon className="h-5 w-5" />
           Mulai Konsultasi

@@ -1,40 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import BrandAccent from "../../components/ui/BrandAccent";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { projects } from "../../data/portfolio";
 import { Link } from "react-router";
 import { WHATSAPP_NUMBER } from "../../data/services";
+import CarouselControls from "../../components/ui/CarouselControls";
+import { useCarousel } from "../../hooks/useCarousel";
 
 // Gaya ala Purwadhika: satu karya disorot besar, kartu kecil di bawah untuk ganti sorotan
 export default function Portfolio() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [thumbWidth, setThumbWidth] = useState(30);
+  const carousel = useCarousel();
 
   const active = projects[activeIndex];
-
-  const updateProgress = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    setThumbWidth((el.clientWidth / el.scrollWidth) * 100);
-    setProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
-  };
-
-  useEffect(() => {
-    updateProgress();
-    window.addEventListener("resize", updateProgress);
-    return () => window.removeEventListener("resize", updateProgress);
-  }, []);
-
-  const scrollByCard = (direction: 1 | -1) => {
-    const el = trackRef.current;
-    const card = el?.querySelector<HTMLElement>("[data-card]");
-    if (!el || !card) return;
-    el.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: "smooth" });
-  };
 
   const waText = `Halo Skena, saya tertarik dengan proyek seperti ${active.client}.`;
 
@@ -71,14 +50,14 @@ export default function Portfolio() {
                   href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
+                  className="inline-flex items-center gap-2 rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   Diskusikan Proyek Serupa
                 </a>
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
                 >
                   Lihat Semua Karya
                 </Link>
@@ -113,8 +92,8 @@ export default function Portfolio() {
       {/* Deretan kartu kecil untuk ganti sorotan */}
       <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
-          ref={trackRef}
-          onScroll={updateProgress}
+          ref={carousel.trackRef}
+          onScroll={carousel.update}
           className="custom-scrollbar flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto pb-2"
         >
           {projects.map((project, i) => {
@@ -147,38 +126,15 @@ export default function Portfolio() {
         </div>
 
         {/* Garis progres + tombol navigasi */}
-        <div className="mt-6 flex items-center gap-6">
-          <div className="relative h-0.5 flex-1 bg-slate-300">
-            <div
-              className="absolute top-0 h-full bg-slate-900 transition-[left] duration-150"
-              style={{ width: `${thumbWidth}%`, left: `${progress * (100 - thumbWidth)}%` }}
-            />
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label="Sebelumnya"
-              onClick={() => scrollByCard(-1)}
-              disabled={progress <= 0}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
-                chevron_left
-              </span>
-            </button>
-            <button
-              type="button"
-              aria-label="Berikutnya"
-              onClick={() => scrollByCard(1)}
-              disabled={progress >= 0.99}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
-                chevron_right
-              </span>
-            </button>
-          </div>
-        </div>
+        <CarouselControls
+          className="mt-6"
+          progress={carousel.progress}
+          thumbWidth={carousel.thumbWidth}
+          isStart={carousel.isStart}
+          isEnd={carousel.isEnd}
+          onPrev={() => carousel.scrollByCard(-1)}
+          onNext={() => carousel.scrollByCard(1)}
+        />
       </div>
     </section>
   );

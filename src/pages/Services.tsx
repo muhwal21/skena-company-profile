@@ -101,14 +101,14 @@ export default function Services() {
             href={waLink("Halo Skena, saya ingin konsultasi tentang layanan Skena.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100"
           >
             <WhatsAppIcon className="h-5 w-5" />
             Mulai Konsultasi
           </a>
           <a
             href="#layanan-lainnya"
-            className="inline-flex items-center gap-2 rounded-lg border border-white px-6 py-3 text-sm font-bold text-white hover:bg-white hover:text-slate-900"
+            className="inline-flex items-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-bold text-white hover:bg-white hover:text-slate-900"
           >
             Lihat semua layanan
           </a>
@@ -178,7 +178,7 @@ export default function Services() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     to={`/portfolio?layanan=${encodeURIComponent(spotlightService.title)}`}
-                    className="rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
+                    className="rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
                   >
                     Lihat contoh karya
                   </Link>
@@ -186,7 +186,7 @@ export default function Services() {
                     href={waLink(spotlightService.waText)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
+                    className="rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
                   >
                     Hubungi kami
                   </a>
@@ -314,7 +314,7 @@ export default function Services() {
                       {count > 0 && (
                         <Link
                           to={`/portfolio?layanan=${encodeURIComponent(service.title)}`}
-                          className="rounded-lg bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
+                          className="rounded-full bg-skena-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-skena-navy-dark"
                         >
                           Lihat karya
                         </Link>
@@ -323,7 +323,7 @@ export default function Services() {
                         href={waLink(service.waText)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-slate-900 px-5 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
+                        className="rounded-full border border-slate-900 px-5 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
                       >
                         Hubungi kami
                       </a>
@@ -374,7 +374,7 @@ export default function Services() {
                   href={waLink(plan.wa)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-8 rounded-lg px-5 py-3 text-sm font-bold ${
+                  className={`mt-8 rounded-full px-5 py-3 text-sm font-bold ${
                     plan.highlight
                       ? "bg-skena-pink text-white transition-colors hover:bg-whatsapp"
                       : "border border-white text-white transition-colors hover:border-whatsapp hover:bg-whatsapp"
@@ -466,7 +466,7 @@ export default function Services() {
               href={COMPANY_PROFILE_PDF}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-skena-navy transition-colors hover:bg-slate-100"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-skena-navy transition-colors hover:bg-slate-100"
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
                 download

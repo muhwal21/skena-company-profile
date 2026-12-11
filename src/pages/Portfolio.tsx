@@ -50,7 +50,7 @@ function ProjectModal({ item, onClose }: { item: ShowcaseItem; onClose: () => vo
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
+              className="inline-flex items-center gap-2 rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
             >
               <WhatsAppIcon className="h-5 w-5" />
               Diskusikan proyek serupa

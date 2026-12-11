@@ -206,14 +206,14 @@ export default function CreateBlog() {
           <div className="flex justify-end gap-3 border-t border-slate-100 pt-6">
             <Link
               to="/blog"
-              className="rounded-lg border border-slate-900 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
+              className="rounded-full border border-slate-900 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
             >
               Batal
             </Link>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark disabled:opacity-60"
+              className="rounded-full bg-skena-navy px-6 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark disabled:opacity-60"
             >
               {saving ? "Menyimpan…" : "Terbitkan"}
             </button>

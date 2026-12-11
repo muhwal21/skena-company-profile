@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Highlight from "../../components/ui/Highlight";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { COMPANY_PROFILE_PDF } from "../../data/company";
@@ -11,30 +11,24 @@ import {
 import { serviceIllustrations } from "./serviceIllustrations";
 import BrandAccent from "../../components/ui/BrandAccent";
 import { useServiceFocus } from "../../store/serviceFocus";
+import CarouselControls from "../../components/ui/CarouselControls";
+import { useCarousel } from "../../hooks/useCarousel";
 
 export default function Services() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [thumbWidth, setThumbWidth] = useState(25);
+  const carousel = useCarousel();
+  const { trackRef } = carousel;
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("branding");
 
-  // Hitung posisi garis progres sesuai posisi scroll
-  const updateProgress = () => {
+  // Saat digeser: perbarui garis progres, lalu tandai kategori kartu paling kiri yang terlihat
+  const handleScroll = () => {
+    carousel.update();
     const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    setThumbWidth((el.clientWidth / el.scrollWidth) * 100);
-    setProgress(maxScroll > 0 ? el.scrollLeft / maxScroll : 0);
-
-    // Kategori aktif = kategori kartu paling kiri yang sedang terlihat
-    const card = el.querySelector<HTMLElement>("[data-card]");
-    if (card) {
-      const step = card.offsetWidth + 24;
-      const index =
-        el.scrollLeft >= maxScroll - 2 ? services.length - 1 : Math.round(el.scrollLeft / step);
-      const current = services[Math.min(index, services.length - 1)];
-      if (current) setActiveCategory(current.category);
-    }
+    const step = carousel.getStep();
+    if (!el || !step) return;
+    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2;
+    const index = atEnd ? services.length - 1 : Math.round(el.scrollLeft / step);
+    const current = services[Math.min(index, services.length - 1)];
+    if (current) setActiveCategory(current.category);
   };
 
   // Lompat ke kartu pertama dari kategori yang dipilih
@@ -61,20 +55,6 @@ export default function Services() {
     }
     clearFocus();
   }, [focusTarget, clearFocus]);
-
-  useEffect(() => {
-    updateProgress();
-    window.addEventListener("resize", updateProgress);
-    return () => window.removeEventListener("resize", updateProgress);
-  }, []);
-
-  // Geser satu kartu ke kiri/kanan
-  const scrollByCard = (direction: 1 | -1) => {
-    const el = trackRef.current;
-    const card = el?.querySelector<HTMLElement>("[data-card]");
-    if (!el || !card) return;
-    el.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: "smooth" });
-  };
 
   return (
     <section id="program-katalog" className="relative overflow-hidden bg-surface py-20">
@@ -117,7 +97,7 @@ export default function Services() {
         {/* Baris kartu (bisa digeser) */}
         <div
           ref={trackRef}
-          onScroll={updateProgress}
+          onScroll={handleScroll}
           className="custom-scrollbar relative -mx-1 flex snap-x snap-mandatory [scrollbar-width:none] gap-6 overflow-x-auto px-1 pb-2"
         >
           {services.map((service) => (
@@ -149,7 +129,7 @@ export default function Services() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(service.waText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-auto flex w-full items-center justify-center gap-2 rounded-lg bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp"
+                className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-skena-navy px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp"
               >
                 <WhatsAppIcon />
                 <span>Hubungi Kami</span>
@@ -159,38 +139,15 @@ export default function Services() {
         </div>
 
         {/* Garis progres + tombol navigasi */}
-        <div className="mt-8 flex items-center gap-6">
-          <div className="relative h-0.5 flex-1 bg-slate-300">
-            <div
-              className="absolute top-0 h-full bg-slate-900 transition-[left] duration-150"
-              style={{ width: `${thumbWidth}%`, left: `${progress * (100 - thumbWidth)}%` }}
-            />
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              aria-label="Sebelumnya"
-              onClick={() => scrollByCard(-1)}
-              disabled={progress <= 0}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
-                chevron_left
-              </span>
-            </button>
-            <button
-              type="button"
-              aria-label="Berikutnya"
-              onClick={() => scrollByCard(1)}
-              disabled={progress >= 0.99}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-white transition-colors hover:bg-skena-navy disabled:opacity-30"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">
-                chevron_right
-              </span>
-            </button>
-          </div>
-        </div>
+        <CarouselControls
+          className="mt-8"
+          progress={carousel.progress}
+          thumbWidth={carousel.thumbWidth}
+          isStart={carousel.isStart}
+          isEnd={carousel.isEnd}
+          onPrev={() => carousel.scrollByCard(-1)}
+          onNext={() => carousel.scrollByCard(1)}
+        />
 
         {/* Banner unduh company profile */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl border border-surface-border bg-white p-6 shadow-sm md:flex-row">
@@ -214,7 +171,7 @@ export default function Services() {
             href={COMPANY_PROFILE_PDF}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-skena-navy px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-skena-navy-dark"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
               download

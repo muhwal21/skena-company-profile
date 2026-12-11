@@ -98,7 +98,7 @@ export default function BlogDetail() {
             <button
               type="button"
               onClick={handleDelete}
-              className="rounded-lg border border-skena-pink px-5 py-3 text-sm font-bold text-skena-pink hover:bg-skena-pink hover:text-white"
+              className="rounded-full border border-skena-pink px-5 py-3 text-sm font-bold text-skena-pink hover:bg-skena-pink hover:text-white"
             >
               Hapus artikel
             </button>

@@ -53,14 +53,14 @@ export default function Login() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/blog/create"
-                className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
+                className="inline-flex items-center gap-2 rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white hover:bg-skena-navy-dark"
               >
                 Tulis artikel
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-lg border border-slate-900 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
+                className="rounded-full border border-slate-900 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
               >
                 Keluar
               </button>
@@ -105,7 +105,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
+              className="w-full rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
             >
               {isSubmitting ? "Memproses…" : "Masuk"}
             </button>

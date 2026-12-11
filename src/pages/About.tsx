@@ -215,7 +215,7 @@ export default function About() {
           <div className="mt-14 flex flex-wrap justify-center gap-4">
             <Link
               to="/teams"
-              className="inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
+              className="inline-flex items-center gap-2 rounded-full bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
             >
               Kenal tim kami
               <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
@@ -224,7 +224,7 @@ export default function About() {
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-900 bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
             >
               Lihat layanan
             </Link>

@@ -101,7 +101,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-lg bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
+            className="w-full rounded-full bg-skena-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark disabled:opacity-60"
           >
             {isSubmitting ? "Memproses…" : "Daftar"}
           </button>

@@ -41,7 +41,7 @@ export default function AboutPreview() {
 
           <Link
             to="/about"
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-skena-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-skena-navy-dark"
           >
             Kenali Skena lebih jauh
             <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
