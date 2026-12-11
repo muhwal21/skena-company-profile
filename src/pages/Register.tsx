@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import toast from "react-hot-toast";
 import FormField, { inputClass } from "../components/ui/FormField";
 import Seo from "../components/ui/Seo";
 import SkenaLogo from "../components/ui/SkenaLogo";
@@ -29,6 +30,7 @@ export default function Register() {
       setError(error.startsWith("Email") ? "email" : "root", { message: error });
       return;
     }
+    toast.success("Akun berhasil dibuat");
     navigate(from, { replace: true });
   };
 

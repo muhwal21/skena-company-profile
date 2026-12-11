@@ -6,6 +6,7 @@ import { useAuth } from "../store/auth";
 import { useDeletePost, usePosts } from "../hooks/usePost";
 import { formatDate } from "../lib/formatDate";
 import NotFound from "./NotFound";
+import toast from "react-hot-toast";
 
 export default function BlogDetail() {
   const { slug } = useParams();
@@ -14,7 +15,7 @@ export default function BlogDetail() {
   const post = posts.find((p) => p.slug === slug);
   const deletePost = useDeletePost();
   const user = useAuth((state) => state.user);
-  // Admin bisa menghapus semua artikel, penulis hanya artikelnya sendiri
+
   const canDelete = !!user && (user.role === "admin" || post?.ownerId === user.objectId);
 
   if (isPending) {
@@ -32,9 +33,10 @@ export default function BlogDetail() {
     if (!window.confirm(`Hapus artikel "${post.title}"?`)) return;
     try {
       await deletePost.mutateAsync({ objectId: post.objectId, token: user.token });
+      toast.success("Artikel berhasil dihapus");
       navigate("/blog");
     } catch {
-      window.alert("Artikel gagal dihapus. Coba lagi.");
+      toast.error("Artikel gagal dihapus. Coba lagi.");
     }
   };
 

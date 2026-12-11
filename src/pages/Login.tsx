@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
+import toast from "react-hot-toast";
 import FormField, { inputClass } from "../components/ui/FormField";
 import Seo from "../components/ui/Seo";
 import SkenaLogo from "../components/ui/SkenaLogo";
@@ -26,7 +27,13 @@ export default function Login() {
       setError("root", { message: error });
       return;
     }
+    toast.success(`Selamat datang, ${useAuth.getState().user?.name ?? ""}`);
     navigate(from, { replace: true });
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Kamu sudah keluar");
   };
 
   return (
@@ -52,7 +59,7 @@ export default function Login() {
               </Link>
               <button
                 type="button"
-                onClick={logout}
+                onClick={handleLogout}
                 className="rounded-lg border border-slate-900 px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-900 hover:text-white"
               >
                 Keluar

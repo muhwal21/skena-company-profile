@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import ScrollManager from "./ScrollManager";
 import VideoModal from "../ui/VideoModal";
 import WhatsAppFloat from "../ui/WhatsAppFloat";
+import { Toaster } from "react-hot-toast";
 
 export default function Layout() {
   return (
@@ -28,6 +29,18 @@ export default function Layout() {
       <Footer />
       <WhatsAppFloat />
       <VideoModal />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          style: {
+            fontFamily: "Plus Jakarta Sans, sans-serif",
+            fontSize: "14px",
+            color: "#2b2e71",
+          },
+          success: { iconTheme: { primary: "#2b2e71", secondary: "#fff" } },
+          error: { iconTheme: { primary: "#cf2f55", secondary: "#fff" } },
+        }}
+      />
     </div>
   );
 }

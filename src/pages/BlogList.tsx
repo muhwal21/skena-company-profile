@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import toast from "react-hot-toast";
 import BlogIllustration from "../components/ui/BlogIllustration";
 import PageHeader from "../components/ui/PageHeader";
 import { blogCategories } from "../data/blog";
@@ -11,6 +12,11 @@ import Seo from "../components/ui/Seo";
 export default function BlogList() {
   const { data: posts = [], isPending, isError, refetch } = usePosts();
   const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    toast.success("Kamu sudah keluar");
+  };
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Semua");
 
@@ -55,7 +61,7 @@ export default function BlogList() {
               Masuk sebagai <strong className="text-white">{user.name}</strong>
               <button
                 type="button"
-                onClick={logout}
+                onClick={handleLogout}
                 className="font-semibold text-skena-yellow hover:underline"
               >
                 Keluar

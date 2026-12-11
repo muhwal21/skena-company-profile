@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
+import toast from "react-hot-toast";
 import CoverDropzone from "../components/ui/CoverDropzone";
 import Markdown from "../components/ui/Markdown";
 import { blogCategories } from "../data/blog";
@@ -37,11 +38,16 @@ export default function CreateBlog() {
     setSaving(true);
     setSaveError("");
     try {
-      // Upload cover dulu (kalau ada), alamatnya disimpan di kolom "cover"
+      // Upload cover dulu (kalau ada): versi besar + versi kecil 800px untuk HP.
+      // Alamat versi besar disimpan di kolom "cover".
       let cover: string | undefined;
       if (coverFile) {
-        const webp = await toWebp(coverFile);
-        cover = await uploadFile(webp, `blog-covers/${Date.now()}.webp`, user.token);
+        const name = `blog-covers/${Date.now()}`;
+        const [large, small] = await Promise.all([toWebp(coverFile), toWebp(coverFile, 800)]);
+        [cover] = await Promise.all([
+          uploadFile(large, `${name}.webp`, user.token),
+          uploadFile(small, `${name}-800.webp`, user.token),
+        ]);
       }
       const post = await createPost.mutateAsync({
         post: {
@@ -57,6 +63,7 @@ export default function CreateBlog() {
         },
         token: user.token,
       });
+      toast.success("Artikel berhasil diterbitkan");
       navigate(`/blog/${post.slug}`);
     } catch {
       setSaveError("Artikel gagal disimpan. Coba masuk ulang lalu terbitkan lagi.");
