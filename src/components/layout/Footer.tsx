@@ -15,7 +15,7 @@ const exploreLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-black text-white">
+    <footer className="relative overflow-hidden bg-skena-navy text-white">
       {/* garis warna */}
       <div className="flex h-1.5">
         <span className="flex-1 bg-skena-pink" />
@@ -38,7 +38,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white hover:text-black"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white hover:text-skena-navy"
               >
                 <SocialIcon name={s.name} />
               </a>
