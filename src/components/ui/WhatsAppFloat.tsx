@@ -47,9 +47,9 @@ export default function WhatsAppFloat() {
             </span>
           </button>
           <a href={waLink} target="_blank" rel="noreferrer" className="block">
-            <span className="block font-bold text-slate-900">Hi! 👋</span>
+            <span className="block font-bold text-slate-900">Ada yang bisa Skena bantu?</span>
             <span className="mt-0.5 block leading-snug text-slate-600">
-              Kamu bisa menghubungi kami via WhatsApp
+              Ngobrol soal brand kamu langsung di WhatsApp.
             </span>
           </a>
         </div>
