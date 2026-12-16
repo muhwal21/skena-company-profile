@@ -61,9 +61,13 @@ export default function Teams() {
             >
               {Array.from({ length: 8 }, (_, i) => (
                 <div key={i} className="animate-pulse rounded-3xl border border-slate-200 p-6">
-                  <div className="mx-auto h-24 w-24 rounded-full bg-slate-200" />
-                  <div className="mx-auto mt-4 h-4 w-32 rounded bg-slate-200" />
-                  <div className="mx-auto mt-2 h-3 w-24 rounded bg-slate-100" />
+                  <div className="flex items-center gap-4">
+                    <div className="h-16 w-16 shrink-0 rounded-full bg-slate-200" />
+                    <div className="flex-1">
+                      <div className="h-4 w-32 rounded bg-slate-200" />
+                      <div className="mt-2 h-3 w-24 rounded bg-slate-100" />
+                    </div>
+                  </div>
                   <div className="mt-4 h-12 rounded bg-slate-100" />
                 </div>
               ))}
@@ -96,23 +100,31 @@ export default function Teams() {
               {visible.map((member) => (
                 <article
                   key={member.id}
-                  className="flex flex-col rounded-3xl border border-slate-200/80 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-lg"
+                  className="flex flex-col rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
                 >
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    width={128}
-                    height={128}
-                    loading="lazy"
-                    className="mx-auto h-24 w-24 rounded-full object-cover ring-4 ring-skena-blue"
-                  />
-                  <h2 className="mt-4 font-display text-lg font-bold text-slate-900">
-                    {member.name}
-                  </h2>
-                  <p className="text-sm font-semibold text-skena-pink">{member.role}</p>
-                  <p className="mt-1 text-xs text-slate-500">{member.division}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{member.bio}</p>
-                  <p className="mt-4 flex items-center justify-center gap-1 text-xs text-slate-500">
+                  {/* foto + nama */}
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      width={128}
+                      height={128}
+                      loading="lazy"
+                      className="h-16 w-16 shrink-0 rounded-full object-cover ring-4 ring-skena-blue"
+                    />
+                    <div>
+                      <h2 className="font-display text-lg leading-snug font-bold text-slate-900">
+                        {member.name}
+                      </h2>
+                      <p className="mt-0.5 text-sm font-semibold text-skena-pink">{member.role}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{member.division}</p>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600">{member.bio}</p>
+
+                  {/* kota */}
+                  <p className="mt-5 flex items-center gap-1 border-t border-slate-100 pt-4 text-xs text-slate-500">
                     <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
                       location_on
                     </span>
