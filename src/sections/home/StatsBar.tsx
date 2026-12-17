@@ -46,13 +46,7 @@ export default function StatsBar() {
                   }`}
                 >
                   {stat.count ? (
-                    <CountUp
-                      {...stat.count}
-                      duration={1.8}
-                      enableScrollSpy
-                      scrollSpyOnce
-                      className="tabular-nums"
-                    />
+                    <CountUp {...stat.count} duration={1.8} className="tabular-nums" />
                   ) : (
                     stat.text
                   )}
