@@ -1,5 +1,8 @@
 import BrandAccent from "../../components/ui/BrandAccent";
-import CountUp from "../../components/ui/CountUp";
+import CountUpLib from "react-countup";
+
+// paket lama (CommonJS), ambil isi default-nya
+const CountUp = (CountUpLib as unknown as { default?: typeof CountUpLib }).default ?? CountUpLib;
 
 type Stat = {
   label: string;
@@ -42,7 +45,17 @@ export default function StatsBar() {
                     stat.highlight ? "text-secondary-dark" : "text-slate-900"
                   }`}
                 >
-                  {stat.count ? <CountUp {...stat.count} /> : stat.text}
+                  {stat.count ? (
+                    <CountUp
+                      {...stat.count}
+                      duration={1.8}
+                      enableScrollSpy
+                      scrollSpyOnce
+                      className="tabular-nums"
+                    />
+                  ) : (
+                    stat.text
+                  )}
                 </div>
                 <p className="mt-1 text-xs font-medium text-slate-500 md:text-sm">{stat.label}</p>
               </div>
