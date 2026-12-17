@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section className="bg-surface px-4 pt-4 pb-8 sm:px-6 lg:px-8">
       {/* hero */}
-      <div className="relative mx-auto flex min-h-[580px] max-w-7xl items-center overflow-hidden rounded-3xl bg-skena-navy text-white lg:min-h-[620px]">
+      <div className="relative mx-auto flex min-h-145 max-w-7xl items-center overflow-hidden rounded-3xl bg-skena-navy text-white lg:min-h-155">
         {/* foto tim jalan */}
         {/* blur di hp */}
         <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[28%]">
