@@ -1,4 +1,8 @@
+import MarqueeLib from "react-fast-marquee";
 import Highlight from "../../components/ui/Highlight";
+
+// paket lama (CommonJS), ambil isi default-nya
+const Marquee = (MarqueeLib as unknown as { default?: typeof MarqueeLib }).default ?? MarqueeLib;
 
 // width = lebar logo di tinggi 32px
 type Client = { name: string; logo: string; width: number };
@@ -27,30 +31,22 @@ const rowTwo: Client[] = [
   { name: "Honda", logo: "honda.svg", width: 40 },
 ];
 
+// logo berjalan pakai react-fast-marquee
 function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" | "right" }) {
-  // digandakan biar nyambung
-  const items = [...clients, ...clients];
   return (
-    <div className="flex overflow-hidden">
-      <div
-        className={`flex w-max items-center gap-14 pr-14 md:gap-20 md:pr-20 ${
-          direction === "left" ? "logo-track-left" : "logo-track-right"
-        }`}
-      >
-        {items.map((client, i) => (
-          <img
-            key={`${client.logo}-${i}`}
-            src={`/images/clients/${client.logo}`}
-            alt={i < clients.length ? client.name : ""}
-            aria-hidden={i >= clients.length}
-            width={client.width}
-            height={32}
-            loading="lazy"
-            className="h-7 w-auto max-w-[110px] shrink-0 object-contain md:h-8 md:max-w-[130px]"
-          />
-        ))}
-      </div>
-    </div>
+    <Marquee direction={direction} speed={30} pauseOnHover autoFill>
+      {clients.map((client) => (
+        <img
+          key={client.logo}
+          src={`/images/clients/${client.logo}`}
+          alt={client.name}
+          width={client.width}
+          height={32}
+          loading="lazy"
+          className="mx-7 h-7 w-auto max-w-[110px] shrink-0 object-contain md:mx-10 md:h-8 md:max-w-[130px]"
+        />
+      ))}
+    </Marquee>
   );
 }
 
@@ -66,7 +62,7 @@ export default function TrustedBrands() {
         </p>
       </div>
 
-      <div className="logo-marquee space-y-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className="space-y-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <LogoRow clients={rowOne} direction="left" />
         <LogoRow clients={rowTwo} direction="right" />
       </div>
