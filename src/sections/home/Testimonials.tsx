@@ -15,7 +15,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
             src={item.companyLogo}
             alt={item.company}
             loading="lazy"
-            className="h-8 w-[120px] object-contain object-left"
+            className="h-8 w-30 object-contain object-left"
           />
           <span className="rounded-full bg-skena-blue/50 px-3 py-1 text-xs font-semibold text-skena-navy">
             {item.service}

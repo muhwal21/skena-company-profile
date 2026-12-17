@@ -58,7 +58,7 @@ export default function Services() {
         </div>
 
         {/* chip kategori */}
-        <div className="custom-scrollbar mb-6 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1">
+        <div className="custom-scrollbar mb-6 flex scrollbar-none gap-2 overflow-x-auto pb-1">
           {serviceCategories.map((cat) => {
             const isActive = activeCategory === cat.value;
             return (

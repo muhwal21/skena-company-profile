@@ -43,7 +43,7 @@ function LogoRow({ clients, direction }: { clients: Client[]; direction: "left" 
           width={client.width}
           height={32}
           loading="lazy"
-          className="mx-7 h-7 w-auto max-w-[110px] shrink-0 object-contain md:mx-10 md:h-8 md:max-w-[130px]"
+          className="mx-7 h-7 w-auto max-w-27.5 shrink-0 object-contain md:mx-10 md:h-8 md:max-w-32.5"
         />
       ))}
     </Marquee>
@@ -62,7 +62,7 @@ export default function TrustedBrands() {
         </p>
       </div>
 
-      <div className="space-y-10 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className="space-y-10 mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <LogoRow clients={rowOne} direction="left" />
         <LogoRow clients={rowTwo} direction="right" />
       </div>
