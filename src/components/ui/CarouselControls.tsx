@@ -1,6 +1,5 @@
 type Props = {
   progress: number;
-  thumbWidth: number;
   isStart: boolean;
   isEnd: boolean;
   onPrev: () => void;
@@ -11,13 +10,13 @@ type Props = {
 // garis + tombol panah
 export default function CarouselControls({
   progress,
-  thumbWidth,
   isStart,
   isEnd,
   onPrev,
   onNext,
   className = "",
 }: Props) {
+  const thumbWidth = 25; // lebar garis (%)
   const left = progress * (100 - thumbWidth);
 
   return (

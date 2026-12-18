@@ -123,7 +123,6 @@ export default function Services() {
         <CarouselControls
           className="mt-8"
           progress={carousel.progress}
-          thumbWidth={carousel.thumbWidth}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
           onPrev={carousel.prev}

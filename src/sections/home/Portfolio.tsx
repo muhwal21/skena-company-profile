@@ -125,7 +125,6 @@ export default function Portfolio() {
         <CarouselControls
           className="mt-6"
           progress={carousel.progress}
-          thumbWidth={carousel.thumbWidth}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
           onPrev={carousel.prev}
