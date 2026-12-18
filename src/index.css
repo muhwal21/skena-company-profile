@@ -96,23 +96,3 @@ html {
 .animate-fade-in {
   animation: fade-in 0.6s ease-out both;
 }
-
-/* foto hero jalan */
-@keyframes hero-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.hero-track {
-  animation: hero-marquee 60s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-track {
-    animation: none;
-  }
-}

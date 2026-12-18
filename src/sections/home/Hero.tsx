@@ -1,6 +1,10 @@
+import MarqueeLib from "react-fast-marquee";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon";
 import { WHATSAPP_NUMBER, services } from "../../data/services";
 import { useServiceFocus } from "../../store/serviceFocus";
+
+// paket lama (CommonJS), ambil isi default-nya
+const Marquee = (MarqueeLib as unknown as { default?: typeof MarqueeLib }).default ?? MarqueeLib;
 
 const heroPhotos = [
   { src: "/images/hero/tim-skena.webp", alt: "Seluruh tim Skena di perayaan ulang tahun ke-6" },
@@ -20,22 +24,25 @@ export default function Hero() {
         {/* foto tim jalan */}
         {/* blur di hp */}
         <div className="absolute inset-y-0 right-0 left-0 overflow-hidden md:left-[28%]">
-          <div className="hero-track flex h-full w-max scale-105 gap-2 blur-[6px] md:scale-100 md:blur-none">
-            {[...heroPhotos, ...heroPhotos].map((photo, i) => (
+          <Marquee
+            speed={40}
+            autoFill
+            className="h-full scale-105 blur-[6px] md:scale-100 md:blur-none [&_.rfm-child]:h-full [&_.rfm-initial-child-container]:h-full"
+          >
+            {heroPhotos.map((photo, i) => (
               <img
-                key={i}
+                key={photo.src}
                 src={photo.src}
-                alt={i < heroPhotos.length ? photo.alt : ""}
-                aria-hidden={i >= heroPhotos.length}
+                alt={photo.alt}
                 width={1081}
                 height={1351}
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding={i === 0 ? "sync" : "async"}
                 fetchPriority={i === 0 ? "high" : "auto"}
-                className="aspect-4/5 h-full w-auto object-cover"
+                className="mr-2 aspect-4/5 h-full w-auto object-cover"
               />
             ))}
-          </div>
+          </Marquee>
         </div>
         <div className="absolute inset-0 bg-skena-navy/75 md:bg-transparent md:bg-linear-to-r md:from-skena-navy md:from-40% md:via-skena-navy/70 md:via-60% md:to-skena-navy/0 md:to-90%" />
 
