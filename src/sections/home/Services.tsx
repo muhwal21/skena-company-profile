@@ -122,7 +122,9 @@ export default function Services() {
         {/* navigasi */}
         <CarouselControls
           className="mt-8"
-          progress={carousel.progress}
+          count={carousel.count}
+          selected={carousel.selected}
+          onSelect={carousel.goTo}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
           onPrev={carousel.prev}

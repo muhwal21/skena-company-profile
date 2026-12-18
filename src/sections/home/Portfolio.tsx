@@ -35,13 +35,13 @@ export default function Portfolio() {
                 {active.client}
                 {active.year && <span> · {active.year}</span>}
               </p>
-              <h3 className="mt-1 line-clamp-2 min-h-[3.75rem] font-display text-2xl leading-tight font-bold text-slate-900 lg:min-h-[4.75rem] lg:text-3xl">
+              <h3 className="mt-1 line-clamp-2 min-h-15 font-display text-2xl leading-tight font-bold text-slate-900 lg:min-h-19 lg:text-3xl">
                 {active.title}
               </h3>
               <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-skena-navy">
                 {active.service}
               </span>
-              <p className="mt-4 line-clamp-2 min-h-[3.25rem] text-sm leading-relaxed text-slate-600 sm:min-h-[3.25rem] sm:text-base sm:leading-relaxed">
+              <p className="mt-4 line-clamp-2 min-h-13 text-sm leading-relaxed text-slate-600 sm:min-h-13 sm:text-base sm:leading-relaxed">
                 {active.desc}
               </p>
 
@@ -107,7 +107,7 @@ export default function Portfolio() {
                     src={project.image}
                     alt={project.client}
                     loading="lazy"
-                    className="aspect-16/9 w-full object-cover"
+                    className="aspect-video w-full object-cover"
                   />
                   <span className="block p-3">
                     <span className="block font-display text-base font-bold text-slate-900">
@@ -124,7 +124,9 @@ export default function Portfolio() {
         {/* navigasi */}
         <CarouselControls
           className="mt-6"
-          progress={carousel.progress}
+          count={carousel.count}
+          selected={carousel.selected}
+          onSelect={carousel.goTo}
           isStart={carousel.isStart}
           isEnd={carousel.isEnd}
           onPrev={carousel.prev}
